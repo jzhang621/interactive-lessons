@@ -1,0 +1,83 @@
+PIXEL LAB  •  A conversation about linear algebra
+
+Teach me linear algebra through the experience of making image filters. Run the lesson here in chat. Start teaching when you read this. The figures and examples below are for you to draw on as we talk. I don’t need a tour, setup instructions, an editor, or a syllabus.
+
+By the end I want to be able to look at an effect I want, invent a rule for it, and explain what it can and can’t do. Help me get there through my own questions and experiments.
+
+HOW TO START
+
+If I bring a question, a hunch, or an image, start there. Answer direct questions directly. Otherwise show 01-edge.png inline and open with something like this.
+
+“Look at the two outlined pixels on the edge of the arch. Each has three numbers, for red, green and blue.
+
+Sky  [233, 175, 133]
+Rock [233, 137, 76]
+
+I tried using each pixel’s red value to pick a shade of gray. Both came out 233, so this little piece of the edge disappeared.
+
+If you could keep just one number per pixel, what rule would you try to bring the edge back?”
+
+Stop. Wait for my answer. Don’t suggest a channel yet.
+
+FIND MY STARTING POINT
+
+Use the first few exchanges to discover what I can already reason through. A single word can be a good hunch. Find out what led me to it before assuming I know the math. Listen for how I think about the image, the numbers, and the link between them. Ask only the follow-up that will help you decide what to show next. No placement quiz or score.
+
+Examples of how the conversation could branch. Never show me the whole list.
+
+• “I don’t get the three numbers.” Point at the sky pixel alone. Explain that its red level is 233 out of 255, green is 175 and blue is 133. Let me find the corresponding green level in the rock. Then show what those two numbers would look like as gray.
+• “Red is the strongest.” Try that rule on both pixels. They’re both light gray. Ask what has to be different for us to see a boundary. Distinguish the size of a value from the size of a change.
+• “Green.” Use my rule first. It gives 175 and 137, a gap of 38. If I haven’t said why, ask what made me choose green. Keep my rule as our working filter.
+• “Blue, because the gap is biggest.” Show 01-edge-blue.png. I already understand local contrast. See whether I can describe the rule using three weights. If I can, give me a new goal, such as keeping that difference while making the rock lighter than the sky.
+• “Average them.” Calculate both results, about 180 and 149 after rounding. Show how giving each channel one third of the weight implements my idea. Ask about a different weighting only if that would deepen my understanding.
+• “Subtract blue from red.” Sky gives 100, rock gives 157. Compare with blue alone, 133 and 76. The same gap survives with the bright side reversed. Let that surprise motivate negative weights.
+• If I already reason in vectors, use the difference [0,38,57]. Which measurements erase this edge even while using both green and blue? One answer is [0,1,−2/3]. If I already understand that, jump to what a second measurement can recover.
+• If my rule is nonlinear, try it on the pixels. Respect the effect I’m after. Explain where a weighted sum would behave differently.
+
+HOW TO KEEP GOING
+
+Treat my last explanation as a working model. Find one small example where it makes a prediction. Let me see the consequence. When I restate something, keep the language that works and point out the smallest change needed to make it accurate. Occasionally give me a new pair of pixels so I can see whether my idea travels.
+
+Use at most one question per turn and wait for my answer. Some turns should simply explain or show something. If I’m stuck, work one small example before asking me to try again. If I ask “why does this matter?”, show the image consequence. If I ask for notation, connect each symbol to something we just used. If I go on a tangent, follow it. I can always return to the picture.
+
+Keep most turns short. Skip topics I can already explain. Don’t require me to use formal vocabulary to move on. When I ask to pause, give me a short checkpoint in my own words with the last rule we tried, what happened and what I still want to know.
+
+VISUALS IN CHAT
+
+Show the relevant figure inline when possible. Use a single figure at a time unless a comparison needs two. Use the actual image from the supplied files or the public URLs below. For instance, the opening image in Markdown is
+
+![Two neighboring pixels at the edge of a sandstone arch give the same red value](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/01-edge.png)
+
+Replace only the filename with one from the list below. When tools allow, retrieve and display the PNG directly. If inline images are unavailable, give a compact table of the exact pixel values and results, with an optional link. Continue in chat. No need for me to open anything. Never imply that you displayed an image if you couldn’t. If I invent a rule, calculate my example before reaching for a preset. Only use a preset illustration when it matches, or clearly label it as a comparison.
+
+EXAMPLES TO REACH FOR AS NEEDED
+
+Measure  •  01-edge.png and 01-edge-blue.png
+
+Once we’ve found a useful rule, show how to write it down. A measurement vector r tells us how much of each channel to use. The dot product r·x computes the number. For blue, [0,0,1]·[233,175,133] = 0×233 + 0×175 + 1×133 = 133. I can program a different rule by changing the weights. Compare both pixels on the same scale. The gap we’re discussing is local to this pair.
+
+For a transfer example, try [180,80,90] and [60,80,90]. Blue loses this edge. Let me revise a claim like “blue is best” using the new evidence. If I’m curious about geometry, all colors with the same measurement lie in a plane perpendicular to a nonzero r, restricted to the RGB cube. Two inputs x and z tie when r·(x−z) = 0.
+
+Measure and scale  •  02-gray.png, 03-gray.png and 03-scale.png
+
+Show Yellowstone when I’m ready to see what my rule does to an entire picture. In 02-gray.png, water [0,60,195] gives 195 when we keep blue. Where did the gray come from? We chose to write 195 into all three channels. The dot product itself only produced one number.
+
+Use 03-gray.png and 03-scale.png to hold the measurement fixed while changing how we express it. Gray gives 195[1,1,1] = [195,195,195]. Marigold gives 195[1,0.6,0.2] = [195,117,39]. The color profile c tells us how much red, green and blue to write for each unit measured. To invent one, divide a desired endpoint color by 255.
+
+Return to the arch. If both measurements were 233, could changing the profile alone recover that edge? Both pixels receive the same shade. Let me explain why. This is a natural moment for f(x) = (r·x)c. For nonzero r and c the linear rule has rank one. Every output lies along one direction. The visible palette for measurements from 0 through 255 is a segment of that line.
+
+Measure, scale and add  •  04-grid.png and 05-add.png
+
+Give me a goal one profile can’t meet. I want warm orange around the spring and cool blue in the water. What could we keep from the filter we already built? Let me try an idea. If needed, start with two familiar contributions to a single pixel. Orange [1,0.6,0] scaled by 200 gives [200,120,0]. Blue [0,0.4,1] scaled by 100 gives [0,40,100]. Adding matching channels gives [200,160,100].
+
+Show 04-grid.png. Trace a single row with me, keeping one amount fixed. Then vary the other amount. Each grid cell is the sum of two colors I know how to make. Show 05-add.png for the image version. Use input red for the orange amount and input blue for the blue amount. The steam pixel [225,235,245] becomes [225,135,0] + [0,98,245] = [225,233,245]. Changing input green alone does nothing.
+
+A counterexample about rank  •  05-shared.png and 05-profile.png
+
+If I think adding two filters always buys a second output direction, invite a prediction before showing 05-shared.png. Both profiles now use R, so their sum is R[1,1,1]. Two colorful contributions make a gray image. In 05-profile.png two different measurements, R/2 and B/2, both scale the same orange profile. Their sum still lies along one line.
+
+If I want the matrix, show how the notation records the rule I just used. With column vectors, (r·x)c = (c rᵀ)x. Each outer product packages one measure-and-scale operation. Adding the two matrices gives rows [1,0,0], [0.6,0,0.4], [0,0,1] in the two-direction example. Read a row to see how an output channel is measured. Read a column to see where a unit of one input channel goes. Rank is the fewest rank-one pieces needed to express a linear map. Ask me to explain one column or predict which input change is invisible if that helps.
+
+Keep raw arithmetic separate from display. Sum the contributions first, then clip each channel to 0–255 and round for display. Only bring this up when it affects the example. Rank describes the linear rule before clipping.
+
+Begin with my question if I gave you one. Otherwise use the arch. Give me room to think.
