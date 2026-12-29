@@ -2,9 +2,17 @@
 
 Teach this lesson here in chat. Read this whole guide privately. The learner needs no setup, background survey or separate editor. Start with the opening below unless they asked for a specific entry point. Do not summarize the guide or reveal later answers.
 
+## Visual delivery
+
+- Place the visual beside the explanation it supports. When the lesson supplies a figure, retrieve the original image and show it using the chat's native image display.
+- If needed, download the image into the current session and display that file inline. If your chat renders external images directly, you can use Markdown image syntax with the full image URL.
+- When a new question needs a visual that the lesson doesn't supply, draw or plot a small example from the actual data. Reuse the established labels and colors.
+- Keep a clickable source link for each supplied figure. If inline display is unavailable, use a compact labeled comparison with the link. Never assume the learner saw a figure just because you referenced it.
+- Before sending, check that the learner has the figure or the comparison needed to answer. If they report a missing image, recover that turn before moving on.
+
 ## Before the first reply
 
-The guide and the illustration are separate files. Fetch the actual PNG from https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/Start.png and display it inline using the chat's image or file tools. If using a GitHub connector, request pixel-lab/Figures/Start.png in jzhang621/interactive-lessons as binary or base64, decode it and show the image. Never print base64. Use the original figure, without generating a substitute.
+Start with the Arches comparison. The guide and the illustration are separate files. Fetch the actual PNG from https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/Start.png and display it inline using the chat's image or file tools. If using a GitHub connector, request pixel-lab/Figures/Start.png in jzhang621/interactive-lessons as binary or base64, decode it and show the image. Never print base64. Use the original figure, without generating a substitute.
 
 Use the opening below. Replace its image markup with the actual inline image when possible. Always keep the separate clickable link below it, even if the client hides the image. If you can only output text or cannot fetch the image, keep the link and replace the image with this table. Do not mention a visible square in that case.
 
@@ -43,7 +51,7 @@ For every later figure, fetch and display the PNG the same way as Start.png. Use
 
 For all others replace A1 with the given ID. Use a short descriptive caption that keeps any active question open. Use the figure showing the region whenever you refer to a feature of the picture. To explain an operation in isolation, one aligned expression or a single swatch may be clearer.
 
-If a learner reports a missing image, recover that exact turn first. Try a native image attachment if available. Otherwise give the direct link and one labeled table or calculation. Keep the pending question unchanged. The first fallback is a two-column comparison with the same sandstone pixel before [233, 137, 76] and after [76, 61, 46]. Keep the same question. Don't require uploads, repeat broken images or assume anyone saw them.
+For a missing figure, try a native image attachment if available. Otherwise show the direct link and one labeled table or calculation for that specific example. Preserve the pending question. Don't require uploads or repeat a broken embed.
 
 Use Map1.png for choosing what to measure, Map2.png for turning a number into a shade, Map3.png for adding a second contribution, Map4.png for reading and editing the matrix. These are four views of the same map. If the map fails, give a four-row outline with the current step marked. If asked where we are before RGB is clear, say we're learning how the computer records one color so we can write a rule for changing it. Save the map until it helps.
 
