@@ -1,21 +1,19 @@
 # Interactive lessons
 
-Explore a mathematical idea by changing something you can see. Each lesson pairs a hands-on experiment with a guide you can give an AI tutor. Follow the suggested path or bring your own question.
+Pick a problem and work through it with an AI tutor. Each lesson includes a starting question, illustrated examples and a guide that adapts to your reasoning.
 
-## Lessons
+## [Pixel Lab](pixel-lab/) · Linear algebra through image filters
 
-### [Pixel Lab](pixel-lab/) · Linear algebra through image filters
+Build a filter for a national park scene. By the end, you can edit a matrix and predict which colors will change.
 
-Why does the edge of a sandstone arch disappear when you look at just one color channel? Start with two neighboring pixels, then build a filter from measurements, color profiles and sums.
+Paste this into a new chat that can open links.
 
-[Open the lesson](pixel-lab/README.md) · [Tutor guide](pixel-lab/Tutor.txt) · [Explore the figures](pixel-lab/Figures/)
+```text
+Teach me linear algebra through Pixel Lab. Read https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt and follow the lesson in this chat. Show the opening image, ask the first question and wait.
+```
 
-[![The orange and blue filters combine to recolor Yellowstone](pixel-lab/Figures/05-add.png)](pixel-lab/)
+If the chat can't open GitHub, paste the contents of [Chat.txt](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt) instead. The guide includes the examples in text in case illustrations don't load.
 
-## Start in a chat
+[![Arches before and after the sepia filter](pixel-lab/Figures/Start.png)](pixel-lab/)
 
-If your AI assistant has access to this repository, send it the following prompt.
-
-> Teach me linear algebra using the Pixel Lab lesson in jzhang621/interactive-lessons. Read pixel-lab/Tutor.txt and use the figures in pixel-lab/Figures. Begin with one visual experiment, follow my questions, and help me test my own explanations.
-
-You can also open the lesson's tutor guide and paste it into a chat. Download the lesson's index.html to run the interactive editor in a browser. The editor works offline.
+[Lesson materials](pixel-lab/) · [Illustrations](pixel-lab/FIGURES.md) · [Reusable tutoring prompt](TEACHING.md)
