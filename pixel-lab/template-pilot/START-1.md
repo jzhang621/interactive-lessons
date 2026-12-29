@@ -11,6 +11,14 @@ Follow the progression: measure a color → compare measurements of pixels → c
 
 ## Visuals
 
+Fetch the exact, complete URLs below; do not construct paths relative to START-1.md. Every measurement template is in the **templates/measurement/** subdirectory, not next to START-1.md. If your retrieval tool only returns a summary, do not guess missing URLs. Read the original entry page or use these literal URLs:
+
+- Dot interactive: https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/template-pilot/templates/measurement/dot.html
+- Comparison interactive: https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/template-pilot/templates/measurement/comparison.html
+- Lab interactive: https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/template-pilot/templates/measurement/lab.html
+- Parameters: https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/template-pilot/templates/measurement/parameters.json
+
+
 Render visuals directly in the teaching response, not as a separate downloadable file or a link alone. Use the host's native inline image, visualization or interactive artifact capabilities; if the image does not display inline, embed the exact image data in a native visual or recreate using the supplied template. Keep the math notation, image context and behavior. Never claim something rendered if it did not. Only fall back to a link and compact numerical comparison if inline rendering truly cannot work.
 
 | Unit | Reference image | Interactive template |
