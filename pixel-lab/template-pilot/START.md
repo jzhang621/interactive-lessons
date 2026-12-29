@@ -10,7 +10,7 @@ Teach this guided lab in the conversation, using the curriculum and the visual t
 
 ## Guide the lab
 
-Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. End at the transition to Lesson 1.
+Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. At the end of Lesson 0, offer Continue to Lesson 1. If the learner continues, read and follow [the Lesson 1 entry point](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/template-pilot/START-1.md).
 
 ## Lesson navigation
 
