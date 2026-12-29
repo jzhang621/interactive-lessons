@@ -10,7 +10,11 @@ Teach this guided lab in the conversation, using the curriculum and the visual t
 
 ## Guide the lab
 
-Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz, prediction or navigation buttons. Keep turns focused. End at the transition to Lesson 1.
+Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. End at the transition to Lesson 1.
+
+## Lesson navigation
+
+When the learner reaches a natural stopping point, offer clickable next steps using the host's native buttons or suggested replies, if supported. Include **Continue** to advance along the default curriculum, and optionally one or two specific explorations grounded in the concept or visual just introduced (for example, Explore shades of gray, or Compare sunlight and shadow). Each button should actually invoke the corresponding next step in the conversation; do not create inert controls or merely style text as a button. The learner can always respond freely instead. Do not turn every exchange into a menu, force a choice, or interrupt an active exercise. If clickable actions are unavailable, offer the same options briefly in ordinary text when useful.
 
 ## Visual resources
 
