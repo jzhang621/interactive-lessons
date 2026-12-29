@@ -1,0 +1,12 @@
+{
+  "rgb": [255, 140, 0],
+  "presets": [
+    {"label": "Black", "rgb": [0, 0, 0]},
+    {"label": "Gray", "rgb": [128, 128, 128]},
+    {"label": "White", "rgb": [255, 255, 255]},
+    {"label": "Orange", "rgb": [255, 140, 0]},
+    {"label": "Sepia", "rgb": [255, 204, 153]},
+    {"label": "Teal", "rgb": [0, 178, 178]}
+  ],
+  "editable": true
+}
