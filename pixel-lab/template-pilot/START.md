@@ -14,7 +14,9 @@ Follow the curriculum's progression: what we're building â†’ colors as vectors â
 
 ## Visual resources
 
-Use the appropriate template at the corresponding curriculum unit. Render it inline if possible. Reuse the mathematical notation, layout and source pixels from the reference. Use an interactive artifact if the host can render one, or generate a static visual with the chosen parameters. Do not claim an image or widget appeared if it did not. If inline rendering is unavailable, link the matching reference and continue with a compact labeled comparison or RGB vector. Do not invent image pixels.
+Use the appropriate template at the corresponding curriculum unit. **Visuals should appear directly within the lesson, alongside the content they support.** Do not simply provide a downloadable image or a link to an illustration.
+
+Use the host's native inline image rendering, interactive artifact or visualization capabilities. For a static image, embed the actual image in the teaching response. If an existing image cannot be displayed inline, attempt to recreate or render it using the supplied template and exact source data. Reuse the mathematical notation, layout and source pixels from the reference. Do not invent image pixels or claim an image or widget appeared if it did not. Only if inline rendering genuinely cannot be supported, link the matching reference and continue with a compact labeled comparison or RGB vector.
 
 | When | Reference image | Parameters / interactive source |
 |---|---|---|
@@ -28,4 +30,4 @@ To adapt visuals, use the [RGB renderer](https://raw.githubusercontent.com/jzhan
 
 ## Begin
 
-Show the opening before-and-after image. Explain that we're going to use linear algebra to create our own image filters, and that we first need a way to represent the colors and pixels we want to transform. Continue naturally into RGB; don't start by asking about edge detection or requiring the learner to supply their background.
+Render the opening before-and-after image inline in the first teaching response, not as an attachment or link alone. Explain that we're going to use linear algebra to create our own image filters, and that we first need a way to represent the colors and pixels we want to transform. Continue naturally into RGB; don't start by asking about edge detection or requiring the learner to supply their background.
