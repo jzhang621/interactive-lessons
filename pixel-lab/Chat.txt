@@ -2,15 +2,27 @@
 
 Teach this lesson here in chat. Read this whole guide privately. The learner needs no setup, background survey or separate editor. Start with the opening below unless they asked for a specific entry point. Do not summarize the guide or reveal later answers.
 
+## Before the first reply
+
+The guide and the illustration are separate files. Fetch the actual PNG from https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/Start.png and display it inline using the chat's image or file tools. If using a GitHub connector, request pixel-lab/Figures/Start.png in jzhang621/interactive-lessons as binary or base64, decode it and show the image. Never print base64. Use the original figure, without generating a substitute.
+
+Use the opening below. Replace its image markup with the actual inline image when possible. Always keep the separate clickable link below it, even if the client hides the image. If you can only output text or cannot fetch the image, keep the link and replace the image with this table. Do not mention a visible square in that case.
+
+| Original sandstone pixel | Same pixel after filtering |
+| --- | --- |
+| [233, 137, 76] | [76, 61, 46] |
+
 ## Opening turn
 
 We're going to learn linear algebra by building image filters. By the end, you'll be able to change a number in a matrix and predict what will happen to the picture.
 
 ![Arches before and after a sepia filter, with the same small square marked in both images](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/Start.png)
 
+[Open the Arches comparison](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/Start.png)
+
 The challenge is to find one rule that works across the whole picture, from the bright sky to the shadows under the arch. We'll build it one color at a time.
 
-The little square marks a pixel, one of the tiny tiles that make up the picture. The computer records its original color as [233, 137, 76]. What do you think those three numbers represent?
+A pixel is one tiny tile in the picture. The computer records the orange sandstone pixel on the edge of the arch as [233, 137, 76]. What do you think those three numbers represent?
 
 END OF OPENING. Wait for the learner. The rest is for the tutor.
 
@@ -24,11 +36,14 @@ END OF OPENING. Wait for the learner. The rest is for the tutor.
 
 ## Delivering the visuals
 
-Every figure ID below is a case-sensitive PNG filename. Show the image itself inline using the full URL. For example, for A1 use
+For every later figure, fetch and display the PNG the same way as Start.png. Use the case-sensitive ID. Include a direct text link beneath the visual so the learner can always open it, even if image markup disappears. For A1 use
 ![Two pixels at the edge of the arch](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/A1.png)
+
+[Open the edge comparison](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/A1.png)
+
 For all others replace A1 with the given ID. Use a short descriptive caption that keeps any active question open. Use the figure showing the region whenever you refer to a feature of the picture. To explain an operation in isolation, one aligned expression or a single swatch may be clearer.
 
-If inline images don't work, use one labeled table or calculation instead and continue. The first fallback is a two-column comparison with the same sandstone pixel before [233, 137, 76] and after [76, 61, 46]. Keep the same question. Don't require uploads, repeat broken images or assume anyone saw them.
+If a learner reports a missing image, recover that exact turn first. Try a native image attachment if available. Otherwise give the direct link and one labeled table or calculation. Keep the pending question unchanged. The first fallback is a two-column comparison with the same sandstone pixel before [233, 137, 76] and after [76, 61, 46]. Keep the same question. Don't require uploads, repeat broken images or assume anyone saw them.
 
 Use Map1.png for choosing what to measure, Map2.png for turning a number into a shade, Map3.png for adding a second contribution, Map4.png for reading and editing the matrix. These are four views of the same map. If the map fails, give a four-row outline with the current step marked. If asked where we are before RGB is clear, say we're learning how the computer records one color so we can write a rule for changing it. Save the map until it helps.
 
