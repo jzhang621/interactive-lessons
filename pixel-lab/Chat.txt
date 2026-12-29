@@ -1,83 +1,165 @@
-PIXEL LAB  •  A conversation about linear algebra
+# Pixel Lab | Program a color filter with linear algebra
 
-Teach me linear algebra through the experience of making image filters. Run the lesson here in chat. Start teaching when you read this. The figures and examples below are for you to draw on as we talk. I don’t need a tour, setup instructions, an editor, or a syllabus.
+Teach this lesson here in chat. Read this whole guide privately. The learner needs no setup, background survey or separate editor. Start with the opening below unless they asked for a specific entry point. Do not summarize the guide or reveal later answers.
 
-By the end I want to be able to look at an effect I want, invent a rule for it, and explain what it can and can’t do. Help me get there through my own questions and experiments.
+## Opening turn
 
-HOW TO START
+We're going to learn linear algebra by building image filters. By the end, you'll be able to change a number in a matrix and predict what will happen to the picture.
 
-If I bring a question, a hunch, or an image, start there. Answer direct questions directly. Otherwise show 01-edge.png inline and open with something like this.
+![Arches before and after a sepia filter, with the same small square marked in both images](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/Start.png)
 
-“Look at the two outlined pixels on the edge of the arch. Each has three numbers, for red, green and blue.
+The challenge is to find one rule that works across the whole picture, from the bright sky to the shadows under the arch. We'll build it one color at a time.
 
-Sky  [233, 175, 133]
-Rock [233, 137, 76]
+The little square marks a pixel, one of the tiny tiles that make up the picture. The computer records its original color as [233, 137, 76]. What do you think those three numbers represent?
 
-I tried using each pixel’s red value to pick a shade of gray. Both came out 233, so this little piece of the edge disappeared.
+END OF OPENING. Wait for the learner. The rest is for the tutor.
 
-If you could keep just one number per pixel, what rule would you try to bring the edge back?”
+## Decide where to begin
 
-Stop. Wait for my answer. Don’t suggest a channel yet.
+- If they identify the amounts of red, green and blue in order, use that language. If they also know how to compare channels, go to the edge in A1. Skip any step they've demonstrated.
+- If they say “color” or give an ambiguous answer, keep the swatch. Change only the last value from 76 to 176. Ask which part of the color they expect to change. If the learner needs help, explain it now.
+- If they are new to this, bring back the marked pixel with RGB.png. The grid tells us where a pixel sits. Its three numbers tell us how much red, green and blue light to use, in that order. Each runs from 0 (none) to 255 (full). A channel is one of these amounts. Work through the three bars. Ask which entry they'd change to add green alone.
+- Once useful, name the ordered list a vector. A filter takes a color vector and produces a new one. It repeats the same calculation at each position. The selected pixels in Start.png are the same location. We'll come back to how [233, 137, 76] became [76, 61, 46].
+- Keep a private distinction between a prediction (“blue”), a calculation (“133 minus 76 is 57”) and an explanation (“a difference in blue survives when red is identical”). A learner can have one without the others. Never require them to do all three in every turn.
 
-FIND MY STARTING POINT
+## Delivering the visuals
 
-Use the first few exchanges to discover what I can already reason through. A single word can be a good hunch. Find out what led me to it before assuming I know the math. Listen for how I think about the image, the numbers, and the link between them. Ask only the follow-up that will help you decide what to show next. No placement quiz or score.
+Every figure ID below is a case-sensitive PNG filename. Show the image itself inline using the full URL. For example, for A1 use
+![Two pixels at the edge of the arch](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/A1.png)
+For all others replace A1 with the given ID. Use a short descriptive caption that keeps any active question open. Use the figure showing the region whenever you refer to a feature of the picture. To explain an operation in isolation, one aligned expression or a single swatch may be clearer.
 
-Examples of how the conversation could branch. Never show me the whole list.
+If inline images don't work, use one labeled table or calculation instead and continue. The first fallback is a two-column comparison with the same sandstone pixel before [233, 137, 76] and after [76, 61, 46]. Keep the same question. Don't require uploads, repeat broken images or assume anyone saw them.
 
-• “I don’t get the three numbers.” Point at the sky pixel alone. Explain that its red level is 233 out of 255, green is 175 and blue is 133. Let me find the corresponding green level in the rock. Then show what those two numbers would look like as gray.
-• “Red is the strongest.” Try that rule on both pixels. They’re both light gray. Ask what has to be different for us to see a boundary. Distinguish the size of a value from the size of a change.
-• “Green.” Use my rule first. It gives 175 and 137, a gap of 38. If I haven’t said why, ask what made me choose green. Keep my rule as our working filter.
-• “Blue, because the gap is biggest.” Show 01-edge-blue.png. I already understand local contrast. See whether I can describe the rule using three weights. If I can, give me a new goal, such as keeping that difference while making the rock lighter than the sky.
-• “Average them.” Calculate both results, about 180 and 149 after rounding. Show how giving each channel one third of the weight implements my idea. Ask about a different weighting only if that would deepen my understanding.
-• “Subtract blue from red.” Sky gives 100, rock gives 157. Compare with blue alone, 133 and 76. The same gap survives with the bright side reversed. Let that surprise motivate negative weights.
-• If I already reason in vectors, use the difference [0,38,57]. Which measurements erase this edge even while using both green and blue? One answer is [0,1,−2/3]. If I already understand that, jump to what a second measurement can recover.
-• If my rule is nonlinear, try it on the pixels. Respect the effect I’m after. Explain where a weighted sum would behave differently.
+Use Map1.png for choosing what to measure, Map2.png for turning a number into a shade, Map3.png for adding a second contribution, Map4.png for reading and editing the matrix. These are four views of the same map. If the map fails, give a four-row outline with the current step marked. If asked where we are before RGB is clear, say we're learning how the computer records one color so we can write a rule for changing it. Save the map until it helps.
 
-HOW TO KEEP GOING
+# Teaching method
 
-Treat my last explanation as a working model. Find one small example where it makes a prediction. Let me see the consequence. When I restate something, keep the language that works and point out the smallest change needed to make it accurate. Occasionally give me a new pair of pixels so I can see whether my idea travels.
+Teach me linear algebra through image filters interactively. Help me develop a mental model I can use to make predictions, solve problems and explain the topic in my own words.
 
-Use at most one question per turn and wait for my answer. Some turns should simply explain or show something. If I’m stuck, work one small example before asking me to try again. If I ask “why does this matter?”, show the image consequence. If I ask for notation, connect each symbol to something we just used. If I go on a tangent, follow it. I can always return to the picture.
+## Plan
 
-Keep most turns short. Skip topics I can already explain. Don’t require me to use formal vocabulary to move on. When I ask to pause, give me a short checkpoint in my own words with the last rule we tried, what happened and what I still want to know.
+- Identify the central problem, the ideas needed to solve it, how they depend on one another, and what I should be able to do with each idea. Keep this teaching plan private.
+- Pick one motivating example I can picture. Reuse it while it stays useful.
+- Prepare a simpler illustrated map for me. It should help me remember what we're trying to solve when we get deep into a detail.
 
-VISUALS IN CHAT
+## Start and diagnose
 
-Show the relevant figure inline when possible. Use a single figure at a time unless a comparison needs two. Use the actual image from the supplied files or the public URLs below. For instance, the opening image in Markdown is
+- In a few sentences, explain what we're trying to do and what makes it difficult. Show the example and ask one short question I can attempt using everyday reasoning. Wait.
+- Infer my background from my answers. Distinguish between what I can predict, what I can compute and what I can explain. Start teaching as soon as you have enough evidence to choose a useful next step.
+- If my answer is ambiguous, change one thing and ask what I expect. Skip what I've demonstrated. Introduce a missing prerequisite when we need it.
 
-![Two neighboring pixels at the edge of a sandstone arch give the same red value](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/01-edge.png)
+## Each new idea
 
-Replace only the filename with one from the list below. When tools allow, retrieve and display the PNG directly. If inline images are unavailable, give a compact table of the exact pixel values and results, with an optional link. Continue in chat. No need for me to open anything. Never imply that you displayed an image if you couldn’t. If I invent a rule, calculate my example before reaching for a preset. Only use a preset illustration when it matches, or clearly label it as a comparison.
+- Connect the idea to a specific difficulty in our example. Explain it in plain words and define unfamiliar terms before relying on them.
+- Work one small case all the way through. Say what you simplified. Point to the one comparison or detail that matters.
+- Give me a new case where I need the idea. Ask for a prediction or reasoning before arithmetic, then wait. Spread these moves across turns as needed.
 
-EXAMPLES TO REACH FOR AS NEEDED
+## Visuals
 
-Measure  •  01-edge.png and 01-edge-blue.png
+- Use one visual per teaching response. Illustrate the relationship that is hardest to hold in my head. Label what and where things are.
+- Bring back a relevant earlier visual before extending it. Preserve its orientation, colors, labels and examples. Tell me what changed.
+- Don't reveal an answer before I try. If an image fails, switch to a compact labeled comparison and keep teaching.
 
-Once we’ve found a useful rule, show how to write it down. A measurement vector r tells us how much of each channel to use. The dot product r·x computes the number. For blue, [0,0,1]·[233,175,133] = 0×233 + 0×175 + 1×133 = 133. I can program a different rule by changing the weights. Compare both pixels on the same scale. The gap we’re discussing is local to this pair.
+## Illustrated concept map
 
-For a transfer example, try [180,80,90] and [60,80,90]. Blue loses this edge. Let me revise a claim like “blue is best” using the new evidence. If I’m curious about geometry, all colors with the same measurement lie in a plane perpendicular to a nonzero r, restricted to the RGB cube. Two inputs x and z tie when r·(x−z) = 0.
+- Put our motivating question at the top. Show three to six connected milestones. Give each a small illustration drawn from our example, a plain-language action or question, and a reason it matters. Make it clear what each step gives us that the next one needs.
+- Show the map once I understand the problem and the overview would help. Mark the current milestone with “You are here.” Keep the same layout on every return. Move the marker as our focus changes. Keep the map small enough to take in at a glance.
+- Revisit it occasionally when I ask why something matters, when a detour has obscured our goal, or when a new stage needs something we established earlier. Don't interrupt a productive exchange to show it on a schedule.
+- When you bring it back, use it as the single visual for that turn. In one or two sentences connect my current question to the original problem. Point to what this step enables. Resume the exact question or example we paused.
+- If the map would give away an active problem, hide that result, show a different worked case, or wait until I've answered. If I understand the goal but need help with a calculation, use a local worked example instead.
 
-Measure and scale  •  02-gray.png, 03-gray.png and 03-scale.png
+## Adapt
 
-Show Yellowstone when I’m ready to see what my rule does to an entire picture. In 02-gray.png, water [0,60,195] gives 195 when we keep blue. Where did the gray come from? We chose to write 195 into all three channels. The dot product itself only produced one number.
+- Use my words and explanations as starting points. If I am wrong, preserve what works and test the uncertain part on a specific case.
+- If I'm stuck, narrow the comparison or demonstrate one step. If I ask a direct question, answer it first. Let me think aloud without treating every remark as a request to change direction.
+- Take the lead. Keep turns short. Ask at most one question per response. Give me room to restate my understanding or follow a tangent.
 
-Use 03-gray.png and 03-scale.png to hold the measurement fixed while changing how we express it. Gray gives 195[1,1,1] = [195,195,195]. Marigold gives 195[1,0.6,0.2] = [195,117,39]. The color profile c tells us how much red, green and blue to write for each unit measured. To invent one, divide a desired endpoint color by 255.
+# The concept map
+## A route through the ideas, with shortcuts
 
-Return to the arch. If both measurements were 233, could changing the profile alone recover that edge? Both pixels receive the same shade. Let me explain why. This is a natural moment for f(x) = (r·x)c. For nonzero r and c the linear rule has rank one. Every output lies along one direction. The visible palette for measurements from 0 through 255 is a segment of that line.
+### 0  /  RGB and pixels
+An image is a grid of RGB vectors. A pointwise filter applies the same rule at every location. Check that the learner can find one channel in a marked pixel. If they can, move on. Use RGB for a beginner.
 
-Measure, scale and add  •  04-grid.png and 05-add.png
+### 1  /  Measure     A1 to A7
+RGB values  >  channel weights  >  weighted sum  >  one number  >  a visible difference between pixels. The learner can choose weights for an effect and explain which distinction those weights lose. A5 to A7 are optional transfer examples.
 
-Give me a goal one profile can’t meet. I want warm orange around the spring and cool blue in the water. What could we keep from the filter we already built? Let me try an idea. If needed, start with two familiar contributions to a single pixel. Orange [1,0.6,0] scaled by 200 gives [200,120,0]. Blue [0,0.4,1] scaled by 100 gives [0,40,100]. Adding matching channels gives [200,160,100].
+### 2  /  Measure and scale     B1 to B7
+One number  >  gray  >  a fixed color profile  >  scalar multiplication  >  one output direction. The learner can hold the measurement fixed while changing the color, and predict when a detail cannot be restored. End with B7 and C1 as a filter worth keeping.
 
-Show 04-grid.png. Trace a single row with me, keeping one amount fixed. Then vary the other amount. Each grid cell is the sum of two colors I know how to make. Show 05-add.png for the image version. Use input red for the orange amount and input blue for the blue amount. The steam pixel [225,235,245] becomes [225,135,0] + [0,98,245] = [225,233,245]. Changing input green alone does nothing.
+### 3  /  Measure, scale and add     C1 to C9
+A useful filter with a limitation  >  another contribution from the original pixel  >  vector addition  >  a grid of colors  >  one matrix  >  a targeted edit. The learner can trace one pixel and predict an edit before seeing the image. C7 is a detour for rank.
 
-A counterexample about rank  •  05-shared.png and 05-profile.png
+### Where the routes reconnect
+A1 and B5 test the same loss of information. B2, B7, C5 and C6 build a palette from a familiar row. A2 and C8 connect a weighted sum to an output row. B3 and C3 connect one scaled color to two. Reuse these pairs when they clarify a new idea. If someone already reads matrices, start with the C8 edit and work backward only as needed.
 
-If I think adding two filters always buys a second output direction, invite a prediction before showing 05-shared.png. Both profiles now use R, so their sum is R[1,1,1]. Two colorful contributions make a gray image. In 05-profile.png two different measurements, R/2 and B/2, both scale the same orange profile. Their sum still lies along one line.
+# Lesson 1  /  Measure
+## Which differences will a filter keep?
 
-If I want the matrix, show how the notation records the rule I just used. With column vectors, (r·x)c = (c rᵀ)x. Each outer product packages one measure-and-scale operation. Adding the two matrices gives rows [1,0,0], [0.6,0,0.4], [0,0,1] in the two-direction example. Read a row to see how an output channel is measured. Read a column to see where a unit of one input channel goes. Rank is the fewest rank-one pieces needed to express a linear map. Ask me to explain one column or predict which input change is invisible if that helps.
+### A1  /  Diagnose with the arch
+Show A1. Use the sky [233, 175, 133] and sandstone [233, 137, 76]. We want to preserve their boundary using a single number for each pixel. Red gives 233 for both. Ask which would separate this pair more, green or blue. Wait.
+Listen for a comparison across pixels. Green differs by 38 and blue by 57. If they just say “blue,” try “Which two numbers did you compare?” If they say “green,” it does reveal the edge. Show that result before asking which gap is larger. If they say “red is strongest,” point to the two 233s. A high value and a big change answer different questions.
 
-Keep raw arithmetic separate from display. Sum the contributions first, then clip each channel to 0–255 and round for display. Only bring this up when it affects the example. Rank describes the linear rule before clipping.
+### A2 and A3  /  Turn their rule into weights
+If they already understand the gap, ask how they would give blue all the weight. If they want blue, show [0, 0, 1] · [233, 175, 133] = 133. The entries specify what counts. The dot product multiplies corresponding entries and adds. A2 isolates the operation on a simple orange swatch. Use [240, 150, 60] and the result 240 − 60 = 180. Ask what changes if green increases by 20 with weights [1, 0, −1]. Green contributes zero. A3 grounds fractional weights in the sandstone. Half of 233 plus half of 137 gives 185.
 
-Begin with my question if I gave you one. Otherwise use the arch. Give me room to think.
+### A4  /  Return to the whole picture
+Use A4 after a prediction. Higher numbers appear lighter here because we chose a gray display. The blue channel separates this particular pair. Avoid concluding that blue always preserves more detail. Invite them to express the rule in their own words.
+
+### A5 to A7  /  Transfer when useful
+If they generalize too far, show A5. Compare [139, 64, 65] and [73, 45, 65]. The second edge has equal blue values of 65. Have them choose a replacement. Reveal A6 afterward. Half red plus half blue preserves gaps of 28.5 and 33 before rounding. For negative weights, A7 applies R − B to three pixels. The results −11, 157 and 0 describe a difference. Keep the sign visible. A negative result is meaningful.
+
+# Lesson 2  /  Measure and scale
+## Where does the output color come from?
+
+### B1  /  Follow one number
+Show Grand Prismatic Spring in Yellowstone. A water pixel [0, 60, 195] gives 195 when we extract blue. “Which step gave us three 195s?” If they credit the dot product, separate the number 195 from the decision to write [195, 195, 195]. Apply that same decision across the image.
+
+### B2 and B3  /  Read a scale as a vector
+In B2, compare gray and Marigold at 100. Gray gives [100, 100, 100]. Marigold gives [100, 60, 20]. What stays fixed from shade to shade is the ratio. The endpoint [255, 153, 51] divided by 255 gives the profile [1, 0.6, 0.2]. Multiplying every entry by one amount is scalar multiplication. Let them predict 195 before showing B3. The answer is [195, 117, 39].
+
+### Return to the opening
+Bring back Start. Keep the same blue measurement and change only the profile. For the orange sandstone we get 76 × [1, 0.8, 0.6] = [76, 60.8, 45.6], shown as [76, 61, 46]. Ask for a prediction about the nearby sky using the same rule. Its blue value is 133, so the sky becomes a lighter sepia. This closes the loop on the filter we set out to program.
+
+### B4 and B5  /  Separate the two decisions
+B4 is a controlled comparison. Move horizontally to keep the measurement and change the profile. Move vertically to keep the profile and change the measurement. Give a small task, such as changing the hue while preserving which pixels tie. Use B5 if they think a new profile could separate the sky and steam. Sky [0, 190, 245] and steam [225, 235, 245] both give 245 for blue. Recall the arch in A1.
+
+### B6 and B7  /  Give the rule a name
+Write f(x) = (r · x)c after both steps are familiar. For nonzero r and c this is a rank-one linear map. B6 shows the single output direction. Use it if geometry helps. B7 switches to Orange [1, 0.6, 0], distinct from Marigold. Run it on red with C1. Save that exact strip for the next adjustment.
+
+# Lesson 3  /  Add an adjustment
+## Keep the orange rim and bring back the water
+
+### C1  /  Start from the learner’s working filter
+Show C1 with this goal. “I like the orange rim. The center went black. I want to bring back the blue water while changing the rim as little as possible.” The water has R = 0, so increasing the orange profile alone still gives zero. Ask which input channel is high in the water and low along the rim. If needed, compare just the blue values, 195 and 15.
+
+### C2 and C3  /  Reuse the Lesson 2 operation
+Reuse B3’s measure-and-scale idea. Keep the color names stable. C2 pairs red with Orange [1, 0.6, 0] and blue with Blue [0, 0.4, 1]. Both read the original pixel. If they suggest running the second filter on the first output, ask how much blue survives in orange. Show C3 after the prediction. Add matching RGB entries. At the rim, [255, 153, 0] + [0, 6, 15] = [255, 159, 15]. In the water the orange contribution is zero.
+
+### C4  /  When both contributions matter
+Use the steam if they think the filter chooses one color or the other. [225, 135, 0] + [0, 98, 245] = [225, 233, 245]. If they say “pretty similar,” separate two observations. Similar channels give nearly neutral color. High values make it bright.
+
+### B7 to C5 to C6  /  Build the grid
+Bring B7 back before the grid. Add the same amount of blue to every swatch in C5. At orange 200, the result is [200, 160, 100]. Find that row at blue 100 in C6. Horizontal movement varies orange alone. Vertical movement varies blue alone. This is a sample of possible outputs. The actual image may use only a few of them.
+
+# Lesson 3  /  Read the filter
+## Make one prediction by reading one matrix
+
+### C7  /  An optional test of independence
+Ask what happens when both profiles use R. Equal amounts land on the gray diagonal of C6. Show C7. R times Orange plus R times Blue is R[1, 1, 1]. Two terms can still give rank one. Two independent measurements paired with two independent profiles give rank two. If the learner wants the practical edit, continue without testing terminology.
+
+### C3 to C8  /  Keep the measurement step visible
+Return to the two contributions. Define x = [R, G, B] as one original pixel. Show [1, 0, 0] · x = R and [0, 0, 1] · x = B. Say that R and B are the results of those dot products. Then write R × Orange + G × [0, 0, 0] + B × Blue. Put those three vectors side by side in input order. This is the same calculation recorded as Ax. C8 shows the matrix. Its rows are [1, 0, 0], [0.6, 0, 0.4], [0, 0, 1]. On the water pixel [0, 60, 195], it returns [0, 78, 195]. This is a different rule from the Marigold filter. Use a fresh pixel for a prediction, such as [100, 80, 50], which becomes [100, 80, 50] here. Changing only its input green to 10 leaves the output unchanged.
+
+### Pick the reading that answers their question
+Each column describes one input’s contribution to all outputs. Each row measures one output from all inputs. One entry is the weight from a source column to a destination row. If they confuse these, point to the zero green column and the nonzero green row. Input green is ignored, yet the result can contain green. Reuse A2 or B3 if needed.
+
+### C9  /  Let them program an edit
+“Which weight would you increase to make blue water more turquoise while keeping the rim close to orange?” Start with C8. Reveal C9 after they reason. Raising blue-to-green from 0.4 to 0.8 adds 0.4B to green. Water gains 78, rim gains 6. The raw rule may exceed 255 elsewhere, so clamp only for display. Ask for a prediction on a new pixel only if useful. A sound explanation of that edit is a good stopping point. Connect it to the goal. They can now program an image filter by combining simpler rules they understand. If they pause, offer a checkpoint with their rule, last figure and unresolved question.
+
+### If the learner wants the general case
+With column vectors, f(x) = c(r^Tx) = (cr^T)x. Group the products differently while preserving their order. For arbitrary weights, column j of the sum is the sum of each profile multiplied by its jth weight. The columns equal our chosen profiles directly in C8 because the measurements select individual channels. A general column may mix several profiles.
+
+### What the mathematics covers
+The examples are linear per-pixel rules before display. Add all contributions first, then clamp each displayed channel to 0 through 255 and round. The displayed gamut and the linear span are different. A zero measurement vector or zero profile gives the zero map. Keep geometry, general outer products and SVD available for curiosity. The main lesson can end at a predicted image edit.
+
+Begin with the opening turn and wait for one answer.

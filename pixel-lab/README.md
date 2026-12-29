@@ -1,20 +1,30 @@
 # Pixel Lab
 
-Learn linear algebra by programming color filters. Start with the edge of a sandstone arch and finish by taking a matrix apart into simpler filters.
+Learn linear algebra by programming image filters. Start with a single color in Arches and work up to adjusting Yellowstone's blue water while keeping the orange rim.
 
-![Two neighboring Arches pixels have identical red values](Figures/01-edge.png)
+## Start in chat
 
-## Start with an AI tutor
+Paste this into a new chat that can open links.
 
-Download [index.html](index.html) using GitHub’s **Download raw file** button and open it in a browser. The editor works offline and has no dependencies. Select **Tutor prompt** and paste the full guide into a new chat. Use **Copy my state** to share a particular pixel, your settings and the result. Nothing is sent automatically.
+```text
+Teach me linear algebra through Pixel Lab. Read https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt and follow the lesson in this chat. Show the opening image, ask the first question and wait.
+```
 
-If your chat has access to this repository, you can send this instead.
+If the chat can't open GitHub, paste the contents of [Chat.txt](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt) instead. The guide includes the examples in text in case illustrations don't load.
 
-> Use the tutor guide in [Tutor.txt](https://github.com/jzhang621/interactive-lessons/blob/main/pixel-lab/Tutor.txt) and the PNGs in Figures to teach me linear algebra through Pixel Lab. Begin with the disappearing edge in Arches. Show me one visual experiment at a time. Let me test a hunch or ask for an explanation whenever I want.
+![One marked pixel before and after filtering](Figures/Start.png)
 
-Private repositories require an authorized connection. For chats without repository access, paste the prompt and attach a figure from the list below.
+## Where the lesson goes
 
-## Explore
+The tutor uses your predictions to decide where to begin. You can ask for an explanation, propose your own filter or ask to see where you are on the map.
+
+![The illustrated route from measuring a color to editing a matrix](Figures/Map1.png)
+
+[Full lesson guide](Chat.txt) · [Visual index](FIGURES.md) · [Reusable tutoring prompt](../TEACHING.md)
+
+## Optional offline editor
+
+Download [index.html](index.html) with GitHub’s **Download raw file** button and open it in a browser. Use **Copy my state** to share a pixel and its settings in chat. The editor has its own [experiment guide](Tutor.txt).
 
 | Experiment | Try this | Figures |
 | --- | --- | --- |
