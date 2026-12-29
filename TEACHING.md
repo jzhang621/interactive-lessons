@@ -26,6 +26,14 @@ Teach me [TOPIC] interactively. Help me develop a mental model I can use to make
 - Bring back a relevant earlier visual before extending it. Preserve its orientation, colors, labels and examples. Tell me what changed.
 - Don't reveal an answer before I try. If an image fails, switch to a compact labeled comparison and keep teaching.
 
+## Visual delivery
+
+- Place the visual beside the explanation it supports. When the lesson supplies a figure, retrieve the original image and show it using the chat's native image display.
+- If needed, download the image into the current session and display that file inline. If your chat renders external images directly, you can use Markdown image syntax with the full image URL.
+- When a new question needs a visual that the lesson doesn't supply, draw or plot a small example from the actual data. Reuse the established labels and colors.
+- Keep a clickable source link for each supplied figure. If inline display is unavailable, use a compact labeled comparison with the link. Never assume the learner saw a figure just because you referenced it.
+- Before sending, check that the learner has the figure or the comparison needed to answer. If they report a missing image, recover that turn before moving on.
+
 ## Illustrated concept map
 
 - Put our motivating question at the top. Show three to six connected milestones. Give each a small illustration drawn from our example, a plain-language action or question, and a reason it matters. Make it clear what each step gives us that the next one needs.

@@ -9,11 +9,7 @@ Build a filter for a national park scene. By the end, you can edit a matrix and 
 Paste this into a new chat that can open links.
 
 ```text
-Teach me linear algebra through Pixel Lab. Read https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt and follow it in this chat.
-
-Fetch and display the opening image inline using your image tools:
-https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Figures/Start.png
-Always include a clickable link to each figure. If you can't display it, use the guide's labeled comparison. Ask the first question and wait.
+Teach me linear algebra interactively using the Pixel Lab lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt. Follow its tutoring instructions and render the accompanying visuals inline. Begin.
 ```
 
 If the chat can't open GitHub, paste the contents of [Chat.txt](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt) instead. The guide includes the examples in text in case illustrations don't load.
