@@ -34,7 +34,7 @@ This lesson uses Yellowstone's Grand Prismatic Spring. A water pixel is [0,60,19
 
 ```html
 <div id="mi" data-weights="0,0,1" data-patch="46,28" data-view="numbers">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@5838ff06154cbbf188eef21a550f573788a2be76/pixel-lab/widgets/measurement-image.js" onerror="document.getElementById('mi').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/measurement-image.js" onerror="document.getElementById('mi').textContent='This app blocked the widget.'"></script>
 ```
 
 The rectangle on the photo marks the patch whose measurements are shown. Clicking the photo moves it. The three views show the patch as numbers, the patch as shades, and the entire image in grayscale.
@@ -54,15 +54,24 @@ Switch between red and blue. Which parts of the spring become lighter or darker?
 
 ### Visual
 
+Show these as two separate visuals. The first supports the observation that every shade of gray contains equal amounts of red, green and blue:
+
 ```html
-<div id="cp" data-measurement="195" data-profile="1,1,1">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@5838ff06154cbbf188eef21a550f573788a2be76/pixel-lab/widgets/color-profile.js" onerror="document.getElementById('cp').textContent='This app blocked the widget.'"></script>
+<div id="cs" data-profile="1,1,1">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/color-shades.js" onerror="document.getElementById('cs').textContent='This app blocked the widget.'"></script>
 ```
 
-The five swatches show the profile at measurements 0, 64, 128, 192 and 255. Dragging along the scale changes the measurement in the equation.
+The second supports the color profile and scalar multiplication:
+
+```html
+<div id="cp" data-measurement="195" data-profile="1,0.6,0.2">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/color-profile.js" onerror="document.getElementById('cp').textContent='This app blocked the widget.'"></script>
+```
+
+It opens on Marigold at 195. Dragging along the scale changes the measurement in the equation.
 
 ### Exploration
-Change the color profile to Marigold and drag through its shades. Try another profile at the same measurement, then the same profile at another measurement. Ready to move on once the learner understands that the profile sets the color and the measurement sets how much of it there is.
+Drag through the shades of Marigold, then switch to Grayscale and compare. Try another profile at the same measurement, then the same profile at another measurement. Ready to move on once the learner understands that the profile sets the color and the measurement sets how much of it there is.
 
 ## Unit 2.3 — Building your own filter
 ### Core teaching content
@@ -81,7 +90,7 @@ Try creating a filter that emphasizes the orange deposits surrounding the spring
 
 ```html
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@5838ff06154cbbf188eef21a550f573788a2be76/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
 ```
 
 Clicking either photo chooses the pixel traced through the two steps. Both vectors can be edited, and the color swatch is a color picker.
