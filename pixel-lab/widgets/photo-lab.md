@@ -46,16 +46,18 @@ Settings are attributes on this line of the code:
 #pl .w{display:grid;gap:2px;font-size:13px;text-align:center}
 #pl-msg:empty{display:none}
 #pl-msg{color:var(--text-danger,#a32d2d);font-size:13px}
-#pl .col{flex-direction:column;gap:2px;width:max-content;margin:8px auto;padding:4px 12px;text-align:center;font-size:15px}
+#pl .col{flex-direction:column;gap:2px;width:max-content;padding:4px 12px;text-align:center;font-size:15px}
 #pl input{width:64px;padding:4px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--border-strong,#bbb);border-radius:6px;background:transparent;color:inherit}
-#pl .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-#pl .card{padding:16px 14px;border:1px solid var(--border-strong,#ccc);border-top:4px solid;border-radius:8px}
-#pl .pair{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0}
-#pl .px{text-align:center;font-size:14px}
-#pl .px b,#pl .gap b{font-size:20px}
-#pl .gap{display:flex;gap:10px;align-items:center}
-#pl .track{flex:1;height:8px;border-radius:4px;background:var(--border-strong,#ddd);overflow:hidden}
-#pl .track i{display:block;height:100%}
+#pl .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:44px}
+#pl .card{padding:20px 12px 24px;border:1px solid var(--border-strong,#ccc);border-radius:12px}
+#pl .head{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:22px;font-size:19px;font-weight:500}
+#pl .head i{width:28px;height:28px;border-radius:50%;color:#fff;font:bold 16px/28px system-ui,sans-serif;text-align:center}
+#pl .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:16px 8px;align-items:center;justify-items:center}
+#pl .pair b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+#pl .side{display:grid;gap:10px;justify-items:center}
+#pl .sw{width:30px;height:30px;box-sizing:border-box;border:1px solid rgba(0,0,0,.25);border-radius:7px;color:#fff;font:bold 14px/28px system-ui,sans-serif;text-align:center;-webkit-text-stroke:3px #222;paint-order:stroke fill}
+#pl .diff{text-align:center;font-size:13px;line-height:1.3;color:var(--text-secondary,#666)}
+#pl .diff b{display:block;font-size:28px;color:var(--text-primary,#222)}
 #pl small{display:block;text-align:center;font-size:12px;margin-top:32px;color:var(--text-secondary,#666)}
 </style>
 <div id="pl" data-weights="1,0,0">
@@ -129,7 +131,7 @@ g2R2B7h5g4b5KR11g8b16i2g15b15g3
 bg2bKz2R2hg2h6g10R7g15b17g24b5`;
 const $=k=>document.getElementById('pl-'+k),root=document.getElementById('pl');
 const hash=s=>{let h=7;for(const c of s.replace(/\s+/g,''))h=(h*31+c.codePointAt(0))%1679616;return h.toString(36).padStart(4,'0')};
-const css=[...document.querySelectorAll('style')].map(s=>s.textContent).find(s=>s.includes('#pl .track'))||'';
+const css=[...document.querySelectorAll('style')].map(s=>s.textContent).find(s=>s.includes('#pl .diff'))||'';
 const check='Build check: photo '+hash(PALETTE+PHOTO)+' / code '+hash(pl.toString().replace(PALETTE,'').replace(PHOTO,''))+' / style '+hash(css)+' / layout '+hash(root.innerHTML);
 const letters='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const palette=PALETTE.trim().split(/\s+/).map(h=>[0,2,4].map(k=>parseInt(h.slice(k,k+2),16)));
@@ -146,17 +148,20 @@ patches.forEach((p,i)=>{
 const bx=p.x*6,by=p.y*6,tx=i?bx+42:bx-18;
 g.lineWidth=5;g.strokeStyle='#fff';g.strokeRect(bx,by,24,30);g.lineWidth=2.5;g.strokeStyle=p.color;g.strokeRect(bx,by,24,30);
 g.fillStyle=p.color;g.beginPath();g.arc(tx,by+15,11,0,7);g.fill();g.fillStyle='#fff';g.font='bold 14px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,tx,by+16);
-const card=document.createElement('div');card.className='card';card.style.borderTopColor=p.color;
-const side=(k,s)=>'<div class="px">'+k+' \u00b7 '+s[2]+'<div class="vec col">'+at(s[0],s[1]).map((v,i)=>'<span style="color:var(--'+'rgb'[i]+')">'+v+'</span>').join('')+'</div><b></b></div>';
-card.innerHTML='<strong>'+(i+1)+'. '+p.name+'</strong><div class="pair">'+side('A',p.a)+'<canvas width="88" height="110"></canvas>'+side('B',p.b)+'</div><div class="gap">Difference <span class="track"><i style="background:'+p.color+'"></i></span><b></b></div>';
+const card=document.createElement('div');card.className='card';
+const vec=(k,s)=>'<div class="side"><div class="sw" aria-hidden="true" style="background:'+rgb(at(s[0],s[1]))+'">'+k+'</div><div class="vec col" role="img" aria-label="'+k+', '+s[2]+': '+at(s[0],s[1])+'">'+at(s[0],s[1]).map(v=>'<span>'+v+'</span>').join('')+'</div></div>';
+card.innerHTML='<div class="head"><i style="background:'+p.color+'">'+(i+1)+'</i>'+p.name+'</div><div class="pair">'+vec('A',p.a)+'<canvas width="88" height="110"></canvas>'+vec('B',p.b)+'<b></b><div class="diff"><b></b>difference</div><b></b></div>';
 $('cards').append(card);
 const m=card.querySelector('canvas').getContext('2d');
 for(let y=0;y<5;y++)for(let x=0;x<4;x++){m.fillStyle=rgb(at(p.x+x,p.y+y));m.fillRect(x*22,y*22,22,22)}
+m.fillStyle='rgba(255,255,255,.35)';
+for(let k=1;k<4;k++)m.fillRect(k*22,0,1,110);
+for(let k=1;k<5;k++)m.fillRect(0,k*22,88,1);
 [p.a,p.b].forEach((s,k)=>{const X=(s[0]-p.x)*22,Y=(s[1]-p.y)*22;m.lineWidth=2;m.strokeStyle='#fff';m.strokeRect(X+1,Y+1,20,20);m.lineWidth=3;m.strokeStyle='#222';m.font='bold 13px system-ui';m.textAlign='center';m.textBaseline='middle';m.strokeText('AB'[k],X+11,Y+12);m.fillStyle='#fff';m.fillText('AB'[k],X+11,Y+12)});
-p.out=card.querySelectorAll('b');p.bar=card.querySelector('i');
+p.out=card.querySelectorAll('b');
 });
 function draw(){
-for(const p of patches){const A=dot(at(p.a[0],p.a[1])),B=dot(at(p.b[0],p.b[1])),d=Math.abs(A-B);p.out[0].textContent=fmt(A);p.out[1].textContent=fmt(B);p.out[2].textContent=fmt(d);p.bar.style.width=Math.min(100,d/1.28)+'%'}
+for(const p of patches){const A=dot(at(p.a[0],p.a[1])),B=dot(at(p.b[0],p.b[1])),d=Math.abs(A-B);p.out[0].textContent=fmt(A);p.out[2].textContent=fmt(B);p.out[1].textContent=fmt(d)}
 $('msg').textContent=bad.some(Boolean)?'Each weight needs a number from \u22121 to 1.':'';
 for(const b of $('presets').children)b.setAttribute('aria-pressed',presets[b.textContent].every((v,i)=>v===w[i]));
 }
