@@ -1,6 +1,6 @@
 # Widget: Representing a filter
 
-Lesson 3.4 aligns three scaled color profiles with the columns of the same filter matrix. Selecting a pixel changes both calculations together. Select a profile or a column to see its contribution alongside the sum of the other two columns.
+Lesson 4.4 aligns three scaled color profiles with the columns of the same filter matrix. Selecting a pixel changes both calculations together. Select a profile or a column to see its contribution alongside the sum of the other two columns.
 
 ## How to display it
 

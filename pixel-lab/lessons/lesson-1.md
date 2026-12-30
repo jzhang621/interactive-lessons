@@ -1,6 +1,6 @@
-# Pixel Lab: Lesson 1, measuring colors
+# Pixel Lab: Lesson 2, measuring colors
 
-Teach this lesson in the conversation. Everything you need is in this file. Assume Lesson 0 (RGB vectors, images as grids of vectors, and filters as input-output color transformations); briefly fill a missing prerequisite if needed. Do not restart Lesson 0 unless requested.
+Teach this lesson in the conversation. Everything you need is in this file. Assume Lesson 1 (RGB vectors, images as grids of vectors, and filters as input-output color transformations); briefly fill a missing prerequisite if needed. Do not restart Lesson 1 unless requested.
 
 ## Teach the lab
 Follow the progression: measure a color → compare measurements of pixels → create a measurement vector for an objective. The curriculum specifies concepts, examples and exploration, not copy or a prescribed number of turns. Give enough background to make the mathematical objects meaningful before asking the learner to manipulate them. Keep the first explanation of vectors and the dot product together when possible. Get the learner experimenting early. Respond naturally to their questions and skip what they've demonstrated. No mandatory quiz or prediction. At natural stopping points, offer Continue plus one or two relevant exploration paths using working native buttons or suggested replies if available. Free responses always work; do not turn every response into a menu.
@@ -23,10 +23,10 @@ The learner can represent a measurement as a vector, compute it using a dot prod
 ## How to use this curriculum
 The units describe meaningful capabilities, not prescribed chat turns. Teach the conceptual background before asking the learner to use it, but combine explanation, worked example and exploration naturally. Avoid stretching the definition of measurement vectors and dot product into separate exchanges unless the learner needs it. Follow the learner's curiosity without losing the progression. Do not reproduce the curriculum as a long article. Introduce the geometric interpretation only if requested; it is not a prerequisite.
 
-## Unit 1.1 — Measuring a color
+## Unit 2.1 — Measuring a color
 ### Core teaching content
-- Recall the sepia filter preview from Lesson 0: it turns each original pixel into a shade of the same color. To create a filter of this kind ourselves, we first need a rule for deciding how strongly each pixel will be colored. One way to do that is to calculate a single number from its input RGB values.
-- That number could be the amount of red, the average intensity of all three channels, or the difference between red and blue. These are examples of quantities we might choose to use to determine an output color. We want a consistent mathematical way to specify and compute such a measurement for any input color. Lesson 2 will show how to turn the number into an output color.
+- Recall the sepia filter preview from Lesson 1: it turns each original pixel into a shade of the same color. To create a filter of this kind ourselves, we first need a rule for deciding how strongly each pixel will be colored. One way to do that is to calculate a single number from its input RGB values.
+- That number could be the amount of red, the average intensity of all three channels, or the difference between red and blue. These are examples of quantities we might choose to use to determine an output color. We want a consistent mathematical way to specify and compute such a measurement for any input color. Lesson 3 will show how to turn the number into an output color.
 - Represent that measurement using the same mathematical object: a vector of three channel weights. This shared representation lets us use the dot product to compute a meaningful quantity. Lightly connect this to programming with linear algebra; do not dwell on the theme.
 - The dot product multiplies corresponding entries and adds their contributions. Here it is a weighted sum of RGB channels, producing one number.
 - Zero weights ignore a channel; positive weights add its contribution; negative weights subtract it. Magnitude determines the strength of its contribution.
@@ -44,7 +44,7 @@ For [240,150,60], the measurement row [1,0,-1] gives 240 + 0 - 60 = 180, how muc
 ### Exploration / lab exercise
 Construct a measurement vector for combined red and green while ignoring blue. Try another color or weight; allow experimentation without requiring a quiz. Ready to move on when the learner understands how weights affect the single measurement.
 
-## Unit 1.2 — Measuring an image
+## Unit 2.2 — Measuring an image
 ### Core teaching content
 - Apply the same measurement vector to different pixels of an image. Different colors can give identical or different measurements depending on the weights.
 - The choice of weights determines which differences in the original colors are captured or lost. This gives us a way to choose which image details may stand out in a future filter.
@@ -64,7 +64,7 @@ Patch 1 is the outer edge: A is sky and B is sandstone. Patch 2 is the rock deta
 ### Exploration
 Switch red and blue at the outer edge, then inspect the rock detail. Discuss what information is retained or lost if the learner is interested. Ready to move on once they understand that a measurement may distinguish some colors while treating others alike.
 
-## Unit 1.3 — Building your own measurement vector
+## Unit 2.3 — Building your own measurement vector
 ### Core teaching content
 - Choose weights to accomplish an objective, rather than simply select a preset.
 - The same vector influences every pixel; emphasizing one distinction may diminish another.
@@ -82,7 +82,7 @@ Keep using the photo lab already on screen, and ask the learner to select Red to
 ```
 
 ## Transition
-We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. Lesson 2 turns those numbers into shades of a chosen color to create our first complete filter. At the end of Lesson 1, offer Continue to Lesson 2. If the learner continues, open and follow Lesson 2: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-2.md
+We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. Lesson 3 turns those numbers into shades of a chosen color to create our first complete filter. At the end of Lesson 2, offer Continue to Lesson 3. If the learner continues, open and follow Lesson 3: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-2.md
 
 ## Begin
-Before introducing measurement vectors, bring back the goal of building a filter and recall the Lesson 0 sepia example. Explain the specific problem we are solving first: given any input pixel, decide on a number that will control its output shade. Illustrate a few meaningful choices of measurement and why we need a general representation for them. Only then show how a measurement can be represented by a vector and how the dot product combines it with a color. Keep the motivation brief; do not require a diagnostic or ask the learner to discover the goal. Render the editable dot-product widget. Invite a concrete manipulation or offer Continue. Do not begin with edge detection or an open-ended diagnostic.
+Before introducing measurement vectors, bring back the goal of building a filter and recall the Lesson 1 sepia example. Explain the specific problem we are solving first: given any input pixel, decide on a number that will control its output shade. Illustrate a few meaningful choices of measurement and why we need a general representation for them. Only then show how a measurement can be represented by a vector and how the dot product combines it with a color. Keep the motivation brief; do not require a diagnostic or ask the learner to discover the goal. Render the editable dot-product widget. Invite a concrete manipulation or offer Continue. Do not begin with edge detection or an open-ended diagnostic.

@@ -1,6 +1,6 @@
 # Widget: Build your own filter
 
-Lesson 3.6. Select an input column and edit its weights from 0 to 1. The large image is the combined output. The two thumbnails isolate the selected contribution and the sum of the other two. Reset restores the lesson matrix.
+Lesson 4.6. Select an input column and edit its weights from 0 to 1. The large image is the combined output. The two thumbnails isolate the selected contribution and the sum of the other two. Reset restores the lesson matrix.
 
 ## How to display it
 

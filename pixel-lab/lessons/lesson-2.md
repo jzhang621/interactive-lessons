@@ -1,6 +1,6 @@
-# Pixel Lab: Lesson 2, measure and scale
+# Pixel Lab: Lesson 3, measure and scale
 
-Teach this lesson in the conversation. Everything you need is in this file. Assume Lesson 1 (measurement vectors and the dot product); briefly fill a missing prerequisite if needed. Do not restart Lesson 1 unless requested.
+Teach this lesson in the conversation. Everything you need is in this file. Assume Lesson 2 (measurement vectors and the dot product); briefly fill a missing prerequisite if needed. Do not restart Lesson 2 unless requested.
 
 ## Teach the lab
 Follow the progression: turn measurements into shades of gray → represent a color scale with a color profile → combine a measurement vector and a color profile into a filter. The curriculum specifies concepts, examples and exploration, not copy or a prescribed number of turns. Give enough background to make the mathematical objects meaningful before asking the learner to manipulate them. Keep the explanation of a color profile and scalar multiplication together when possible. Get the learner experimenting early. Respond naturally to their questions and skip what they've demonstrated. No mandatory quiz or prediction. At natural stopping points, offer Continue plus one or two relevant exploration paths using working native buttons or suggested replies if available. Free responses always work; do not turn every response into a menu.
@@ -23,7 +23,7 @@ The learner can turn a measurement into a shade, represent a color scale with a 
 ## How to use this curriculum
 The units describe meaningful capabilities, not prescribed chat turns. Teach the conceptual background before asking the learner to use it, but combine explanation, worked example and exploration naturally. Avoid stretching the definition of a color profile and scalar multiplication into separate exchanges unless the learner needs it. Follow the learner's curiosity without losing the progression. Do not reproduce the curriculum as a long article. Introduce the geometric interpretation only if requested; it is not a prerequisite.
 
-## Unit 2.1 — From measurements to colors
+## Unit 3.1 — From measurements to colors
 ### Core teaching content
 - Taking the dot product of every pixel with a measurement vector gives us a grid of numbers.
 - Color each number with a shade of gray: 0 is black, 255 is white, and the values in between produce different shades.
@@ -44,7 +44,7 @@ The rectangle on the photo marks the patch whose measurements are shown. Clickin
 ### Exploration
 Switch between red and blue. Which parts of the spring become lighter or darker? Move from Numbers to Shades to Entire image so the learner sees that all three show the same measurements. Ready to move on once they understand that each shade of gray stands for one measurement.
 
-## Unit 2.2 — Representing a color scale
+## Unit 3.2 — Representing a color scale
 ### Core teaching content
 - Every shade of gray contains equal amounts of red, green and blue. We can express each shade as a multiple of the same vector, [1,1,1]. We'll call it a color profile.
 - Multiplying a vector by a number is scalar multiplication.
@@ -75,7 +75,7 @@ It opens on Marigold at 195. Dragging along the scale changes the measurement in
 ### Exploration
 Drag through the shades of Marigold, then switch to Grayscale and compare. Try another profile at the same measurement, then the same profile at another measurement. Ready to move on once the learner understands that the profile sets the color and the measurement sets how much of it there is.
 
-## Unit 2.3 — Building your own filter
+## Unit 3.3 — Building your own filter
 ### Core teaching content
 - Measure: take the dot product of the pixel with the measurement vector.
 - Scale: multiply the color profile by that measurement. Repeat for every pixel.
@@ -99,7 +99,7 @@ Try creating a filter that emphasizes the orange deposits surrounding the spring
 Clicking either photo chooses the pixel traced through the two steps. Both vectors can be edited, and the color swatch is a color picker.
 
 ## Transition
-We can now build a filter from one measurement and one color profile, and every pixel it produces is a shade of the same color. What if we want more than one color scale? That's Lesson 3. Stop at this transition unless the learner asks for more.
+We can now build a filter from one measurement and one color profile, and every pixel it produces is a shade of the same color. What if we want more than one color scale? That's Lesson 4. Stop at this transition unless the learner asks for more.
 
 ## Begin
-Recall that Lesson 1 ended with measurements, which are numbers and not yet colors. Explain that applying a measurement vector to every pixel gives a grid of numbers, and that we can color each number with a shade of gray. Render the measurement image widget. Invite the learner to compare red and blue, or offer Continue. Do not begin with rank or an open-ended diagnostic.
+Recall that Lesson 2 ended with measurements, which are numbers and not yet colors. Explain that applying a measurement vector to every pixel gives a grid of numbers, and that we can color each number with a shade of gray. Render the measurement image widget. Invite the learner to compare red and blue, or offer Continue. Do not begin with rank or an open-ended diagnostic.

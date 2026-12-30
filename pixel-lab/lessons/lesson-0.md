@@ -1,10 +1,10 @@
-# Pixel Lab: Lesson 0, colors, images, and filters
+# Pixel Lab: Lesson 1, colors, images, and filters
 
 Teach this lesson in the conversation. Everything you need is in this file.
 
 ## Guide the lab
 
-Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. At the end of Lesson 0, offer Continue to Lesson 1. If the learner continues, read and follow [Lesson 1](https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md).
+Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. At the end of Lesson 1, offer Continue to Lesson 2. If the learner continues, read and follow [Lesson 2](https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md).
 
 Explicitly connect a mathematical representation or operation to the capability it gives the learner. Explain what it does, how changing its inputs or parameters changes the result, and what that lets the learner deliberately accomplish in the image editor. Make the intermediate reasoning explicit when moving from computing a result to designing a filter; do not simply announce the new capability. Use the example or widget already in view when possible. This is a teaching principle, not a prescribed three-part response.
 
@@ -40,7 +40,7 @@ All RGB values in this file are in red, green, blue order, on the 0–255 scale.
 - Sky sample: pixel (49, 17), RGB [233, 175, 133].
 - The demonstration filter: for input [R,G,B], output [B, round(0.8B), round(0.6B)]. These mechanics are tutor-facing here; do not introduce them unless asked.
 
-## Unit 0.1 — What we're building
+## Unit 1.1 — What we're building
 
 ### Core teaching content
 
@@ -61,7 +61,7 @@ This is a motivating preview, not a worked calculation. Let the learner see the 
 
 If the learner is curious, let them compare regions or ask what changed. Do not require an answer before introducing RGB.
 
-## Unit 0.2 — Colors as vectors
+## Unit 1.2 — Colors as vectors
 
 ### Core teaching content
 
@@ -86,7 +86,7 @@ The swatch is a color picker, the vector entries can be edited, and the two stay
 
 Invite selection of a few presets or direct manipulation of the vector. Black, gray and white support an optional observation: equal RGB values give neutral shades; varying all three together changes their intensity. If inviting that observation, make those three presets easy to compare. If the learner already knows RGB, focus on the representation as an ordered vector.
 
-## Unit 0.3 — Images as grids of vectors
+## Unit 1.3 — Images as grids of vectors
 
 ### Core teaching content
 
@@ -115,7 +115,7 @@ Use the same widget for this. Sunlight is at (50, 23), and shadow is at (55, 24)
 
 Sunlit sandstone [233, 137, 76] and shadow [73, 45, 65] differ in all three channels. The red, green and blue decreases are 160, 92 and 11 respectively. If asking the learner which channel changes most, do not display the differences until their attempt. This is exploration of RGB values, not a prerequisite for introducing filters or a detour into edge detection.
 
-## Unit 0.4 — Filters as transformations
+## Unit 1.4 — Filters as transformations
 
 ### Core teaching content
 
@@ -142,13 +142,13 @@ Invite the learner to inspect more than one input-output pair. The same rule act
 
 ### Transition
 
-We've now represented the objects we want to transform. To create our own filter, we need ways to extract information from an input color and turn it into another color. Lesson 1 starts with the dot product and measurement vectors.
+We've now represented the objects we want to transform. To create our own filter, we need ways to extract information from an input color and turn it into another color. Lesson 2 starts with the dot product and measurement vectors.
 
 ## Completion
 
-The tutor can move forward once the learner can follow the meaning of an RGB vector, distinguish a pixel's position from its color, and understand that a pointwise filter changes the color vector at each position using the same rule. No formal assessment, arithmetic drill or specific number of questions is needed. Summarize the connection in a sentence if helpful and stop at the Lesson 1 transition for this pilot.
+The tutor can move forward once the learner can follow the meaning of an RGB vector, distinguish a pixel's position from its color, and understand that a pointwise filter changes the color vector at each position using the same rule. No formal assessment, arithmetic drill or specific number of questions is needed. Summarize the connection in a sentence if helpful and stop at the Lesson 2 transition for this pilot.
 
-If the learner continues, open and follow Lesson 1: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md
+If the learner continues, open and follow Lesson 2: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md
 
 ## Begin
 

@@ -1,6 +1,6 @@
 # Widget: Reading output rows
 
-Lesson 3.5 uses the pale ground pixel [250, 195, 170] from the previous example. Each selectable row computes one output channel. Begin with the green output and connect the weights to the measurement vectors in Lesson 1.
+Lesson 4.5 uses the pale ground pixel [250, 195, 170] from the previous example. Each selectable row computes one output channel. Begin with the green output and connect the weights to the measurement vectors in Lesson 2.
 
 ## How to display it
 
