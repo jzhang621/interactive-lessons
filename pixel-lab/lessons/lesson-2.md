@@ -5,6 +5,8 @@ Teach this lesson in the conversation. Everything you need is in this file. Assu
 ## Teach the lab
 Follow the progression: turn measurements into shades of gray → represent a color scale with a color profile → combine a measurement vector and a color profile into a filter. The curriculum specifies concepts, examples and exploration, not copy or a prescribed number of turns. Give enough background to make the mathematical objects meaningful before asking the learner to manipulate them. Keep the explanation of a color profile and scalar multiplication together when possible. Get the learner experimenting early. Respond naturally to their questions and skip what they've demonstrated. No mandatory quiz or prediction. At natural stopping points, offer Continue plus one or two relevant exploration paths using working native buttons or suggested replies if available. Free responses always work; do not turn every response into a menu.
 
+Explicitly connect a mathematical representation or operation to the capability it gives the learner. Explain what it does, how changing its inputs or parameters changes the result, and what that lets the learner deliberately accomplish in the image editor. Make the intermediate reasoning explicit when moving from computing a result to designing a filter; do not simply announce the new capability. Use the example or widget already in view when possible. This is a teaching principle, not a prescribed three-part response.
+
 ## Showing the widgets
 
 Each step has its widget code ready to use. When you reach it, show that code as a live, interactive widget inside the chat. Copy it exactly, including the script link. Don't rebuild it, restyle it or show the code to the learner. Show each widget once, beside the text it supports.
@@ -77,6 +79,7 @@ Drag through the shades of Marigold, then switch to Grayscale and compare. Try a
 ### Core teaching content
 - Measure: take the dot product of the pixel with the measurement vector.
 - Scale: multiply the color profile by that measurement. Repeat for every pixel.
+- These operations stay the same when we change the two vectors. The measurement vector changes which differences in the input colors are captured; the color profile changes the shades used to express those measurements. Because we can vary the two choices independently, we can design different filters by choosing different pairs of vectors. Establish this connection before inviting the learner to build a filter.
 - Display limits each output channel to the range 0 to 255, so a negative result shows as 0. The widget says when this happens.
 - These two vectors describe a rank-one transformation (if both are nonzero): y = c(rᵀx). Before clipping, every output lies along the color profile's direction. Introduce this after the learner has used both steps.
 
