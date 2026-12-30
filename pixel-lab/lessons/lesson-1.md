@@ -79,7 +79,7 @@ Keep using the photo lab already on screen, and ask the learner to select Red to
 ```
 
 ## Transition
-We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. Lesson 2 turns those numbers into shades of a chosen color to create our first complete filter. Stop at this transition unless the learner asks for more.
+We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. Lesson 2 turns those numbers into shades of a chosen color to create our first complete filter. At the end of Lesson 1, offer Continue to Lesson 2. If the learner continues, open and follow Lesson 2: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-2.md
 
 ## Begin
 Introduce the goal of measuring relevant properties of colors for our image filter, show how a measurement can also be represented by a vector and how the dot product combines it with a color. Render the editable dot-product widget. Invite a concrete manipulation or offer Continue. Do not begin with edge detection or an open-ended diagnostic.

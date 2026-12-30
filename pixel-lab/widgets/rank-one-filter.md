@@ -28,3 +28,8 @@ Settings are attributes on this line of the code:
 | `data-profile` | Starting color profile | Three numbers from 0 to 1, separated by commas |
 
 ## Code
+
+```html
+<div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@5838ff06154cbbf188eef21a550f573788a2be76/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
+```

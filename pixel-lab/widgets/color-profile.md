@@ -27,3 +27,8 @@ Settings are attributes on this line of the code:
 | `data-profile` | Starting color profile | Three numbers from 0 to 1, separated by commas |
 
 ## Code
+
+```html
+<div id="cp" data-measurement="195" data-profile="1,1,1">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@5838ff06154cbbf188eef21a550f573788a2be76/pixel-lab/widgets/color-profile.js" onerror="document.getElementById('cp').textContent='This app blocked the widget.'"></script>
+```

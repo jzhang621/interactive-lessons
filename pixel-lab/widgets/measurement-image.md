@@ -28,3 +28,8 @@ Settings are attributes on this line of the code:
 | `data-view` | Starting view | `numbers`, `shades` or `image` |
 
 ## Code
+
+```html
+<div id="mi" data-weights="0,0,1" data-patch="46,28" data-view="numbers">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@5838ff06154cbbf188eef21a550f573788a2be76/pixel-lab/widgets/measurement-image.js" onerror="document.getElementById('mi').textContent='This app blocked the widget.'"></script>
+```
