@@ -29,8 +29,8 @@ Settings are attributes on this line of the code:
 
 ```html
 <style>
-#px{--r:var(--text-tint-red,#b3473e);--g:var(--text-tint-green,#3a7d55);--b:var(--text-tint-blue,#41689e);max-width:600px;margin:auto;padding:24px 16px;border:1px solid var(--border-strong,#ccc);border-radius:12px;background:var(--surface-2,#fff);color:var(--text-primary,#222);font:16px/1.4 system-ui,sans-serif;text-align:center}
-#px .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin:0 0 36px}
+#px{--r:var(--text-tint-red,#b3473e);--g:var(--text-tint-green,#3a7d55);--b:var(--text-tint-blue,#41689e);max-width:600px;margin:auto;padding:32px 16px;border:1px solid var(--border-strong,#ccc);border-radius:12px;background:var(--surface-2,#fff);color:var(--text-primary,#222);font:16px/1.4 system-ui,sans-serif;text-align:center}
+#px .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin:0 0 52px}
 #px button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--border-strong,#bbb);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
 #px button[aria-pressed=true]{outline:2px solid #5078ae}
 #px .vec{position:relative;display:flex;gap:8px;padding:8px 14px;font-size:20px;font-variant-numeric:tabular-nums}
@@ -52,8 +52,8 @@ Settings are attributes on this line of the code:
 #px .term{padding:10px 4px;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums}
 #px .term b{display:block;font-size:22px;font-weight:500}
 #px-msg{font-size:13px;color:var(--text-danger,#a32d2d)}
-#px-msg:not(:empty){margin:-20px 0 16px}
-#px small{display:block;margin-top:20px;font-size:12px;color:var(--text-secondary,#666)}
+#px-msg:not(:empty){margin:-34px 0 16px}
+#px small{display:block;margin-top:32px;font-size:12px;color:var(--text-secondary,#666)}
 </style>
 <div id="px" data-weights="1,0,-1" data-rgb="240,150,60">
 <div class="row" id="px-presets"></div>

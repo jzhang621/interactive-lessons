@@ -33,29 +33,39 @@ Settings are attributes on this line of the code:
 
 ```html
 <style>
-#pl{max-width:640px;margin:auto;padding:16px;border:1px solid var(--border-strong,#ccc);border-radius:12px;background:var(--surface-2,#fff);color:var(--text-primary,#222);font:16px/1.5 system-ui,sans-serif}
+#pl{--r:var(--text-tint-red,#b3473e);--g:var(--text-tint-green,#3a7d55);--b:var(--text-tint-blue,#41689e);max-width:640px;margin:auto;padding:16px 16px 32px;border:1px solid var(--border-strong,#ccc);border-radius:12px;background:var(--surface-2,#fff);color:var(--text-primary,#222);font:16px/1.5 system-ui,sans-serif}
 #pl canvas{display:block;image-rendering:pixelated}
 #pl-photo{width:100%;border-radius:6px}
-#pl .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:14px 0}
+#pl .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:36px 0}
 #pl button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--border-strong,#bbb);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
 #pl button[aria-pressed=true]{outline:2px solid #5078ae}
-#pl .vec{display:flex;gap:8px;padding:6px 10px;border:solid currentColor;border-width:0 2px;border-radius:6px}
-#pl .col{flex-direction:column;gap:0;padding:2px 8px;text-align:center;font-size:15px}
+#pl .vec{position:relative;display:flex;gap:8px;padding:8px 14px;font-variant-numeric:tabular-nums}
+#pl .vec::before,#pl .vec::after{content:'';position:absolute;top:0;bottom:0;width:6px;border:2px solid currentColor}
+#pl .vec::before{left:0;border-right:0}
+#pl .vec::after{right:0;border-left:0}
+#pl .w{display:grid;gap:2px;font-size:13px;text-align:center}
+#pl-msg:empty{display:none}
+#pl-msg{color:var(--text-danger,#a32d2d);font-size:13px}
+#pl .col{flex-direction:column;gap:2px;width:max-content;margin:8px auto;padding:4px 12px;text-align:center;font-size:15px}
 #pl input{width:64px;padding:4px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--border-strong,#bbb);border-radius:6px;background:transparent;color:inherit}
 #pl .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-#pl .card{padding:12px;border:1px solid var(--border-strong,#ccc);border-top:4px solid;border-radius:8px}
-#pl .pair{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:10px 0}
+#pl .card{padding:16px 14px;border:1px solid var(--border-strong,#ccc);border-top:4px solid;border-radius:8px}
+#pl .pair{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0}
 #pl .px{text-align:center;font-size:14px}
 #pl .px b,#pl .gap b{font-size:20px}
 #pl .gap{display:flex;gap:10px;align-items:center}
 #pl .track{flex:1;height:8px;border-radius:4px;background:var(--border-strong,#ddd);overflow:hidden}
 #pl .track i{display:block;height:100%}
-#pl small{display:block;text-align:center;font-size:12px;margin-top:14px}
+#pl small{display:block;text-align:center;font-size:12px;margin-top:32px;color:var(--text-secondary,#666)}
 </style>
 <div id="pl" data-weights="1,0,0">
 <canvas id="pl-photo" width="576" height="324" role="img" aria-label="Pixel art of a sandstone arch with two small patches marked 1 and 2"></canvas>
 <div class="row" id="pl-presets"></div>
-<div class="row"><span>Measurement vector</span><div class="vec"><input id="pl-w0" aria-label="Red weight"><input id="pl-w1" aria-label="Green weight"><input id="pl-w2" aria-label="Blue weight"></div></div>
+<div class="row"><div class="vec">
+<label class="w" style="color:var(--r)">R<input id="pl-w0" aria-label="Red weight" aria-describedby="pl-msg"></label>
+<label class="w" style="color:var(--g)">G<input id="pl-w1" aria-label="Green weight" aria-describedby="pl-msg"></label>
+<label class="w" style="color:var(--b)">B<input id="pl-w2" aria-label="Blue weight" aria-describedby="pl-msg"></label>
+</div></div>
 <div class="row" id="pl-msg" aria-live="polite"></div>
 <div class="cards" id="pl-cards"></div>
 <small id="pl-check"></small>
@@ -125,9 +135,9 @@ const letters='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const palette=PALETTE.trim().split(/\s+/).map(h=>[0,2,4].map(k=>parseInt(h.slice(k,k+2),16)));
 const photo=PHOTO.trim().split(/\s+/).map(r=>[...r.matchAll(/([a-zA-Z])(\d*)/g)].flatMap(m=>Array(+m[2]||1).fill(palette[letters.indexOf(m[1])]||[255,0,255])));
 const at=(x,y)=>(photo[y]||[])[x]||[255,0,255],rgb=c=>'rgb('+c+')';
-const fmt=n=>String(Math.round(n*100)/100).replace('-','\u2212');
+const fmt=n=>Math.abs(n-1/3)<1e-9?'\u2153':String(Math.round(n*100)/100).replace('-','\u2212');
 const patches=[{name:'Outer edge',color:'#2f8f83',x:48,y:15,a:[49,17,'Sky'],b:[50,17,'Sandstone']},{name:'Rock detail',color:'#b8692a',x:53,y:22,a:[54,24,'Sandstone'],b:[55,24,'Shadow']}];
-const presets={'Red':[1,0,0],'Green':[0,1,0],'Blue':[0,0,1],'Average':[1/3,1/3,1/3],'Red \u2212 Blue':[1,0,-1]};
+const presets={'Red':[1,0,0],'Green':[0,1,0],'Blue':[0,0,1],'Average':[1/3,1/3,1/3],'Red \u2212 blue':[1,0,-1]};
 let w=root.dataset.weights.split(',').map(Number);
 const bad=[0,0,0],dot=c=>w[0]*c[0]+w[1]*c[1]+w[2]*c[2];
 const g=$('photo').getContext('2d');
@@ -137,7 +147,7 @@ const bx=p.x*6,by=p.y*6,tx=i?bx+42:bx-18;
 g.lineWidth=5;g.strokeStyle='#fff';g.strokeRect(bx,by,24,30);g.lineWidth=2.5;g.strokeStyle=p.color;g.strokeRect(bx,by,24,30);
 g.fillStyle=p.color;g.beginPath();g.arc(tx,by+15,11,0,7);g.fill();g.fillStyle='#fff';g.font='bold 14px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,tx,by+16);
 const card=document.createElement('div');card.className='card';card.style.borderTopColor=p.color;
-const side=(k,s)=>'<div class="px">'+k+' \u00b7 '+s[2]+'<div class="vec col">'+at(s[0],s[1]).map(v=>'<span>'+v+'</span>').join('')+'</div><b></b></div>';
+const side=(k,s)=>'<div class="px">'+k+' \u00b7 '+s[2]+'<div class="vec col">'+at(s[0],s[1]).map((v,i)=>'<span style="color:var(--'+'rgb'[i]+')">'+v+'</span>').join('')+'</div><b></b></div>';
 card.innerHTML='<strong>'+(i+1)+'. '+p.name+'</strong><div class="pair">'+side('A',p.a)+'<canvas width="88" height="110"></canvas>'+side('B',p.b)+'</div><div class="gap">Difference <span class="track"><i style="background:'+p.color+'"></i></span><b></b></div>';
 $('cards').append(card);
 const m=card.querySelector('canvas').getContext('2d');
@@ -152,12 +162,11 @@ for(const b of $('presets').children)b.setAttribute('aria-pressed',presets[b.tex
 }
 function setWeights(v){w=[...v];w.forEach((x,i)=>{$('w'+i).value=fmt(x);bad[i]=0});draw()}
 for(const name in presets){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>setWeights(presets[name]);$('presets').append(b)}
-[0,1,2].forEach(i=>$('w'+i).oninput=e=>{const t=e.target.value.trim().replace('\u2212','-'),v=Number(t);bad[i]=t===''||!(Math.abs(v)<=1);if(!bad[i])w[i]=v;draw()});
+[0,1,2].forEach(i=>$('w'+i).oninput=e=>{const t=e.target.value.trim().replace('\u2212','-'),v=t==='\u2153'?1/3:Number(t);bad[i]=t===''||!(Math.abs(v)<=1);if(!bad[i])w[i]=v;draw()});
 setWeights(w);
 $('check').textContent=check;
 })();
 </script>
-
 ```
 
 End of widget file.
