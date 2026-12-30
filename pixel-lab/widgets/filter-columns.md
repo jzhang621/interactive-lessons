@@ -1,6 +1,6 @@
 # Widget: Representing a filter
 
-Lesson 3.4 aligns three scaled color profiles with the columns of the same filter matrix. Selecting a pixel changes both calculations together.
+Lesson 3.4 aligns three scaled color profiles with the columns of the same filter matrix. Selecting a pixel changes both calculations together. Select a profile or a column to see its contribution alongside the sum of the other two columns.
 
 ## How to display it
 
@@ -10,11 +10,11 @@ Lesson 3.4 aligns three scaled color profiles with the columns of the same filte
 
 ## Settings
 
-No startup configuration required. Choose Pale ground, Orange deposits or Blue water.
+No startup configuration required. Start with pale ground and the blue column. Choose a sample pixel and select any column.
 
 ## Code
 
 ```html
-<div id="pack34" role="group" aria-label="Expanded and matrix forms of one filter">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@09bec4466844db8c75ac28a6b6a24be9d5c4664e/pixel-lab/widgets/filter-columns.js" onerror="document.getElementById('pack34').textContent='This app blocked the widget.'"></script>
+<div id="pack34" role="group" aria-label="Read a filter matrix by column">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@62f37e82bb3cad4a4eade65ad9fe7f4bd3afb0ec/pixel-lab/widgets/filter-columns.js" onerror="document.getElementById('pack34').textContent='This app blocked the widget.'"></script>
 ```
