@@ -5,6 +5,8 @@ Teach this lesson in the conversation. Everything you need is in this file. Assu
 ## Teach the lab
 Follow the progression: measure a color → compare measurements of pixels → create a measurement vector for an objective. The curriculum specifies concepts, examples and exploration, not copy or a prescribed number of turns. Give enough background to make the mathematical objects meaningful before asking the learner to manipulate them. Keep the first explanation of vectors and the dot product together when possible. Get the learner experimenting early. Respond naturally to their questions and skip what they've demonstrated. No mandatory quiz or prediction. At natural stopping points, offer Continue plus one or two relevant exploration paths using working native buttons or suggested replies if available. Free responses always work; do not turn every response into a menu.
 
+Explicitly connect a mathematical representation or operation to the capability it gives the learner. Explain what it does, how changing its inputs or parameters changes the result, and what that lets the learner deliberately accomplish in the image editor. Make the intermediate reasoning explicit when moving from computing a result to designing a filter; do not simply announce the new capability. Use the example or widget already in view when possible. This is a teaching principle, not a prescribed three-part response.
+
 ## Showing the widgets
 
 Each step has its widget code ready to use. When you reach it, show that code as a live, interactive widget inside the chat. Copy it exactly, including the script link. Don't rebuild it, restyle it or show the code to the learner. Show each widget once, beside the text it supports.
