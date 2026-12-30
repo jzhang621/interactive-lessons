@@ -19,5 +19,5 @@ No startup configuration required. Select any of three pixel samples.
 
 ```html
 <div id="lab32" role="group" aria-label="Adding colors">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@723d6a400651b2c891cffbd6de7997ca564fc5bb/pixel-lab/widgets/adding-colors.js" onerror="document.getElementById('lab32').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@86688003d86d8e114de2bc7de7ec65b554a2eef7/pixel-lab/widgets/adding-colors.js" onerror="document.getElementById('lab32').textContent='This app blocked the widget.'"></script>
 ```
