@@ -23,25 +23,51 @@
 #pack34 .result{grid-column:6}
 #pack34 .pin{display:flex;align-items:center;gap:6px}
 @container(max-width:460px){#pack34 .plan{width:100%}#pack34 .v{padding:3px 4px}#pack34 button{font-size:12px;padding:7px 5px}#pack34 small{font-size:11px}#pack34 .sw{width:22px;height:22px}}
+#pack34 .plan{grid-template-columns:repeat(3,1fr) .7fr .26fr .76fr}
+#pack34 .plan button{padding:4px 0;border:1px solid transparent;background:none;color:inherit;display:grid;justify-items:center;gap:5px;width:84%;border-radius:8px}
+#pack34 .plan button[aria-pressed=true]{background:var(--tint);border-color:var(--edge)}
+#pack34 .plan .term{display:block}
+#pack34 .plan .term button{margin:auto}
+#pack34 .plus{top:50%;right:0}
+#pack34 .matrix button{width:80%;font:inherit;gap:2px}
+#pack34 .matrix{padding:0}
+#pack34 .hit{background:var(--tint);outline:1px solid var(--edge)}
+#pack34 .selected{color:var(--ink);font-weight:600}
+#pack34 .explain{max-width:520px;margin:14px auto 0;padding-top:12px;border-top:1px solid var(--line);text-align:left;line-height:1.5}
+#pack34 .mathline{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px auto;font:clamp(16px,3.5cqw,20px) Georgia,serif}
+#pack34 .mathline .sw{margin-right:3px}
+#pack34 .num{font:inherit;border-radius:4px;padding:2px 4px;background:var(--tint)}
+#pack34 .down{line-height:1}
+@container(max-width:420px){#pack34 .plan button{font-size:15px}#pack34 .matrix button{width:86%}#pack34 .mathline{gap:5px}#pack34 .plan{grid-template-columns:repeat(3,1fr) .78fr .22fr .8fr}#pack34 .plan .term button{width:81%}}
 </style>
-<div id="pack34" role="group" aria-label="Expanded and matrix forms of one filter">
+<div id="pack34" role="group" aria-label="Read a filter matrix by column">
 <div class="controls"><button>Pale ground</button><button>Orange deposits</button><button>Blue water</button></div>
-<div class="plan" aria-live="polite"></div>
+<div class="plan"></div>
+<div class="explain" aria-live="polite"></div>
 </div>
 <script>
 (()=>{
-const root=document.getElementById('pack34'),bs=[...root.querySelectorAll('button')],plan=root.querySelector('.plan');
-const P=[[1,.6,0],[0,0,0],[0,.4,1]],samples=[[250,195,170],[255,150,15],[0,60,195]];
-const box=(v,i)=>'<span class="t'+i+'">'+v+'</span>',vec=(v,c=-1)=>'<div class="v">'+v.map((n,i)=>box(n,c===3?i:c)).join('')+'</div>',sw=v=>'<i class="sw" style="background:rgb('+v.join(',')+')"></i>';
-function draw(k){
-const x=samples[k],layers=P.map((p,i)=>p.map(n=>Math.round(n*x[i]))),y=x.map((_,i)=>layers.reduce((s,v)=>s+v[i],0));
-bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
-plan.innerHTML=['Red','Green','Blue'].map(s=>'<small>'+s+' input</small>').join('')+'<small class="result">Output</small>'+
-P.map((p,i)=>'<div class="term"><div><span class="factor t'+i+'">'+x[i]+'</span> ×</div>'+vec(p,i)+(i<2?'<span class="plus">+</span>':'')+'</div>').join('')+
-'<span class="eq">=</span>'+vec(y)+layers.map(sw).join('')+'<span class="result">'+sw(y)+'</span>'+
-'<span class="down">↓</span>'.repeat(3)+'<div style="grid-column:1/4"><small>Filter matrix</small></div><small>Input</small><small class="result">Output</small>'+
-'<div class="matrix">'+[0,1,2].map(i=>P.map((p,j)=>box(p[i],j)).join('')).join('')+'</div>'+vec(x,3)+'<span>=</span>'+vec(y)+'<span style="grid-column:4">'+sw(x)+'</span><span class="result">'+sw(y)+'</span>';
+const root=document.getElementById('pack34'),plan=root.querySelector('.plan'),choices=root.querySelectorAll('.controls button'),notes=root.querySelector('.explain');
+const profiles=[[1,.6,0],[0,0,0],[0,.4,1]],samples=[[250,195,170],[255,150,15],[0,60,195]],names=['Red','Green','Blue'],ordinal=['first','second','third'];
+const sw=v=>'<i class="sw" style="background:rgb('+v.join(',')+')"></i>',cells=(a,active=-1)=>a.map((v,i)=>'<span class="'+(i===active?'hit':'')+'">'+v+'</span>').join(''),vec=(v,active)=>'<div class="v">'+cells(v,active)+'</div>';
+let sample=0,col=2;
+function draw(){
+const x=samples[sample],parts=profiles.map((v,i)=>v.map(n=>Math.round(n*x[i]))),y=x.map((_,j)=>parts.reduce((a,p)=>a+p[j],0));
+root.style.setProperty('--tint',['light-dark(#fff0d8,#5c3c19)','light-dark(#eeeeeb,#414140)','light-dark(#e0edff,#203f62)'][col]);
+root.style.setProperty('--edge',['#d19a4b','#93938e','#739ad1'][col]);
+choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===sample));
+const select=(i,content,kind)=>'<button data-col="'+i+'" data-kind="'+kind+'" aria-label="Inspect '+names[i].toLowerCase()+' input '+kind+'" aria-pressed="'+(i===col)+'">'+content+'</button>';
+plan.innerHTML=names.map((n,i)=>'<small class="'+(i===col?'selected':'')+'">'+n+' input</small>').join('')+'<small class="result">Output</small>'+
+profiles.map((v,i)=>'<div class="term">'+select(i,'<div>'+x[i]+' ×</div>'+vec(v)+sw(parts[i]),'contribution')+(i<2?'<span class="plus">+</span>':'')+'</div>').join('')+
+'<div class="eq">=</div><div class="term">'+vec(y)+sw(y)+'</div>'+
+'<span class="down">↓</span>'.repeat(3)+'<small style="grid-column:1/4">Filter matrix</small><small>Input</small><small class="result">Output</small>'+
+'<div class="matrix">'+profiles.map((v,i)=>select(i,cells(v),'column')).join('')+'</div>'+vec(x,col)+'<div>=</div>'+vec(y)+'<span style="grid-column:4">'+sw(x)+'</span><span class="result">'+sw(y)+'</span>';
+const v=parts[col],rest=y.map((n,i)=>n-v[i]);
+let msg=col===1?'The second column is all zeros. Even though this pixel contains '+x[1]+' units of green, that channel contributes nothing to the output.':x[col]===0?'This pixel contains no red, so the orange profile contributes nothing.':col===2?'The blue input ('+x[2]+') scales the third column. Its contribution adds '+v[1]+' units of green and '+v[2]+' units of blue to the output.':'The red input ('+x[0]+') scales the first column. Its contribution adds '+v[0]+' units of red and '+v[1]+' units of green to the output.';
+const term=(a,t,h)=>'<div style="display:grid;gap:5px;justify-items:center"><small>'+t+'</small>'+sw(a)+'<div class="'+(h?'num':'')+'">'+vec(a)+'</div></div>';
+notes.innerHTML=msg+'<div class="mathline">'+term(v,names[col]+' contribution',true)+' + '+term(rest,'Other columns',false)+' = '+term(y,'Output',false)+'</div>';
 }
-bs.forEach((b,i)=>b.onclick=()=>draw(i));draw(0)
+plan.onclick=e=>{let b=e.target.closest('button');if(!b)return;col=Number(b.dataset.col);let kind=b.dataset.kind;draw();plan.querySelector('[data-kind="'+kind+'"][data-col="'+col+'"]').focus({preventScroll:true})};
+choices.forEach((b,i)=>b.onclick=()=>{sample=i;draw()});draw()
 })();
 </script>
