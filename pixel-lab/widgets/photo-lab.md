@@ -56,7 +56,7 @@ Settings are attributes on this line of the code:
 #pl .pair b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
 #pl .side{display:grid;gap:10px;justify-items:center}
 #pl .sw{width:30px;height:30px;box-sizing:border-box;border:1px solid rgba(0,0,0,.25);border-radius:7px;color:#fff;font:bold 14px/28px system-ui,sans-serif;text-align:center;-webkit-text-stroke:3px #222;paint-order:stroke fill}
-#pl .diff{text-align:center;font-size:13px;line-height:1.3;color:var(--text-secondary,#666)}
+#pl .diff{text-align:center;font-size:13px;line-height:1.3;white-space:nowrap;color:var(--text-secondary,#666)}
 #pl .diff b{display:block;font-size:28px;color:var(--text-primary,#222)}
 #pl small{display:block;text-align:center;font-size:12px;margin-top:32px;color:var(--text-secondary,#666)}
 </style>
@@ -150,7 +150,7 @@ g.lineWidth=5;g.strokeStyle='#fff';g.strokeRect(bx,by,24,30);g.lineWidth=2.5;g.s
 g.fillStyle=p.color;g.beginPath();g.arc(tx,by+15,11,0,7);g.fill();g.fillStyle='#fff';g.font='bold 14px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,tx,by+16);
 const card=document.createElement('div');card.className='card';
 const vec=(k,s)=>'<div class="side"><div class="sw" aria-hidden="true" style="background:'+rgb(at(s[0],s[1]))+'">'+k+'</div><div class="vec col" role="img" aria-label="'+k+', '+s[2]+': '+at(s[0],s[1])+'">'+at(s[0],s[1]).map(v=>'<span>'+v+'</span>').join('')+'</div></div>';
-card.innerHTML='<div class="head"><i style="background:'+p.color+'">'+(i+1)+'</i>'+p.name+'</div><div class="pair">'+vec('A',p.a)+'<canvas width="88" height="110"></canvas>'+vec('B',p.b)+'<b></b><div class="diff"><b></b>difference</div><b></b></div>';
+card.innerHTML='<div class="head"><i style="background:'+p.color+'">'+(i+1)+'</i>'+p.name+'</div><div class="pair">'+vec('A',p.a)+'<canvas width="88" height="110"></canvas>'+vec('B',p.b)+'<b></b><div class="diff"><b></b><span></span></div><b></b></div>';
 $('cards').append(card);
 const m=card.querySelector('canvas').getContext('2d');
 for(let y=0;y<5;y++)for(let x=0;x<4;x++){m.fillStyle=rgb(at(p.x+x,p.y+y));m.fillRect(x*22,y*22,22,22)}
@@ -158,10 +158,10 @@ m.fillStyle='rgba(255,255,255,.35)';
 for(let k=1;k<4;k++)m.fillRect(k*22,0,1,110);
 for(let k=1;k<5;k++)m.fillRect(0,k*22,88,1);
 [p.a,p.b].forEach((s,k)=>{const X=(s[0]-p.x)*22,Y=(s[1]-p.y)*22;m.lineWidth=2;m.strokeStyle='#fff';m.strokeRect(X+1,Y+1,20,20);m.lineWidth=3;m.strokeStyle='#222';m.font='bold 13px system-ui';m.textAlign='center';m.textBaseline='middle';m.strokeText('AB'[k],X+11,Y+12);m.fillStyle='#fff';m.fillText('AB'[k],X+11,Y+12)});
-p.out=card.querySelectorAll('b');
+p.out=card.querySelectorAll('b');p.sub=card.querySelector('.diff span');
 });
 function draw(){
-for(const p of patches){const A=dot(at(p.a[0],p.a[1])),B=dot(at(p.b[0],p.b[1])),d=Math.abs(A-B);p.out[0].textContent=fmt(A);p.out[2].textContent=fmt(B);p.out[1].textContent=fmt(d)}
+for(const p of patches){const A=dot(at(p.a[0],p.a[1])),B=dot(at(p.b[0],p.b[1])),d=Math.abs(A-B);p.out[0].textContent=fmt(A);p.out[2].textContent=fmt(B);p.out[1].textContent=fmt(d);const lo=Math.min(A,B);p.sub.textContent=fmt(Math.max(A,B))+' \u2212 '+(lo<0?'('+fmt(lo)+')':fmt(lo))}
 $('msg').textContent=bad.some(Boolean)?'Each weight needs a number from \u22121 to 1.':'';
 for(const b of $('presets').children)b.setAttribute('aria-pressed',presets[b.textContent].every((v,i)=>v===w[i]));
 }
