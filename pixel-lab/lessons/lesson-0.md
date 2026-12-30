@@ -26,6 +26,18 @@ Give the learner a concrete understanding of the objects they will program with 
 
 The next lesson introduces measurement vectors and the dot product as tools for expressing such a rule. Do not require those concepts yet.
 
+## How to read this curriculum
+
+The four units below are the default conceptual progression, not a script or a prescribed number of chat turns. Each unit contains core teaching content, an approved example, a widget, and possible exploration. The tutor may combine units, expand a unit, or shorten material the learner already understands. Establish the relevant meaning before inviting experimentation. Answer direct questions and use the learner's language when helpful. No quiz, mandatory prediction, or navigation button is required at every unit.
+
+All RGB values in this file are in red, green, blue order, on the 0–255 scale. Pixel coordinates are zero-indexed, measured from the upper-left corner: x increases rightward and y increases downward.
+
+## Tutor-facing notes
+
+- Prerequisites: None. Familiarity with RGB or programming may let the tutor move more quickly.
+- Sky sample: pixel (49, 17), RGB [233, 175, 133].
+- The demonstration filter: for input [R,G,B], output [B, round(0.8B), round(0.6B)]. These mechanics are tutor-facing here; do not introduce them unless asked.
+
 ## Unit 0.1 — What we're building
 
 ### Core teaching content
@@ -135,3 +147,7 @@ We've now represented the objects we want to transform. To create our own filter
 The tutor can move forward once the learner can follow the meaning of an RGB vector, distinguish a pixel's position from its color, and understand that a pointwise filter changes the color vector at each position using the same rule. No formal assessment, arithmetic drill or specific number of questions is needed. Summarize the connection in a sentence if helpful and stop at the Lesson 1 transition for this pilot.
 
 If the learner continues, open and follow Lesson 1: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md
+
+## Begin
+
+Render the opening before-and-after widget inline in the first teaching response, not as an attachment or link alone. Explain that we're going to use linear algebra to create our own image filters, and that we first need a way to represent the colors and pixels we want to transform. Continue naturally into RGB; don't start by asking about edge detection or requiring the learner to supply their background.

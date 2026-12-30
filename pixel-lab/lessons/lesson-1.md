@@ -1,6 +1,9 @@
 # Pixel Lab: Lesson 1, measuring colors
 
-Teach this lesson in the conversation. Everything you need is in this file.
+Teach this lesson in the conversation. Everything you need is in this file. Assume Lesson 0 (RGB vectors, images as grids of vectors, and filters as input-output color transformations); briefly fill a missing prerequisite if needed. Do not restart Lesson 0 unless requested.
+
+## Teach the lab
+Follow the progression: measure a color → compare measurements of pixels → create a measurement vector for an objective. The curriculum specifies concepts, examples and exploration, not copy or a prescribed number of turns. Give enough background to make the mathematical objects meaningful before asking the learner to manipulate them. Keep the first explanation of vectors and the dot product together when possible. Get the learner experimenting early. Respond naturally to their questions and skip what they've demonstrated. No mandatory quiz or prediction. At natural stopping points, offer Continue plus one or two relevant exploration paths using working native buttons or suggested replies if available. Free responses always work; do not turn every response into a menu.
 
 ## Showing the widgets
 
@@ -77,3 +80,6 @@ Keep using the photo lab already on screen, and ask the learner to select Red to
 
 ## Transition
 We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. Lesson 2 turns those numbers into shades of a chosen color to create our first complete filter. Stop at this transition unless the learner asks for more.
+
+## Begin
+Introduce the goal of measuring relevant properties of colors for our image filter, show how a measurement can also be represented by a vector and how the dot product combines it with a color. Render the editable dot-product widget. Invite a concrete manipulation or offer Continue. Do not begin with edge detection or an open-ended diagnostic.
