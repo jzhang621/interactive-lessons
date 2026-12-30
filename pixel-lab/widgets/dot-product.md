@@ -7,7 +7,7 @@ Shows a measurement vector, an input color, the three channel products and their
 Use the first option that works:
 
 1. **Copy.** Display the code below as a live, interactive widget inside the chat. Copy it exactly: same markup, styles, script and data. Change only the settings. If your display needs a full HTML page, wrap the code in one without changing it.
-2. **Rebuild.** If you can't display this code, build the closest interactive version you can, with the same layout, labels, colors and numbers. Leave out the "Build check" line.
+2. **Rebuild.** If you can't display this code, build the closest interactive version you can, with the same layout, labels, colors and numbers.
 3. **Text.** If you can't show anything interactive, show the products and sum: 1 × 240 + 0 × 150 + (-1) × 60 = 180.
 
 Never say the widget appeared if it did not. Don't show the code to the learner in place of the widget. If you received only a summary or part of this file, say so instead of filling in missing code.
@@ -53,7 +53,6 @@ Settings are attributes on this line of the code:
 #px .term b{display:block;font-size:22px;font-weight:500}
 #px-msg{font-size:13px;color:var(--text-danger,#a32d2d)}
 #px-msg:not(:empty){margin:-34px 0 16px}
-#px small{display:block;margin-top:32px;font-size:12px;color:var(--text-secondary,#666)}
 </style>
 <div id="px" data-weights="1,0,-1" data-rgb="240,150,60">
 <div class="row" id="px-presets"></div>
@@ -72,15 +71,10 @@ Settings are attributes on this line of the code:
 <div class="term" style="background:var(--bg-tint-green,#e9f3ed)"><span id="px-t1" style="color:var(--g)"></span><b id="px-p1"></b></div><span>+</span>
 <div class="term" style="background:var(--bg-tint-blue,#eaf0f7)"><span id="px-t2" style="color:var(--b)"></span><b id="px-p2"></b></div>
 </div>
-<small id="px-check"></small>
 </div>
 <script>
 (function px(){
 const $=k=>document.getElementById('px-'+k),root=document.getElementById('px');
-const hash=s=>{let h=7;for(const c of s.replace(/\s+/g,''))h=(h*31+c.codePointAt(0))%1679616;return h.toString(36).padStart(4,'0')};
-const css=[...document.querySelectorAll('style')].map(s=>s.textContent).find(s=>s.includes('#px .term'))||'';
-$('check').textContent='';
-const check='Build check: code '+hash(px.toString())+' / style '+hash(css)+' / layout '+hash(root.innerHTML);
 const nums=s=>s.split(',').map(Number),fmt=n=>Math.abs(n-1/3)<1e-9?'\u2153':String(Math.round(n*100)/100).replace('-','\u2212');
 const presets={'Red':[1,0,0],'Green':[0,1,0],'Blue':[0,0,1],'Average':[1/3,1/3,1/3],'Red \u2212 blue':[1,0,-1]};
 let w=nums(root.dataset.weights),c=nums(root.dataset.rgb);
@@ -98,7 +92,6 @@ for(const name in presets){const b=document.createElement('button');b.type='butt
 $('color').value='#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
 $('color').oninput=e=>{c=[1,3,5].map(k=>parseInt(e.target.value.slice(k,k+2),16));draw()};
 setWeights(w);
-$('check').textContent=check;
 })();
 </script>
 ```

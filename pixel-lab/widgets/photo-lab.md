@@ -7,7 +7,7 @@ Shows the Arches photo with two magnified patches. Each patch compares the measu
 Use the first option that works:
 
 1. **Copy.** Display the code below as a live, interactive widget inside the chat. Copy it exactly: same markup, styles, script and data. Change only the settings. If your display needs a full HTML page, wrap the code in one without changing it.
-2. **Rebuild.** If you can't display this code, build the closest interactive version you can, with the same layout, labels, colors and numbers. Leave out the "Build check" line.
+2. **Rebuild.** If you can't display this code, build the closest interactive version you can, with the same layout, labels, colors and numbers.
 3. **Text.** If you can't show anything interactive, show these pixels and the absolute difference between the measurements of A and B.
 
    | Patch | Pixel A | Pixel B |
@@ -58,7 +58,6 @@ Settings are attributes on this line of the code:
 #pl .sw{width:30px;height:30px;box-sizing:border-box;border:1px solid rgba(0,0,0,.25);border-radius:7px;color:#fff;font:bold 14px/28px system-ui,sans-serif;text-align:center;-webkit-text-stroke:3px #222;paint-order:stroke fill}
 #pl .diff{text-align:center;font-size:13px;line-height:1.3;white-space:nowrap;color:var(--text-secondary,#666)}
 #pl .diff b{display:block;font-size:28px;color:var(--text-primary,#222)}
-#pl small{display:block;text-align:center;font-size:12px;margin-top:32px;color:var(--text-secondary,#666)}
 </style>
 <div id="pl" data-weights="1,0,0">
 <canvas id="pl-photo" width="576" height="324" role="img" aria-label="Pixel art of a sandstone arch with two small patches marked 1 and 2"></canvas>
@@ -70,7 +69,6 @@ Settings are attributes on this line of the code:
 </div></div>
 <div class="row" id="pl-msg" aria-live="polite"></div>
 <div class="cards" id="pl-cards"></div>
-<small id="pl-check"></small>
 </div>
 <script>
 (function pl(){
@@ -130,9 +128,6 @@ RKbRBRBRBR2BKb12zR12g7b13hi4g10b17g6
 g2R2B7h5g4b5KR11g8b16i2g15b15g3
 bg2bKz2R2hg2h6g10R7g15b17g24b5`;
 const $=k=>document.getElementById('pl-'+k),root=document.getElementById('pl');
-const hash=s=>{let h=7;for(const c of s.replace(/\s+/g,''))h=(h*31+c.codePointAt(0))%1679616;return h.toString(36).padStart(4,'0')};
-const css=[...document.querySelectorAll('style')].map(s=>s.textContent).find(s=>s.includes('#pl .diff'))||'';
-const check='Build check: photo '+hash(PALETTE+PHOTO)+' / code '+hash(pl.toString().replace(PALETTE,'').replace(PHOTO,''))+' / style '+hash(css)+' / layout '+hash(root.innerHTML);
 const letters='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const palette=PALETTE.trim().split(/\s+/).map(h=>[0,2,4].map(k=>parseInt(h.slice(k,k+2),16)));
 const photo=PHOTO.trim().split(/\s+/).map(r=>[...r.matchAll(/([a-zA-Z])(\d*)/g)].flatMap(m=>Array(+m[2]||1).fill(palette[letters.indexOf(m[1])]||[255,0,255])));
@@ -169,7 +164,6 @@ function setWeights(v){w=[...v];w.forEach((x,i)=>{$('w'+i).value=fmt(x);bad[i]=0
 for(const name in presets){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>setWeights(presets[name]);$('presets').append(b)}
 [0,1,2].forEach(i=>$('w'+i).oninput=e=>{const t=e.target.value.trim().replace('\u2212','-'),v=t==='\u2153'?1/3:Number(t);bad[i]=t===''||!(Math.abs(v)<=1);if(!bad[i])w[i]=v;draw()});
 setWeights(w);
-$('check').textContent=check;
 })();
 </script>
 ```
