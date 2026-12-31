@@ -66,7 +66,7 @@ const palette=PALETTE.trim().split(/\s+/).map(h=>[0,2,4].map(k=>parseInt(h.slice
 const photo=PHOTO.trim().split(/\s+/).map(r=>[...r.matchAll(/([a-zA-Z])(\d*)/g)].flatMap(m=>Array(+m[2]||1).fill(palette[letters.indexOf(m[1])]||[255,0,255])));
 const at=(x,y)=>(photo[y]||[])[x]||[255,0,255],rgb=c=>'rgb('+c+')';
 const fmt=n=>Math.abs(n-1/3)<1e-9?'\u2153':String(Math.round(n*100)/100).replace('-','\u2212');
-const patches=[{name:'Outer edge',color:'#2f8f83',x:48,y:15,a:[49,17,'Sky'],b:[50,17,'Sandstone']},{name:'Rock detail',color:'#b8692a',x:53,y:22,a:[54,24,'Sandstone'],b:[55,24,'Shadow']}];
+const patches=[{name:'Outer edge',color:'#27786e',x:48,y:15,a:[49,17,'Sky'],b:[50,17,'Sandstone']},{name:'Rock detail',color:'#9d5620',x:53,y:22,a:[54,24,'Sandstone'],b:[55,24,'Shadow']}];
 const presets={'Red':[1,0,0],'Green':[0,1,0],'Blue':[0,0,1],'Average':[1/3,1/3,1/3],'Red \u2212 blue':[1,0,-1]};
 let w=root.dataset.weights.split(',').map(Number);
 const bad=[0,0,0],dot=c=>w[0]*c[0]+w[1]*c[1]+w[2]*c[2];
