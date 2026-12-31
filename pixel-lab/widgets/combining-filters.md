@@ -19,5 +19,5 @@ No startup configuration required. Fixed image comparison.
 
 ```html
 <div id="lab31" role="group" aria-label="Combining filters">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@723d6a400651b2c891cffbd6de7997ca564fc5bb/pixel-lab/widgets/combining-filters.js" onerror="document.getElementById('lab31').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/combining-filters.js" onerror="document.getElementById('lab31').textContent='This app blocked the widget.'"></script>
 ```

@@ -10,5 +10,5 @@ Display the code below inline. If blocked, try https://raw.githubusercontent.com
 
 ```html
 <div id="lab36" role="group" aria-label="Contribution and combined output">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@3bc3cc3a4511e3e493e7d93221ba0b7dd952bc33/pixel-lab/widgets/matrix-lab.js" onerror="document.getElementById('lab36').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/matrix-lab.js" onerror="document.getElementById('lab36').textContent='This app blocked the widget.'"></script>
 ```

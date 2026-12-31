@@ -19,5 +19,5 @@ No startup configuration required. Select a sample or drag on the palette.
 
 ```html
 <div id="lab33" role="group" aria-label="Expanding the palette">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@62f37e82bb3cad4a4eade65ad9fe7f4bd3afb0ec/pixel-lab/widgets/color-palette.js" onerror="document.getElementById('lab33').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-palette.js" onerror="document.getElementById('lab33').textContent='This app blocked the widget.'"></script>
 ```

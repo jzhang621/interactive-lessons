@@ -39,7 +39,7 @@ Let's turn that grid back into an image by assigning each number a shade of gray
 
 ```html
 <div id="mi" data-weights="0,0,1" data-patch="46,28" data-view="numbers">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/measurement-image.js" onerror="document.getElementById('mi').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/measurement-image.js" onerror="document.getElementById('mi').textContent='This app blocked the widget.'"></script>
 ```
 
 The blue measurement [0, 0, 1] gives 195 for the water pixel [0, 60, 195]. We can represent that shade of gray with the RGB vector [195, 195, 195].
@@ -56,7 +56,7 @@ Every shade of gray has the same amount of red, green and blue. The only differe
 
 ```html
 <div id="cs" data-profile="1,1,1">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/color-shades.js" onerror="document.getElementById('cs').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-shades.js" onerror="document.getElementById('cs').textContent='This app blocked the widget.'"></script>
 ```
 
 We can generate every gray shade by multiplying the vector [1, 1, 1] by a number. We'll call this vector a **color profile**. It describes the proportions of red, green and blue throughout a color scale.
@@ -65,7 +65,7 @@ Multiplying a vector by a number is called **scalar multiplication**. If we scal
 
 ```html
 <div id="cp" data-measurement="195" data-profile="1,0.6,0.2">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/color-profile.js" onerror="document.getElementById('cp').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-profile.js" onerror="document.getElementById('cp').textContent='This app blocked the widget.'"></script>
 ```
 
 Marigold has the color profile [1, 0.6, 0.2]. Scaling it by the same number gives:
@@ -86,7 +86,7 @@ The measurement vector decides which parts of the original picture stand out. Th
 
 ```html
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@7c7a5ac004e6f6d76086873bc60645baceaf2776/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
 ```
 
 With the blue measurement and Marigold profile, the water pixel [0, 60, 195] measures 195 and becomes [195, 117, 39]. The orange deposit [255, 150, 15] measures only 15 and becomes [15, 9, 3], which is nearly black.

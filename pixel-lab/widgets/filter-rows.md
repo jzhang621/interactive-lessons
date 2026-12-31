@@ -16,5 +16,5 @@ No startup configuration required. Select Red out, Green out or Blue out for an 
 
 ```html
 <div id="readfilter" role="group" aria-label="Reading output rows">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@62f37e82bb3cad4a4eade65ad9fe7f4bd3afb0ec/pixel-lab/widgets/filter-rows.js" onerror="document.getElementById('readfilter').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-rows.js" onerror="document.getElementById('readfilter').textContent='This app blocked the widget.'"></script>
 ```

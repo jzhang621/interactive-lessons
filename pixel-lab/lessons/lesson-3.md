@@ -40,7 +40,7 @@ We already know how to make each effect on its own. One filter uses the amount o
 
 ```html
 <div id="lab31" role="group" aria-label="Combining filters">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@723d6a400651b2c891cffbd6de7997ca564fc5bb/pixel-lab/widgets/combining-filters.js" onerror="document.getElementById('lab31').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/combining-filters.js" onerror="document.getElementById('lab31').textContent='This app blocked the widget.'"></script>
 ```
 
 Look at the center of the spring. It’s nearly black in the orange image, so the blue filter supplies most of the color there. Around the rim, the orange filter does most of the work. We get the bottom image by adding the two colors at each pixel.
@@ -55,7 +55,7 @@ Take a pixel from the pale ground. Its RGB values are [250, 195, 170]. Follow th
 
 ```html
 <div id="lab32" role="group" aria-label="Adding colors">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@86688003d86d8e114de2bc7de7ec65b554a2eef7/pixel-lab/widgets/adding-colors.js" onerror="document.getElementById('lab32').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/adding-colors.js" onerror="document.getElementById('lab32').textContent='This app blocked the widget.'"></script>
 ```
 
 The first filter extracts 250 units of red and scales the orange profile to [250, 150, 0]. The second extracts 170 units of blue and scales the blue profile to [0, 68, 170].
@@ -74,7 +74,7 @@ Remember the color scale from Lesson 3? Moving along it changed the strength of 
 
 ```html
 <div id="lab33" role="group" aria-label="Expanding the palette">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@62f37e82bb3cad4a4eade65ad9fe7f4bd3afb0ec/pixel-lab/widgets/color-palette.js" onerror="document.getElementById('lab33').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-palette.js" onerror="document.getElementById('lab33').textContent='This app blocked the widget.'"></script>
 ```
 
 The old orange scale is still there along the bottom edge. Moving right adds more orange. Moving up adds more blue. Each point in the square is a color we can produce by mixing those two contributions.
@@ -93,7 +93,7 @@ Now we have one profile for each input channel. Arrange those profiles side by s
 
 ```html
 <div id="pack34" role="group" aria-label="Read a filter matrix by column">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@62f37e82bb3cad4a4eade65ad9fe7f4bd3afb0ec/pixel-lab/widgets/filter-columns.js" onerror="document.getElementById('pack34').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-columns.js" onerror="document.getElementById('pack34').textContent='This app blocked the widget.'"></script>
 ```
 
 Compare the blue profile at the top with the third column below. For pale ground, the blue input is 170. Multiplying that column by 170 gives [0, 68, 170], exactly the contribution we calculated earlier.
@@ -110,7 +110,7 @@ A column tells us what one input contributes. Suppose we want to know where all 
 
 ```html
 <div id="readfilter" role="group" aria-label="Reading output rows">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@62f37e82bb3cad4a4eade65ad9fe7f4bd3afb0ec/pixel-lab/widgets/filter-rows.js" onerror="document.getElementById('readfilter').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-rows.js" onerror="document.getElementById('readfilter').textContent='This app blocked the widget.'"></script>
 ```
 
 The row [0.6, 0, 0.4] is a familiar measurement vector. Its dot product with the input gives 0.6 × 250 + 0 × 195 + 0.4 × 170 = 218. Our filter builds green entirely from the red and blue inputs.
@@ -127,7 +127,7 @@ Select a column below. The large image shows the whole filter. Under it, the hig
 
 ```html
 <div id="lab36" role="group" aria-label="Contribution and combined output">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@3bc3cc3a4511e3e493e7d93221ba0b7dd952bc33/pixel-lab/widgets/matrix-lab.js" onerror="document.getElementById('lab36').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/matrix-lab.js" onerror="document.getElementById('lab36').textContent='This app blocked the widget.'"></script>
 ```
 
 **Try it yourself.** Our filter ignores the green input entirely. Can you use it to bring some green back into the trees surrounding the spring?

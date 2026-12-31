@@ -37,7 +37,7 @@ We're going to use linear algebra to build our own image filters. By the end of 
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="false">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
 A filter follows a rule for changing the colors throughout an image, from the bright sky to the sandstone and shadows beneath the arch. Both pictures show the same scene; what changed is the color at each pixel.
@@ -54,7 +54,7 @@ We can package the three values together into a **vector**. It's an ordered list
 
 ```html
 <div id="pc" data-rgb="255,140,0">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/color-vector.js" onerror="document.getElementById('pc').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-vector.js" onerror="document.getElementById('pc').textContent='This app blocked the widget.'"></script>
 ```
 
 Take orange: its RGB vector is [255, 140, 0]. It contains full red intensity, some green, and no blue. Change one of the entries and you'll see how that channel affects the color.
@@ -69,7 +69,7 @@ A digital image is a rectangular grid of tiny color elements called pixels. Each
 
 ```html
 <div id="pi" data-pixel="50,23">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/pixel-inspector.js" onerror="document.getElementById('pi').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/pixel-inspector.js" onerror="document.getElementById('pi').textContent='This app blocked the widget.'"></script>
 ```
 
 The selected sandstone pixel sits at coordinates (50, 23) and has the RGB vector [233, 137, 76]. The coordinates tell us where the pixel is; the vector tells us what color it is.
@@ -84,7 +84,7 @@ Now that we can represent an image as a grid of vectors, we can describe a color
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="true">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
 Look at the selected pixel before and after filtering. Its color changes from [233, 137, 76] to [76, 61, 46]. It's the same pixel location, but the values in its vector are different.

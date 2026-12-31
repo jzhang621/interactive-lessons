@@ -41,7 +41,7 @@ We can use a vector of three weights, one for each RGB channel. To measure a col
 
 ```html
 <div id="px" data-weights="1,0,-1" data-rgb="240,150,60">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/dot-product.js" onerror="document.getElementById('px').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/dot-product.js" onerror="document.getElementById('px').textContent='This app blocked the widget.'"></script>
 ```
 
 For the color [240, 150, 60], the measurement vector [1, 0, −1] gives us:
@@ -62,7 +62,7 @@ Take two neighboring pixels along the outer edge of the arch. Their colors are [
 
 ```html
 <div id="pl" data-weights="0,0,1">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
 Both pixels have exactly the same amount of red, so measuring red gives 233 for both. Measuring blue gives 133 for the sky and 76 for the sandstone, a difference of 57.
@@ -81,7 +81,7 @@ Tutor note — Reuse the photo lab from 2.2 if it's still in view; ask the learn
 
 ```html
 <div id="pl" data-weights="1,0,0">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
 **Try it yourself.** Start with the Red measurement. Edit the weights to increase the measurement difference along the outer edge of the arch while reducing the difference within the rock.
