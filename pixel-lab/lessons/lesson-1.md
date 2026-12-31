@@ -46,7 +46,7 @@ We can do this by introducing another vector, which we'll call a **measurement v
 
 ```html
 <div id="px" data-weights="1,0,-1" data-rgb="240,150,60">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/dot-product.js" onerror="document.getElementById('px').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/dot-product.js" onerror="document.getElementById('px').textContent='This app blocked the widget.'"></script>
 ```
 
 To calculate our measurement, we multiply corresponding entries of the two vectors and add the results together. This operation is called the **dot product**.
@@ -67,7 +67,7 @@ Consider two neighboring pixels along the outer edge of the arch. Although one b
 
 ```html
 <div id="pl" data-weights="0,0,1">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
 If we measure only the red channel, we get the same number for both pixels, losing the distinction between them. Measuring the blue channel, however, gives us two quite different numbers.
@@ -88,7 +88,7 @@ Tutor note — Reuse the photo lab from 2.2 if it's still in view; ask the learn
 
 ```html
 <div id="pl" data-weights="1,0,0">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
 Starting with the red measurement vector, experiment with its three entries to see if you can achieve this effect.

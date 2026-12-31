@@ -16,5 +16,5 @@ No startup configuration required. Select Red out, Green out or Blue out. It ope
 
 ```html
 <div id="ra" role="group" aria-label="What each row of the filter matrix does">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@d05c117f6066ec5ef45878b23fdf42f88400452d/pixel-lab/widgets/row-meaning.js" onerror="document.getElementById('ra').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/row-meaning.js" onerror="document.getElementById('ra').textContent='This app blocked the widget.'"></script>
 ```

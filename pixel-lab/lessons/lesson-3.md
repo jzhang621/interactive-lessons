@@ -113,14 +113,14 @@ For example, suppose we wanted to understand how our filter determines the amoun
 
 ```html
 <div id="ra" role="group" aria-label="What each row of the filter matrix does">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@d05c117f6066ec5ef45878b23fdf42f88400452d/pixel-lab/widgets/row-meaning.js" onerror="document.getElementById('ra').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/row-meaning.js" onerror="document.getElementById('ra').textContent='This app blocked the widget.'"></script>
 ```
 
 Notice that the green row is itself a measurement vector, just like the ones we designed in Lesson 2. Its dot product with the input pixel gives us the total amount of green in the output.
 
 ```html
 <div id="rb" role="group" aria-label="Apply one row to a pixel">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@d05c117f6066ec5ef45878b23fdf42f88400452d/pixel-lab/widgets/row-apply.js" onerror="document.getElementById('rb').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/row-apply.js" onerror="document.getElementById('rb').textContent='This app blocked the widget.'"></script>
 ```
 
 We can therefore think of our matrix in two complementary ways: its columns describe what each input channel contributes, while its rows describe how each output channel is produced.
