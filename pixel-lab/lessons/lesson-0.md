@@ -40,7 +40,14 @@ We're going to use linear algebra to build image filters, like the one below.
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
-To create this filter, we need to define a mathematical rule that determines how each color in the original image changes. This starts with having a mathematical representation of color.
+To create this filter, we need to define a mathematical rule that determines how each color in the original image changes.
+
+```html
+<div id="pp" role="group" aria-label="Six representative colors from the Arches photo, each above the shade of brown the filter turns it into">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@404c1bc27012583690c595a975ec531e440b870a/pixel-lab/widgets/palette-filter.js" onerror="document.getElementById('pp').textContent='This app blocked the widget.'"></script>
+```
+
+This starts with having a mathematical representation of color.
 
 Tutor note — This is a motivating preview. Do not explain the filter's mechanics yet unless asked. Offer an optional comparison of regions of the picture.
 
