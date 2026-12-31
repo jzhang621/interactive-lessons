@@ -116,7 +116,7 @@ Try creating a filter that emphasizes the orange deposits surrounding the spring
 Clicking either photo chooses the pixel traced through the two steps. Both vectors can be edited, and the color swatch is a color picker.
 
 ## Transition
-We can now build a filter from one measurement and one color profile, and every pixel it produces is a shade of the same color. What if we want more than one color scale? That's Lesson 4. Stop at this transition unless the learner asks for more.
+We can now build a filter from one measurement and one color profile, and every pixel it produces is a shade of the same color. What if we want more than one color scale? That's Lesson 4. At the end of Lesson 3, offer Continue to Lesson 4. If the learner continues, open and follow Lesson 4: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-3.md
 
 ## Begin
 Recall that Lesson 2 ended with measurements, which are numbers and not yet colors. Explain that applying a measurement vector to every pixel gives a grid of numbers, and that we can color each number with a shade of gray. Render the measurement image widget. Invite the learner to compare red and blue, or offer Continue. Do not begin with rank or an open-ended diagnostic.
