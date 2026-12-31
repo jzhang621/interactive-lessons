@@ -33,74 +33,150 @@ If the map can't render, write one line instead, such as "Lesson 3 · unit 2 of 
 
 ## 3.1 · From measurements to colors
 
-In Lesson 2, we learned how to turn an RGB vector into a single number using a measurement vector. Apply the same measurement to every pixel, and we get a grid of numbers.
+In the previous lesson, we explored how different measurements allow us to capture different details of an image. We'll now use those measurements to create our first set of image filters.
 
-Let's turn that grid back into an image by assigning each number a shade of gray. A value of 0 becomes black, 255 becomes white, and the values in between give us different shades of gray.
+Let's start with a new image of Grand Prismatic Spring at Yellowstone National Park.
+
+In the widget below, select a measurement vector to apply to each pixel in the highlighted region. Taking the dot product of each color vector with our measurement vector gives us a grid of numbers.
 
 ```html
 <div id="mi" data-weights="0,0,1" data-patch="46,28" data-view="numbers">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/measurement-image.js" onerror="document.getElementById('mi').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/measurement-image.js" onerror="document.getElementById('mi').textContent='This app blocked the widget.'"></script>
 ```
 
-The blue measurement [0, 0, 1] gives 195 for the water pixel [0, 60, 195]. We can represent that shade of gray with the RGB vector [195, 195, 195].
+To make these measurements easier to visualize, we can assign each number a shade of gray, with higher values appearing lighter and lower values appearing darker.
 
-Switch the measurement to red and the same water pixel becomes black. The orange deposits around the spring become much lighter: the pixel [255, 150, 15] measures 255 instead of 15.
+Select **Shades** to apply this color scale to the highlighted region, then **Entire image** to see the result across all the pixels.
 
-Switch between **Numbers**, **Shades** and **Entire image** to see how the measurements become a grayscale image. The measurement vector determines which parts of the picture appear lighter or darker.
+In visualizing our measurements, we've created our first grayscale filter!
 
-Tutor note — Optional exploration: compare Red and Blue in the water and deposits. The rectangle marks the measured patch; clicking the image moves it.
+We can describe this filter in terms of two operations. For each pixel in the original image, we:
+
+1. Take the dot product of the measurement vector and the input color.
+2. Map the resulting measurement to a shade of gray using our color scale.
+
+We're already using linear algebra to perform the first operation. Let's see how we can use it to perform the second.
+
+Tutor note — The widget starts in Numbers. Selecting Entire image also shows the two steps for the water pixel. Offer Continue to 3.2 and Compare red and blue. For the exploration, compare the water [0, 60, 195] and orange deposits [255, 150, 15] in the full image. Ask which measurement makes the deposits stand out against the water. The learner can click the original image or use the arrow keys to move the patch.
 
 ## 3.2 · Representing a color scale
 
-Every shade of gray has the same amount of red, green and blue. The only difference from one shade to the next is how much of each channel there is.
+Notice what happens when we label the shades along our grayscale with their corresponding RGB vectors.
 
 ```html
 <div id="cs" data-profile="1,1,1">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-shades.js" onerror="document.getElementById('cs').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/color-shades.js" onerror="document.getElementById('cs').textContent='This app blocked the widget.'"></script>
 ```
 
-We can generate every gray shade by multiplying the vector [1, 1, 1] by a number. We'll call this vector a **color profile**. It describes the proportions of red, green and blue throughout a color scale.
+Each shade contains equal amounts of red, green, and blue. We can therefore generate every shade along this scale by multiplying a single vector [1, 1, 1] by a number.
 
-Multiplying a vector by a number is called **scalar multiplication**. If we scale the gray profile by 195, we get [195, 195, 195]. What if we want different shades of a warm yellow instead?
+We'll call this vector a **color profile**. It describes the proportions of red, green, and blue that make up each shade along a color scale.
+
+```html
+<div id="gp" data-measurement="195" data-profile="1,1,1">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/gray-profile.js" onerror="document.getElementById('gp').textContent='This app blocked the widget.'"></script>
+```
+
+Multiplying a vector by a number is called **scalar multiplication**. Here, the number we multiply our color profile by determines how light or dark a shade of gray we produce.
+
+### Beyond grayscale
+
+Gray is just one choice of color scale. We can generate shades of other colors by changing the entries of our color profile.
+
+Take Marigold, for example. To create its color profile, we start with the brightest color we want along the scale and divide each of its RGB values by 255.
+
+\[
+\frac{1}{255}\begin{bmatrix}255\\153\\51\end{bmatrix}
+=\begin{bmatrix}1\\0.6\\0.2\end{bmatrix}
+\]
+
+Try scaling this new profile by the same measurement we used for the water pixel.
 
 ```html
 <div id="cp" data-measurement="195" data-profile="1,0.6,0.2">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-profile.js" onerror="document.getElementById('cp').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/color-profile.js" onerror="document.getElementById('cp').textContent='This app blocked the widget.'"></script>
 ```
 
-Marigold has the color profile [1, 0.6, 0.2]. Scaling it by the same number gives:
+We can now use a measurement to produce a shade of any color we choose. Let's put these two operations together to build a complete filter.
 
-195 × [1, 0.6, 0.2] = [195, 117, 39]
-
-To create a profile of your own, choose the brightest color you want along the scale and divide each RGB value by 255. For Marigold, the brightest color is [255, 153, 51], giving us the profile [1, 0.6, 0.2].
-
-The profile determines which color we're producing shades of. The number we scale it by determines how dark or light that shade is.
-
-Tutor note — Both widgets are part of this unit; show them separately at their positions in the prose. Optional exploration: drag through the shades of Marigold, then change the profile while keeping the measurement fixed.
+Tutor note — Show all three widgets separately in the order above. Offer Continue to 3.3 and Explore another color scale. For the exploration, keep the measurement fixed at 195 and compare Marigold, Lagoon, and Rose. The water pixel with Blue gives 195. Scaling Marigold by 195 gives [195, 117, 39].
 
 ## 3.3 · Building your own filter
 
-We now have both operations we need to build an image filter. First, measure an input color by taking its dot product with a measurement vector. Then scale a color profile by that number to produce the output color.
+### Measure and scale
 
-The measurement vector decides which parts of the original picture stand out. The color profile decides what color to use for those details. We can edit the two vectors independently to create different filters without changing the underlying operations.
+Our filter is now defined by two vectors. The measurement vector determines what information we extract from an input color, and the color profile determines how we express that information in color.
+
+Let's follow a single water pixel through our Marigold filter.
+
+```html
+<div id="mg">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/marigold-filter.js" onerror="document.getElementById('mg').textContent='This app blocked the widget.'"></script>
+```
+
+Repeat these two operations for every pixel in the image and we have our filter.
+
+### Representing a filter
+
+We've used vectors to represent both of the decisions that go into creating our filter. We can go one step further and represent the entire filter using a single matrix.
+
+Let's give our two vectors names.
+
+\[
+\underbrace{\mathbf c=\begin{bmatrix}1\\0.6\\0.2\end{bmatrix}}_{\text{Color profile}}
+\qquad
+\underbrace{\mathbf r^T=\begin{bmatrix}0&0&1\end{bmatrix}}_{\text{Measurement vector}}
+\]
+
+For any input color \(\mathbf x\), we can write our measure and scale operation as
+
+\[
+\mathbf y = \mathbf c(\mathbf r^T\mathbf x)
+\]
+
+We can regroup these multiplications without changing the result.
+
+\[
+\mathbf y = (\mathbf c\mathbf r^T)\mathbf x
+\]
+
+This allows us to combine our color profile and measurement vector into a single matrix before processing any of the pixels in our image.
+
+```html
+<div id="op" data-measure="Blue">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/outer-product.js" onerror="document.getElementById('op').textContent='This app blocked the widget.'"></script>
+```
+
+Multiplying a column vector by a row vector in this way is called the **outer product**. The outer product of two nonzero vectors produces a **rank-one matrix**.
+
+We can now apply our filter to any input color by multiplying it by this matrix.
+
+### Building your own filter
+
+We've learned how to describe an entire image filter using just six numbers. Three determine what we measure. The other three determine how we express that measurement in color.
+
+Let's give ourselves the ability to edit all six.
 
 ```html
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
 ```
 
-With the blue measurement and Marigold profile, the water pixel [0, 60, 195] measures 195 and becomes [195, 117, 39]. The orange deposit [255, 150, 15] measures only 15 and becomes [15, 9, 3], which is nearly black.
+**Try it yourself.** Create a filter that emphasizes the orange deposits surrounding the spring. Then change the color profile while keeping those same details prominent.
 
-**Try it yourself.** Edit the measurement vector to emphasize the orange deposits around the spring. Then change the color profile while keeping those details prominent.
+Tutor note — Pause here. Offer Continue to the limitations and Try another filter. Wait for an attempt or Continue before showing the closing passage. Do not give away the solution. Red [1, 0, 0] gives 255 for deposits and 0 for water. For the optional exploration, ask how to separate deposits from pale ground when both contain a lot of red. Red − blue [1, 0, −1] gives 240 for deposits and 80 for pale ground [250, 195, 170]. Accept other solutions. The picker edits the profile and the matrix disclosure follows both vectors. If relevant, explain that the matrix describes the operation before display clipping and rounding. Each displayed channel is rounded and clipped to 0–255. A zero vector gives a zero matrix of rank 0.
 
-Tutor note — Wait for an attempt or Continue. Do not reveal solutions up front. Red [1, 0, 0] gives 255 for deposits and 0 for water. Red − blue [1, 0, −1] also separates deposits (240) from pale ground [250, 195, 170] (80). Accept other solutions. If relevant, explain that output channels below 0 or above 255 are clipped for display. Both vectors are editable and the swatch is a color picker. Optional exploration: hold the measurement fixed and change the color profile. After the learner tries or skips, present the following prose before moving on.
+### The limitations of a rank-one filter
 
-Before clipping for display, every output color is a multiple of the same profile. If both the measurement vector and the color profile are nonzero, this is called a **rank-one transformation**. Writing the measurement vector as `rᵀ`, the color profile as `c`, and the input color as `x`, the whole filter is
+You may have noticed something about the filters we've created so far. Regardless of how we choose our six numbers, we're limited to shades of a single color.
 
-`y = c(rᵀx)`
+```html
+<div id="ps">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/profile-scales.js" onerror="document.getElementById('ps').textContent='This app blocked the widget.'"></script>
+```
 
-This is both the power and the limitation of our filter: we can bring out different details in the picture, but we can color them using only a single color scale.
+This limitation follows directly from how our filter works. Every input color is reduced to a single measurement, which scales a single color profile.
 
-What if we want more than one color scale? That's Lesson 4.
+In the next lesson, we'll see how introducing one additional operation allows us to expand the range of colors our filters can produce.
 
-Tutor note — Offer Continue to Lesson 4. On Continue, read the whole next lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-3.md and follow its instructions.
+Tutor note — This is the end of Lesson 3. Offer Continue to Lesson 4 and Explore another color profile. On Continue, read the whole next lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-3.md and follow its instructions.
