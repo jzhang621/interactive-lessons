@@ -16,71 +16,78 @@ No prerequisites. Keep the Arches image and its sample pixels. All RGB values ar
 
 ## Course map
 
-The course map is part of the lesson. It is separate from the teaching widgets, so it doesn't count toward showing each widget once. Render it as a live inline widget at these moments, before the unit's teaching:
+The course map is separate from the teaching widgets, so it doesn't count toward showing each widget once. Render it as a live inline widget only at these moments:
 
-- **Starting the lesson.** Show the whole course with `data-view="course"` and `data-current="1.1"`.
-- **Starting each later unit.** Show this lesson only, with `data-view="lesson"` and `data-current` set to the unit you're about to teach. This includes jumps, such as "Take me to 1.3".
+- **Starting the lesson.** Show it once, before the first unit you teach in this lesson, with `data-view="course"` and `data-current` set to that unit. If the learner jumps in partway, such as "Take me to 1.3", this still applies.
 - **When the learner asks** where they are or what's next. Use the current unit.
 
-Copy the HTML exactly and change only those attributes. Don't redraw the map yourself. Introduce it in one short sentence, then go straight into the unit. Don't show it again while answering questions within a unit. The map isn't interactive. It colors the current unit's row and marks earlier lessons as done by number, even after a jump, so say so if the learner skipped ahead.
+**Do not show the map between units of the same lesson.** Go straight from Continue into the next unit's heading and prose.
+
+Copy the HTML exactly and change only those attributes. Don't redraw the map yourself. Introduce it in one short sentence, then go straight into the unit. The map isn't interactive. It colors the current unit's row and marks earlier lessons as done by number, even after a jump, so say so if the learner skipped ahead.
 
 ```html
 <div class="pixel-map" data-current="1.1" data-view="course" role="group" aria-label="Pixel Lab course map">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@main/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@d05c117f6066ec5ef45878b23fdf42f88400452d/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
 ```
 
-If the map can't render, write one line instead, such as "Lesson 1 · unit 2 of 3 · Colors as vectors".
+If the map can't render, write one line instead, such as "Lesson 1 · unit 2 of 4 · Colors as vectors".
 
 ## 1.1 · What we're building
 
-We're going to use linear algebra to build image filters, like the one you see below.
+In this lab, we're going to use linear algebra to build our own image filters. Our goal is to design mathematical rules that give us control over how different colors and features of an image appear.
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="false">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
-The filters we'll build are mathematical rules that determine how each color in the original image changes. To express these rules, we first need a way of representing color and images mathematically.
+Before we can express these rules mathematically, we need a way to represent the colors and images we'll be working with.
 
 Tutor note — This is a motivating preview. Do not explain the filter's mechanics yet unless asked. Offer an optional comparison of regions of the picture.
 
 ## 1.2 · Colors as vectors
 
-In the RGB color model, we represent colors as a combination of red, green, and blue light at different intensities. Each intensity is a number between 0 (none) and 255 (maximum).
+In the RGB color model, we describe a color as a combination of red, green, and blue light. Each of these three channels can range in intensity from 0 (none) to 255 (maximum).
 
-Orange, for example, uses the three numbers [255, 140, 0]. Try a preset, edit the numbers, or click the large swatch to pick any color to see its RGB representation.
+By packaging these three values together, we can represent any RGB color as a **vector**.
 
 ```html
 <div id="pc" data-rgb="255,140,0">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-vector.js" onerror="document.getElementById('pc').textContent='This app blocked the widget.'"></script>
 ```
 
-Together, these three numbers form a **vector**, with each entry representing the intensity of one color channel. Changing a color therefore means modifying the entries in its vector.
+For example, the vector representing orange contains a large amount of red, some green, and no blue. By changing the individual entries of this vector, we can control how much each channel contributes to the resulting color.
 
 Tutor note — Offer Explore shades of gray: compare black, gray and white (equal RGB entries). Let the learner use the color picker, edit entries or select presets.
 
-## 1.3 · From images to filters
+## 1.3 · Images as grids of vectors
 
-A digital image is made up of a rectangular grid of tiny elements called pixels. Each pixel has its own color, represented as an RGB vector.
+A digital image is made up of a rectangular grid of tiny color elements called pixels. Since each pixel has its own RGB color, we can represent an entire image as a grid of vectors.
+
+Select a pixel in the image below to take a closer look at its color vector and those of its neighbors.
 
 ```html
 <div id="pi" data-pixel="50,23">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/pixel-inspector.js" onerror="document.getElementById('pi').textContent='This app blocked the widget.'"></script>
 ```
 
-The sandstone pixel at position (50, 23), for example, has the color vector [233, 137, 76]. Select different pixels to see how these values vary across the image.
+Notice how the RGB values vary across different regions of the image. These differences in color are what give the image its visible features, from the outline of the arch to the shadows and textures within the rock.
 
-Tutor note — Continue straight on; the unit doesn't end here. If the learner compares sunlight and shadow, use (50, 23), [233, 137, 76], and (55, 24), [73, 45, 65]. The decreases in red, green and blue are 160, 92 and 11 respectively. If asking which channel changes most, wait before revealing the differences. Do not introduce edge detection.
+Tutor note — Optional exploration: Compare sunlight and shadow. Use (50, 23), [233, 137, 76], and (55, 24), [73, 45, 65]. The decreases in red, green and blue are 160, 92 and 11 respectively. If asking which channel changes most, wait before revealing the differences. Do not introduce edge detection.
 
-The filters we'll build are called pointwise color filters. They apply the same mathematical rule to each pixel independently, transforming its original RGB vector into a new one.
+## 1.4 · Filters as transformations
+
+Now that we have a mathematical representation of an image, let's return to the question of how we can change its appearance.
+
+One way to design an image filter is to define a rule that takes an RGB vector as input and produces a new RGB vector as output. By applying the same rule to every pixel in the image, we produce a filtered image.
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="true">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
-The filter above is an example of a sepia filter, which gives an image the warm brown tones of an old photograph. Although we're replacing the original colors with shades of brown, we still want to preserve the details of the image. What information can we extract from each original color to determine its shade of brown in the filtered image?
+Select different pixels in the original image and compare their input and output vectors. Although the same rule is applied to every pixel, it produces different results depending on the original color.
 
-In the next lesson, we'll learn how to answer that question using a new vector and the dot product.
+We can think of designing this kind of image filter as designing a **transformation** that maps one color vector to another. Over the next few lessons, we'll develop the mathematical tools to express these transformations ourselves.
 
 Tutor note — Optional exploration: select the sky at (49, 17), where [233, 175, 133] becomes [133, 106, 80]. The demonstration rule is [R, G, B] → [B, round(0.8B), round(0.6B)]; explain only if the learner asks. Offer Continue to Lesson 2. On Continue, read the whole next lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md and follow its instructions.

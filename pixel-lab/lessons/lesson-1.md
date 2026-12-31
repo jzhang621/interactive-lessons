@@ -16,66 +16,73 @@ Assume Lesson 1 (RGB, images as grids of vectors, and pointwise filters). Keep t
 
 ## Course map
 
-The course map is part of the lesson. It is separate from the teaching widgets, so it doesn't count toward showing each widget once. Render it as a live inline widget at these moments, before the unit's teaching:
+The course map is separate from the teaching widgets, so it doesn't count toward showing each widget once. Render it as a live inline widget only at these moments:
 
-- **Starting the lesson.** Show the whole course with `data-view="course"` and `data-current="2.1"`.
-- **Starting each later unit.** Show this lesson only, with `data-view="lesson"` and `data-current` set to the unit you're about to teach. This includes jumps, such as "Take me to 2.3".
+- **Starting the lesson.** Show it once, before the first unit you teach in this lesson, with `data-view="course"` and `data-current` set to that unit. If the learner jumps in partway, such as "Take me to 2.3", this still applies.
 - **When the learner asks** where they are or what's next. Use the current unit.
 
-Copy the HTML exactly and change only those attributes. Don't redraw the map yourself. Introduce it in one short sentence, then go straight into the unit. Don't show it again while answering questions within a unit. The map isn't interactive. It colors the current unit's row and marks earlier lessons as done by number, even after a jump, so say so if the learner skipped ahead.
+**Do not show the map between units of the same lesson.** Go straight from Continue into the next unit's heading and prose.
+
+Copy the HTML exactly and change only those attributes. Don't redraw the map yourself. Introduce it in one short sentence, then go straight into the unit. The map isn't interactive. It colors the current unit's row and marks earlier lessons as done by number, even after a jump, so say so if the learner skipped ahead.
 
 ```html
 <div class="pixel-map" data-current="2.1" data-view="course" role="group" aria-label="Pixel Lab course map">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@main/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@d05c117f6066ec5ef45878b23fdf42f88400452d/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
 ```
 
 If the map can't render, write one line instead, such as "Lesson 2 · unit 2 of 3 · Measuring an image".
 
 ## 2.1 · Measuring a color
 
-Remember the sepia filter from Lesson 1? Every pixel in the original image became a different shade of the same color. To build a filter like that, we first need a rule for deciding how strongly to color each pixel.
+Let's revisit the sepia filter from Lesson 1. Notice that although all the colors in the filtered image are shades of brown, some regions appear much lighter than others.
 
-We might use the amount of red in a pixel, its average RGB intensity, or even the difference between its red and blue values. Each of these gives us a single number from an input color. Let's find a common way to express these measurements.
+To design a filter like this ourselves, we need a way to decide how light or dark a shade to assign to each pixel based on its original color.
 
-We can use a vector of three weights, one for each RGB channel. To measure a color, we multiply each entry of the color vector by its corresponding weight and add the results. This operation is called the **dot product**.
+There are several quantities we might use to make this decision. We could measure how much red a pixel contains, take the average of its three channels, or even measure how much more red it contains than blue.
+
+What we'd like is a general way to express and compute these different measurements.
+
+We can do this by introducing another vector, which we'll call a **measurement vector**. Each entry specifies how much weight we want to give its corresponding color channel.
 
 ```html
 <div id="px" data-weights="1,0,-1" data-rgb="240,150,60">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/dot-product.js" onerror="document.getElementById('px').textContent='This app blocked the widget.'"></script>
 ```
 
-For the color [240, 150, 60], the measurement vector [1, 0, −1] gives us:
+To calculate our measurement, we multiply corresponding entries of the two vectors and add the results together. This operation is called the **dot product**.
 
-1 × 240 + 0 × 150 + (−1) × 60 = 180
+For example, by assigning a weight of 1 to red, 0 to green, and −1 to blue, we get a measurement of how much more red a color contains than blue.
 
-This tells us how much more red than blue the color contains. A zero weight ignores a channel, a positive weight adds its contribution, and a negative weight subtracts it. The size of the weight determines how much that channel contributes.
+By choosing different weights, we can decide which channels to emphasize, which to ignore, and even which to subtract from our measurement.
 
-By choosing the weights, we can decide what we want to measure about a color. We'll use that measurement to choose an output shade in the next lesson.
+**Try it:** Can you design a measurement vector that measures the combined intensity of red and green while ignoring blue?
 
-Tutor note — For the same color, red [1, 0, 0] gives 240; average [1/3, 1/3, 1/3] gives 150. Explore these with the widget rather than listing all calculations at once. Optional exploration: measure the combined red and green while ignoring blue.
+Tutor note — For the color [240, 150, 60], the opening weights [1, 0, −1] give 180, red [1, 0, 0] gives 240, and the average [1/3, 1/3, 1/3] gives 150. One answer to the exercise is [1, 1, 0], which gives 390; [0.5, 0.5, 0] measures their average, 195. Do not reveal an answer before an attempt unless asked. Optional exploration: a hint for the exercise.
 
 ## 2.2 · Measuring an image
 
-Let's apply the same measurement vector to different pixels in an image. The weights we choose determine which differences between colors show up in our measurements.
+So far, we've been looking at what a measurement vector tells us about a single color. To understand how these measurements might help us design an image filter, let's see what happens when we apply the same measurement vector to different pixels in an image.
 
-Take two neighboring pixels along the outer edge of the arch. Their colors are [233, 175, 133] in the sky and [233, 137, 76] in the sandstone.
+Consider two neighboring pixels along the outer edge of the arch. Although one belongs to the sky and the other to the sandstone, they happen to contain the same amount of red.
 
 ```html
 <div id="pl" data-weights="0,0,1">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
-Both pixels have exactly the same amount of red, so measuring red gives 233 for both. Measuring blue gives 133 for the sky and 76 for the sandstone, a difference of 57.
+If we measure only the red channel, we get the same number for both pixels, losing the distinction between them. Measuring the blue channel, however, gives us two quite different numbers.
 
-Inside the arch, we encounter the opposite situation. The sunlit rock [139, 64, 65] and the shadow [73, 45, 65] have the same amount of blue. Measuring red, however, gives us a difference of 66.
+Now compare the two pixels within the rock itself. Here, we find the opposite: measuring red captures a difference between the two pixels that measuring blue does not.
 
-The choice of measurement vector determines which details we can distinguish. A measurement can preserve the difference along the edge of the arch while losing the difference between sunlight and shadow inside it.
+Our choice of measurement vector therefore determines which differences between colors we capture and which we lose. This gives us a way to control which details of an image will stand out when we eventually turn these measurements into output colors.
 
-Tutor note — The displayed difference is the absolute difference between the two dot products, not a distance between RGB vectors. Optional exploration: switch between Red and Blue for the two patches and compare. Patch 1: sky and sandstone. Patch 2: sandstone and shadow. Do not introduce edge detection.
+Tutor note — The two edge pixels are the sky [233, 175, 133] and the sandstone [233, 137, 76]: red gives 233 for both, and blue differs by 57. The two rock pixels are [139, 64, 65] and [73, 45, 65]: blue is 65 for both, and red differs by 66. The displayed difference is the absolute difference between the two dot products, not a distance between RGB vectors. Optional exploration: switch between Red and Blue for the two pairs and compare. Do not introduce edge detection.
 
 ## 2.3 · Building your own measurement vector
 
-So far we've used existing measurement vectors. Now let's choose our own weights for a specific effect.
+Let's put this idea into practice by designing a measurement vector for a particular visual effect.
+
+Suppose we want to emphasize the outline of the arch while reducing the appearance of the shadows and textures within the rock. To accomplish this, we'd like our measurements to differ substantially across the outer edge of the arch, but very little within the rock itself.
 
 Tutor note — Reuse the photo lab from 2.2 if it's still in view; ask the learner to select Red. Otherwise show this exact snippet once. Do not display both copies in this unit.
 
@@ -84,12 +91,12 @@ Tutor note — Reuse the photo lab from 2.2 if it's still in view; ask the learn
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
-**Try it yourself.** Start with the Red measurement. Edit the weights to increase the measurement difference along the outer edge of the arch while reducing the difference within the rock.
+Starting with the red measurement vector, experiment with its three entries to see if you can achieve this effect.
 
-Remember that the same weights apply to both patches, so emphasizing one detail can make another less distinct.
+Keep in mind that we're applying the same measurement vector to every pixel in the image. A change that helps us capture one feature may cause us to lose another.
 
-Tutor note — Wait for the learner to try or choose Continue. Blue is one straightforward solution (outer edge 57, rock detail 0). A blend of red and blue trades off the two differences; accept other solutions and discuss their actual measurements. Optional exploration: try a blend of red and blue. Do not reveal solutions before an attempt unless the learner asks.
+Tutor note — Pause here. Wait for the learner to try or choose Continue before showing the closing passage. Blue is one straightforward solution (outer edge 57, rock detail 0). A blend of red and blue trades off the two differences; accept other solutions and discuss their actual measurements. Optional exploration: try a blend of red and blue. Do not reveal solutions before an attempt unless the learner asks.
 
-We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. In Lesson 3, we'll turn those numbers into shades of a chosen color to build our first complete filter.
+We now have a way to decide what information we want to extract from the colors in an image. But our measurements are still just numbers, not colors. In the next lesson, we'll see how to turn these numbers into shades of a chosen color and build our first complete image filter.
 
 Tutor note — Offer Continue to Lesson 3. On Continue, read the whole next lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-2.md and follow its instructions.

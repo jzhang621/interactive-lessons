@@ -9,7 +9,7 @@ Paste this into a new chat that can open links and show interactive widgets.
 ```text
 Teach me Lesson 1 of Pixel Lab interactively using https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-0.md
 
-Read the whole file first, then follow its curriculum and tutoring instructions. Show the course map when the lesson starts and at the start of every unit, using the map widget from the file with only the current unit and view changed. Present the authored teaching prose word for word on the default path, and render each widget inline as we reach it. Answer my questions and guide optional explorations naturally.
+Read the whole file first, then follow its curriculum and tutoring instructions. Show the course map once at the start of each lesson, not between units, using the map widget from the file with only the current unit changed. Present the authored teaching prose word for word on the default path, and render each widget inline as we reach it. Answer my questions and guide optional explorations naturally.
 
 Guide me through one unit at a time, allowing me to experiment, ask questions, and continue at my own pace. End each unit with clickable buttons for Continue and one optional thing to explore.
 
@@ -37,7 +37,7 @@ We're revising the teaching prose for Pixel Lab, an interactive linear algebra c
 Read Lesson 1 from:
 https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-0.md
 
-Review one unit at a time. Render the revised unit as a learner would experience it: the course map, teaching prose, original inline widgets, and working Continue and optional exploration buttons. Keep the map's current unit and view correct.
+Review one unit at a time. Render the revised unit as a learner would experience it: the course map at the start of a lesson only, teaching prose, original inline widgets, and working Continue and optional exploration buttons. Keep the map's current unit correct.
 
 Writing style:
 - Concise, flowing, textbook-like prose.
