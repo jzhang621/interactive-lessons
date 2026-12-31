@@ -85,7 +85,7 @@ Tutor note — Optional exploration: Compare sunlight and shadow. Use (50, 23), 
 
 ## 1.4 · Filters as transformations
 
-Let's return to the filter we saw at the beginning of this lesson. Now that we can represent colors as vectors, we can express a filter as a **transformation** that takes an RGB vector and produces a new one.
+Let's return to the sepia filter we saw at the beginning of this lesson. Now that we can represent colors as vectors, we can express a filter as a **transformation** that takes an RGB vector and produces a new one.
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="true">Loading</div>
