@@ -27,6 +27,34 @@ If the chat can't open GitHub, paste the contents of the lesson file instead.
 
 ![One marked pixel before and after filtering](Figures/Start.png)
 
+## Review lesson prose in a fresh chat
+
+For editing the lessons rather than taking them, paste this into a fresh chat. Change the lesson URL and starting unit as needed.
+
+```text
+We're revising the teaching prose for Pixel Lab, an interactive linear algebra course.
+
+Read Lesson 1 from:
+https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-0.md
+
+Review one unit at a time. Render the revised unit as a learner would experience it: the course map, teaching prose, original inline widgets, and working Continue and optional exploration buttons. Keep the map's current unit and view correct.
+
+Writing style:
+- Concise, flowing, textbook-like prose.
+- Let each idea naturally motivate the next. Connect the mathematics to a concrete capability in the image editor.
+- Avoid generic openings, redundant observations, unnecessary rhetorical questions, and forced transitions.
+- Let the visuals carry some of the explanation.
+
+Workflow:
+- Preserve the existing curriculum, examples, exact widget snippets, and interactivity.
+- Show only the current unit. Iterate with me until I approve the prose, then move on.
+- Keep track of approved wording verbatim. Do not commit drafts.
+- Once we have approved the whole lesson, commit only the approved prose to main.
+- Limit repository inspection to the relevant lesson and necessary files. Do not re-fetch unchanged material unnecessarily.
+
+Begin by rendering Unit 1.1 for review.
+```
+
 ## Where the lesson goes
 
 The tutor uses your predictions to decide where to begin. You can ask for an explanation, propose your own filter or ask to see where you are on the map.
