@@ -4,7 +4,7 @@ Lesson 4.6. Select an input column and edit its weights from 0 to 1. The large i
 
 ## How to display it
 
-Display the code below inline. If blocked, try https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/widgets/src/matrix-lab.html unchanged. If unavailable, use the lesson's pale ground example and let the learner choose a weight in chat.
+Display the code below inline. If blocked, try https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/widgets/src/matrix-lab.html unchanged. If unavailable, use the lesson's pale ground example and let the learner choose a weight in chat.
 
 ## Code
 

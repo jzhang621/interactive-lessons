@@ -5,7 +5,7 @@ Lesson 4.5 uses the pale ground pixel [250, 195, 170] from the previous example.
 ## How to display it
 
 1. Display the code below as a live inline widget. Copy the markup and script link exactly.
-2. If scripts are blocked, use the full source from https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/widgets/src/filter-rows.html and render it unchanged.
+2. If scripts are blocked, use the full source from https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/widgets/src/filter-rows.html and render it unchanged.
 3. If rendering fails, say so and work through the green row [0.6, 0, 0.4]. The output has 0.6 × 250 + 0.4 × 170 = 218 green even though the green input weight is zero.
 
 ## Settings

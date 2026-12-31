@@ -7,7 +7,7 @@ Shows a color beside its RGB column vector. The learner can edit the numbers, cl
 Use the first option that works:
 
 1. **Copy.** Display the code below as a live, interactive widget inside the chat. Copy it exactly: same markup, styles, script and data. Change only the settings. If your display needs a full HTML page, wrap the code in one without changing it.
-2. **Use the full code.** If the app blocks the script, open https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/widgets/src/color-vector.html and display that code exactly instead.
+2. **Use the full code.** If the app blocks the script, open https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/widgets/src/color-vector.html and display that code exactly instead.
 3. **Rebuild.** If you can't display that either, build the closest interactive version you can, with the same layout, labels, colors and numbers.
 4. **Text.** If you can't show anything interactive, show the color and its vector, for example orange [255, 140, 0].
 

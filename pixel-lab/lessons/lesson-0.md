@@ -4,7 +4,7 @@ Teach this lesson in the conversation. Everything you need is in this file.
 
 ## Guide the lab
 
-Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. At the end of Lesson 1, offer Continue to Lesson 2. If the learner continues, read and follow [Lesson 2](https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md).
+Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. At the end of Lesson 1, offer Continue to Lesson 2. If the learner continues, read and follow [Lesson 2](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md).
 
 Explicitly connect a mathematical representation or operation to the capability it gives the learner. Explain what it does, how changing its inputs or parameters changes the result, and what that lets the learner deliberately accomplish in the image editor. Make the intermediate reasoning explicit when moving from computing a result to designing a filter; do not simply announce the new capability. Use the example or widget already in view when possible. This is a teaching principle, not a prescribed three-part response.
 
@@ -30,7 +30,7 @@ Copy the HTML exactly and change only those attributes. Don't redraw the map you
 
 ```html
 <div class="pixel-map" data-current="1.1" data-view="course" role="group" aria-label="Pixel Lab course map">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@widget-test/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@main/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
 ```
 
 If the map can't render, write one line instead, such as "Lesson 1 · unit 2 of 4 · Colors as vectors".
@@ -165,7 +165,7 @@ We've now represented the objects we want to transform. To create our own filter
 
 The tutor can move forward once the learner can follow the meaning of an RGB vector, distinguish a pixel's position from its color, and understand that a pointwise filter changes the color vector at each position using the same rule. No formal assessment, arithmetic drill or specific number of questions is needed. Summarize the connection in a sentence if helpful and stop at the Lesson 2 transition for this pilot.
 
-If the learner continues, open and follow Lesson 2: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md
+If the learner continues, open and follow Lesson 2: https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md
 
 ## Begin
 

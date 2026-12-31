@@ -29,7 +29,7 @@ Copy the HTML exactly and change only those attributes. Don't redraw the map you
 
 ```html
 <div class="pixel-map" data-current="2.1" data-view="course" role="group" aria-label="Pixel Lab course map">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@widget-test/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@main/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
 ```
 
 If the map can't render, write one line instead, such as "Lesson 2 · unit 2 of 3 · Measuring an image".
@@ -99,7 +99,7 @@ Keep using the photo lab already on screen, and ask the learner to select Red to
 ```
 
 ## Transition
-We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. Lesson 3 turns those numbers into shades of a chosen color to create our first complete filter. At the end of Lesson 2, offer Continue to Lesson 3. If the learner continues, open and follow Lesson 3: https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-2.md
+We can now decide what information to extract from colors with a measurement vector. Our measurements are numbers, not output colors. Lesson 3 turns those numbers into shades of a chosen color to create our first complete filter. At the end of Lesson 2, offer Continue to Lesson 3. If the learner continues, open and follow Lesson 3: https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-2.md
 
 ## Begin
 Before introducing measurement vectors, bring back the goal of building a filter and recall the Lesson 1 sepia example. Explain the specific problem we are solving first: given any input pixel, decide on a number that will control its output shade. Illustrate a few meaningful choices of measurement and why we need a general representation for them. Only then show how a measurement can be represented by a vector and how the dot product combines it with a color. Keep the motivation brief; do not require a diagnostic or ask the learner to discover the goal. Render the editable dot-product widget. Invite a concrete manipulation or offer Continue. Do not begin with edge detection or an open-ended diagnostic.
