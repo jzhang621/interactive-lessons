@@ -3,7 +3,7 @@
 //   node build.cjs scripts        writes <name>.js from src/<name>.html; commit and push these
 //   node build.cjs links <commit> points every <name>.md at that pushed commit
 const fs=require('node:fs'),path=require('node:path'),dir=f=>path.join(__dirname,f);
-const names=fs.readdirSync(dir('src')).filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5));
+const names=fs.readdirSync(dir('src')).filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5)).filter(n=>n!=='course-map'); // course-map has its own layout; update course-map.js by hand
 const [mode,commit]=process.argv.slice(2);
 function parts(name){
   const m=fs.readFileSync(dir('src/'+name+'.html'),'utf8').match(/^<style>\n([\s\S]*?)<\/style>\n(<div id="(\w+)"[^>]*>)\n([\s\S]*)<\/div>\n<script>\n([\s\S]*)\n<\/script>\s*$/);
