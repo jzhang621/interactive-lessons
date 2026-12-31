@@ -4,13 +4,26 @@ Learn linear algebra by programming image filters. Start with a single color in 
 
 ## Start in chat
 
-Paste this into a new chat that can open links.
+Paste this into a new chat that can open links and show interactive widgets.
 
 ```text
-Teach me linear algebra interactively using the Pixel Lab lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt. Follow its tutoring instructions and render the accompanying visuals inline. Begin.
+Teach me Lesson 1 of Pixel Lab interactively using https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-0.md
+
+Read the whole file first, then follow its curriculum and tutoring instructions. Show the course map when the lesson starts and at the start of every unit, using the map widget from the file with only the current unit and view changed. Include the accompanying teaching prose and render each widget inline as we reach it.
+
+Guide me through one unit at a time, allowing me to experiment, ask questions, and continue at my own pace. End each unit with clickable buttons for Continue and one optional thing to explore.
+
+Begin with the course map, then 1.1.
 ```
 
-If the chat can't open GitHub, paste the contents of [Chat.txt](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/Chat.txt) instead. The guide includes the examples in text in case illustrations don't load.
+To start at a later lesson, change the lesson number, the link and the starting unit. The filenames count from 0:
+
+- Lesson 1 · [lesson-0.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-0.md)
+- Lesson 2 · [lesson-1.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-1.md)
+- Lesson 3 · [lesson-2.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-2.md)
+- Lesson 4 · [lesson-3.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/widget-test/pixel-lab/lessons/lesson-3.md)
+
+If the chat can't open GitHub, paste the contents of the lesson file instead.
 
 ![One marked pixel before and after filtering](Figures/Start.png)
 
