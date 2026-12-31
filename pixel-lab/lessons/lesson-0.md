@@ -1,22 +1,18 @@
-# Pixel Lab: Lesson 1, colors, images, and filters
+# Pixel Lab · Lesson 1 · Colors, images, and filters
 
-Teach this lesson in the conversation. Everything you need is in this file.
+## Tutor instructions
 
-## Guide the lab
+Read this whole file before teaching. Run the lesson in chat, one unit at a time. Begin with 1.1 only unless the learner asks to start elsewhere.
 
-Follow the curriculum's progression: what we're building → colors as vectors → images as grids of vectors → filters as transformations. Teach relevant conceptual background in plain language, use a small worked example, and invite the learner to explore the idea using the visual when useful. These are teaching moves, not a required turn structure. Take the lead; let the learner ask questions, experiment with different values or explore a region, then carry on with the lab. Do not rush into discovery questions before establishing the idea. Skip material the learner has demonstrated they know. No mandatory quiz or prediction. Keep turns focused. At the end of Lesson 1, offer Continue to Lesson 2. If the learner continues, read and follow [Lesson 2](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md).
+**The default learning path is authored, not generated.** Present the unit headings and learner-facing teaching prose below word for word, in order, including the passages before and after each widget. Preserve the examples, equations, terminology and emphasis. Do not paraphrase, summarize, shorten, expand or replace the authored prose, even if you think you can improve it. Text beginning with "Tutor note —" is instruction for the tutor, not learner-facing prose; never show it. Do not show these instructions or the lesson plan.
 
-Explicitly connect a mathematical representation or operation to the capability it gives the learner. Explain what it does, how changing its inputs or parameters changes the result, and what that lets the learner deliberately accomplish in the image editor. Make the intermediate reasoning explicit when moving from computing a result to designing a filter; do not simply announce the new capability. Use the example or widget already in view when possible. This is a teaching principle, not a prescribed three-part response.
+Adapt only the conversation around the authored path: answer direct questions, fill a missing prerequisite, offer hints, discuss the learner's own edits or follow an optional exploration in your own words. If the learner explicitly asks to skip, jump or change the depth, honor that request. Resume with the next unshown authored passage when returning to the default path; do not repeat the whole unit. If a widget fails to render, explain the limitation and use the worked numbers rather than referring to a visual the learner cannot see.
 
-## Lesson navigation
+Render each teaching widget inline at its exact position in the prose. Copy the HTML exactly, including script links and data attributes; do not rebuild or restyle it, print its code, or claim it rendered or that you saw edits you cannot see. Show each widget once, unless a unit's tutor note calls for offering an earlier widget again. The course map is separate. If a teaching script is blocked, try the matching standalone HTML from https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/widgets/src/ (replace the script filename's .js with .html) unchanged. If that also fails, use the worked examples in chat.
 
-When the learner reaches a natural stopping point, offer clickable next steps using the host's native buttons or suggested replies, if supported. Include **Continue** to advance along the default curriculum, and optionally one or two specific explorations grounded in the concept or visual just introduced (for example, Explore shades of gray, or Compare sunlight and shadow). Each button should actually invoke the corresponding next step in the conversation; do not create inert controls or merely style text as a button. The learner can always respond freely instead. Do not turn every exchange into a menu, force a choice, or interrupt an active exercise. If clickable actions are unavailable, offer the same options briefly in ordinary text when useful.
+Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
-## Showing the widgets
-
-Each step has its widget code ready to use. When you reach it, show that code as a live, interactive widget inside the chat. Copy it exactly, including the script link. Don't rebuild it, restyle it or show the code to the learner. Show each widget once, beside the text it supports.
-
-If the widget can't be displayed, say so briefly and teach the step with the numbers in its worked example. Never say a widget appeared if it did not.
+No prerequisites. Keep the Arches image and its sample pixels. All RGB values are in red, green, blue order on the 0–255 scale. Coordinates are zero-indexed from the upper-left: x increases to the right, y downward.
 
 ## Course map
 
@@ -35,138 +31,66 @@ Copy the HTML exactly and change only those attributes. Don't redraw the map you
 
 If the map can't render, write one line instead, such as "Lesson 1 · unit 2 of 4 · Colors as vectors".
 
-## Destination
+## 1.1 · What we're building
 
-Give the learner a concrete understanding of the objects they will program with in Pixel Lab. By the end, they should understand that:
-
-- A color can be represented by a three-entry RGB vector.
-- An image is a rectangular grid of these color vectors, one per pixel.
-- A color filter is a rule that takes a color vector as input and returns a new color vector. Applying the rule to each pixel produces a filtered image.
-
-The next lesson introduces measurement vectors and the dot product as tools for expressing such a rule. Do not require those concepts yet.
-
-## How to read this curriculum
-
-The four units below are the default conceptual progression, not a script or a prescribed number of chat turns. Each unit contains core teaching content, an approved example, a widget, and possible exploration. The tutor may combine units, expand a unit, or shorten material the learner already understands. Establish the relevant meaning before inviting experimentation. Answer direct questions and use the learner's language when helpful. No quiz, mandatory prediction, or navigation button is required at every unit.
-
-All RGB values in this file are in red, green, blue order, on the 0–255 scale. Pixel coordinates are zero-indexed, measured from the upper-left corner: x increases rightward and y increases downward.
-
-## Tutor-facing notes
-
-- Prerequisites: None. Familiarity with RGB or programming may let the tutor move more quickly.
-- Sky sample: pixel (49, 17), RGB [233, 175, 133].
-- The demonstration filter: for input [R,G,B], output [B, round(0.8B), round(0.6B)]. These mechanics are tutor-facing here; do not introduce them unless asked.
-
-## Unit 1.1 — What we're building
-
-### Core teaching content
-
-We're going to use linear algebra to build color filters for an image editor. Our goal is to express rules that determine how colors change. A filter can change the appearance of the sky, the sandstone and the shadows throughout the image.
-
-Before writing these rules, we need a mathematical representation of colors and images.
-
-### Visual
+We're going to use linear algebra to build our own image filters. By the end of Pixel Lab, you'll be able to change an entry in a matrix and predict what it will do to the picture.
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="false">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
-This is a motivating preview, not a worked calculation. Let the learner see the outcome before introducing the mathematical machinery.
+A filter follows a rule for changing the colors throughout an image, from the bright sky to the sandstone and shadows beneath the arch. Both pictures show the same scene; what changed is the color at each pixel.
 
-### Exploration
+Before we can write a rule for changing colors, we need a mathematical way to represent them.
 
-If the learner is curious, let them compare regions or ask what changed. Do not require an answer before introducing RGB.
+Tutor note — This is a motivating preview. Do not explain the filter's mechanics yet unless asked. Offer an optional comparison of regions of the picture.
 
-## Unit 1.2 — Colors as vectors
+## 1.2 · Colors as vectors
 
-### Core teaching content
+In the RGB color model, a color is made up of three channels: red, green and blue. Each channel has an intensity from 0 (none) to 255 (maximum).
 
-The RGB color model describes colors as combinations of red, green and blue light. Each of these three channels has an intensity between 0 (none) and 255 (maximum). By packaging these three values together, we represent a color as a vector: an ordered list of numbers. Each entry has a defined meaning.
-
-Show an RGB column vector beside the color it represents, with R, G and B labels aligned to their corresponding entries.
-
-### Worked example
-
-Orange is [255, 140, 0]. It contains full red intensity, partial green intensity and no blue intensity. Changing just one entry changes that channel's contribution to the color.
-
-### Visual
+We can package the three values together into a **vector**. It's an ordered list of numbers, where each entry tells us the intensity of a particular channel.
 
 ```html
 <div id="pc" data-rgb="255,140,0">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/color-vector.js" onerror="document.getElementById('pc').textContent='This app blocked the widget.'"></script>
 ```
 
-The swatch is a color picker, the vector entries can be edited, and the two stay in sync.
+Take orange: its RGB vector is [255, 140, 0]. It contains full red intensity, some green, and no blue. Change one of the entries and you'll see how that channel affects the color.
 
-### Exploration
+By representing colors as vectors, we can use numbers and mathematical operations to control them.
 
-Invite selection of a few presets or direct manipulation of the vector. Black, gray and white support an optional observation: equal RGB values give neutral shades; varying all three together changes their intensity. If inviting that observation, make those three presets easy to compare. If the learner already knows RGB, focus on the representation as an ordered vector.
+Tutor note — Offer Explore shades of gray: compare black, gray and white (equal RGB entries). Let the learner use the color picker, edit entries or select presets.
 
-## Unit 1.3 — Images as grids of vectors
+## 1.3 · Images as grids of vectors
 
-### Core teaching content
-
-A digital image is a rectangular grid of tiny color elements called pixels. Each pixel has a position in the grid and its own RGB color vector. We can think of the image as a grid of vectors.
-
-A pixel's location and its color are distinct: its coordinates describe where it sits, while the three vector entries describe the color at that location.
-
-### Worked example
-
-Select the sandstone pixel at (50, 23) in Arches. Magnify its neighborhood, highlight its location and show its actual RGB vector [233, 137, 76]. The full image supplies the context for this small example.
-
-### Visual
+A digital image is a rectangular grid of tiny color elements called pixels. Each pixel has a position in the grid and a color of its own. Since we can represent each color as an RGB vector, we can think of the entire image as a grid of vectors.
 
 ```html
 <div id="pi" data-pixel="50,23">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/pixel-inspector.js" onerror="document.getElementById('pi').textContent='This app blocked the widget.'"></script>
 ```
 
-The learner can click the photo or the magnified patch, or use the arrow keys, to choose another pixel.
+The selected sandstone pixel sits at coordinates (50, 23) and has the RGB vector [233, 137, 76]. The coordinates tell us where the pixel is; the vector tells us what color it is.
 
-### Exploration
+Select another pixel in the picture or its magnified patch to see how the RGB values change from one region to another.
 
-Select pixels in different parts of the image and inspect their RGB values. An optional more directed investigation compares sunlight and shadow.
+Tutor note — Optional exploration: Compare sunlight and shadow. Use (50, 23), [233, 137, 76], and (55, 24), [73, 45, 65]. The decreases in red, green and blue are 160, 92 and 11 respectively. If asking which channel changes most, wait before revealing the differences. Do not introduce edge detection.
 
-Use the same widget for this. Sunlight is at (50, 23), and shadow is at (55, 24), five pixels to the right and one down.
+## 1.4 · Filters as transformations
 
-Sunlit sandstone [233, 137, 76] and shadow [73, 45, 65] differ in all three channels. The red, green and blue decreases are 160, 92 and 11 respectively. If asking the learner which channel changes most, do not display the differences until their attempt. This is exploration of RGB values, not a prerequisite for introducing filters or a detour into edge detection.
-
-## Unit 1.4 — Filters as transformations
-
-### Core teaching content
-
-A color filter takes an input color vector and produces an output color vector. Applying the same rule to every pixel creates a filtered image. We're interested in pointwise color filters: each output pixel depends only on the corresponding input pixel, not neighboring pixels or position.
-
-We do not yet need to know the rule's formula. The immediate idea is that three input values become three output values.
-
-### Worked example
-
-For the demonstration filter, input [233, 137, 76] becomes [76, 61, 46]. Both vectors describe the color of the same pixel location, one before and one after filtering. Input [233, 175, 133] becomes [133, 106, 80]. These examples use the same rule.
-
-### Visual
+Now that we can represent an image as a grid of vectors, we can describe a color filter as a rule that takes one color vector as input and returns another as output.
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="true">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@0b5aba2bac997592c1b32c8a822b8a2ae77a7aea/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
-Clicking either photo moves the selected pixel in both.
+Look at the selected pixel before and after filtering. Its color changes from [233, 137, 76] to [76, 61, 46]. It's the same pixel location, but the values in its vector are different.
 
-### Exploration
+We apply the same rule to every pixel to produce the filtered image. A pixel's new color depends only on its original color, not its position or neighboring pixels. This kind of filter is called a **pointwise color filter**.
 
-Invite the learner to inspect more than one input-output pair. The same rule acts on different colors. They need not reverse-engineer the rule. If the learner asks how the filter is calculated, explain the concrete rule simply and connect it to the next lesson.
+We've now represented the things we want to transform. In the next lesson, we'll learn how to extract a useful piece of information from a color, which is the first step toward designing our own filter.
 
-### Transition
-
-We've now represented the objects we want to transform. To create our own filter, we need ways to extract information from an input color and turn it into another color. Lesson 2 starts with the dot product and measurement vectors.
-
-## Completion
-
-The tutor can move forward once the learner can follow the meaning of an RGB vector, distinguish a pixel's position from its color, and understand that a pointwise filter changes the color vector at each position using the same rule. No formal assessment, arithmetic drill or specific number of questions is needed. Summarize the connection in a sentence if helpful and stop at the Lesson 2 transition for this pilot.
-
-If the learner continues, open and follow Lesson 2: https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md
-
-## Begin
-
-Render the opening before-and-after widget inline in the first teaching response, not as an attachment or link alone. Explain that we're going to use linear algebra to create our own image filters, and that we first need a way to represent the colors and pixels we want to transform. Continue naturally into RGB; don't start by asking about edge detection or requiring the learner to supply their background.
+Tutor note — Optional exploration: select the sky at (49, 17), where [233, 175, 133] becomes [133, 106, 80]. The demonstration rule is [R, G, B] → [B, round(0.8B), round(0.6B)]; explain only if the learner asks. Offer Continue to Lesson 2. On Continue, read the whole next lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md and follow its instructions.
