@@ -29,48 +29,39 @@ Copy the HTML exactly and change only those attributes. Don't redraw the map you
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@main/pixel-lab/widgets/course-map.js" onerror="document.querySelector('.pixel-map').textContent='This app blocked the course map.'"></script>
 ```
 
-If the map can't render, write one line instead, such as "Lesson 1 · unit 2 of 4 · Colors as vectors".
+If the map can't render, write one line instead, such as "Lesson 1 · unit 2 of 3 · Colors as vectors".
 
 ## 1.1 · What we're building
 
-We're going to use linear algebra to build image filters, like the one below.
+We're going to use linear algebra to build image filters, like the one you see below.
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="false">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
-To create this filter, we need to define a mathematical rule that determines how each color in the original image changes.
-
-```html
-<div id="pp" role="group" aria-label="Six representative colors from the Arches photo, each above the shade of brown the filter turns it into">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@404c1bc27012583690c595a975ec531e440b870a/pixel-lab/widgets/palette-filter.js" onerror="document.getElementById('pp').textContent='This app blocked the widget.'"></script>
-```
-
-This starts with having a mathematical representation of color.
+The filters we'll build are mathematical rules that determine how each color in the original image changes. To express these rules, we first need a way of representing color and images mathematically.
 
 Tutor note — This is a motivating preview. Do not explain the filter's mechanics yet unless asked. Offer an optional comparison of regions of the picture.
 
 ## 1.2 · Colors as vectors
 
-In the RGB color model, we create colors by combining red, green, and blue light at different intensities. Each intensity is represented by a number between 0 (none) and 255 (maximum).
+In the RGB color model, we represent colors as a combination of red, green, and blue light at different intensities. Each intensity is a number between 0 (none) and 255 (maximum).
 
-We can represent orange, for example, with the three numbers [255, 140, 0].
+Orange, for example, uses the three numbers [255, 140, 0]. Try a preset, edit the numbers, or click the large swatch to pick any color to see its RGB representation.
 
 ```html
 <div id="pc" data-rgb="255,140,0">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/color-vector.js" onerror="document.getElementById('pc').textContent='This app blocked the widget.'"></script>
 ```
 
-Together, these three numbers form a **vector**, with each entry representing the intensity of one color channel.
-
-Notice that we can change a color simply by modifying the entries in its vector. This gives us a way to manipulate colors using mathematical operations.
+Together, these three numbers form a **vector**, with each entry representing the intensity of one color channel. Changing a color therefore means modifying the entries in its vector.
 
 Tutor note — Offer Explore shades of gray: compare black, gray and white (equal RGB entries). Let the learner use the color picker, edit entries or select presets.
 
-## 1.3 · Images as grids of vectors
+## 1.3 · From images to filters
 
-A digital image is made up of a rectangular grid of tiny elements called pixels. Each pixel has its own color, which we can now represent as an RGB vector.
+A digital image is made up of a rectangular grid of tiny elements called pixels. Each pixel has its own color, represented as an RGB vector.
 
 ```html
 <div id="pi" data-pixel="50,23">Loading</div>
@@ -79,25 +70,17 @@ A digital image is made up of a rectangular grid of tiny elements called pixels.
 
 The sandstone pixel at position (50, 23), for example, has the color vector [233, 137, 76]. Select different pixels to see how these values vary across the image.
 
-Mathematically, we can think of an entire image as a grid of RGB vectors. To change its colors, we need a way to transform these vectors.
+Tutor note — Continue straight on; the unit doesn't end here. If the learner compares sunlight and shadow, use (50, 23), [233, 137, 76], and (55, 24), [73, 45, 65]. The decreases in red, green and blue are 160, 92 and 11 respectively. If asking which channel changes most, wait before revealing the differences. Do not introduce edge detection.
 
-Tutor note — Optional exploration: Compare sunlight and shadow. Use (50, 23), [233, 137, 76], and (55, 24), [73, 45, 65]. The decreases in red, green and blue are 160, 92 and 11 respectively. If asking which channel changes most, wait before revealing the differences. Do not introduce edge detection.
-
-## 1.4 · Filters as transformations
-
-Now that we can represent colors as vectors, we can express a filter as a **transformation** that takes an RGB vector and produces a new one.
+The filters we'll build are called pointwise color filters. They apply the same mathematical rule to each pixel independently, transforming its original RGB vector into a new one.
 
 ```html
 <div id="pf" data-pixel="50,17" data-show-vectors="true">Loading</div>
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/filter-view.js" onerror="document.getElementById('pf').textContent='This app blocked the widget.'"></script>
 ```
 
-Our sandstone pixel, for example, is transformed from [233, 137, 76] to [76, 61, 46]. By applying the same transformation to every pixel independently, we produce the filtered image. This is known as a **pointwise color filter**.
+The filter above is an example of a sepia filter, which gives an image the warm brown tones of an old photograph. Although we're replacing the original colors with shades of brown, we still want to preserve the details of the image. What information can we extract from each original color to determine its shade of brown in the filtered image?
 
-The filter above is an example of a **sepia filter**, which gives an image the warm brown tones of an old photograph.
-
-To create a sepia filter, we want to turn every color in the original image into a shade of brown while preserving details like the contrast between the sunlit rock and its shadows. To decide how light or dark each shade should be, we need to extract some information from the original color.
-
-In the next lesson, we'll learn how to do this using the dot product.
+In the next lesson, we'll learn how to answer that question using a new vector and the dot product.
 
 Tutor note — Optional exploration: select the sky at (49, 17), where [233, 175, 133] becomes [133, 106, 80]. The demonstration rule is [R, G, B] → [B, round(0.8B), round(0.6B)]; explain only if the learner asks. Offer Continue to Lesson 2. On Continue, read the whole next lesson at https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md and follow its instructions.
