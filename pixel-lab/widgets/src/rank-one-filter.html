@@ -1,16 +1,16 @@
 <style>
-#rf{--r:var(--text-tint-red,#b3473e);--g:var(--text-tint-green,#3a7d55);--b:var(--text-tint-blue,#41689e);max-width:640px;margin:auto;padding:16px 16px 28px;border:1px solid var(--border-strong,#ccc);border-radius:12px;background:var(--surface-2,#fff);color:var(--text-primary,#222);font:16px/1.4 system-ui,sans-serif;text-align:center}
+#rf{color-scheme:light dark;--pl-surface:light-dark(#fff,#232322);--pl-ink:light-dark(#222,#eeeee9);--pl-muted:light-dark(#666,#babbb7);--pl-border:light-dark(#ccc,#535350);--pl-control-border:light-dark(#bbb,#666662);--pl-danger:light-dark(#a32d2d,#ff9f9f);--r:light-dark(#b3473e,#ffaaa4);--g:light-dark(#3a7d55,#9addb1);--b:light-dark(#41689e,#accdff);max-width:640px;margin:auto;padding:16px 16px 28px;border:1px solid var(--pl-border);border-radius:12px;background:var(--pl-surface);color:var(--pl-ink);font:16px/1.4 system-ui,sans-serif;text-align:center}
 #rf .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-#rf button,#rf select{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--border-strong,#bbb);border-radius:8px;background:var(--surface-2,#fff);color:inherit;cursor:pointer}
+#rf button,#rf select{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--pl-control-border);border-radius:8px;background:var(--pl-surface);color:inherit;cursor:pointer}
 #rf button[aria-pressed=true]{outline:2px solid #5078ae}
-#rf .cap{font-size:13px;color:var(--text-secondary,#666)}
+#rf .cap{font-size:13px;color:var(--pl-muted)}
 #rf .vec{position:relative;display:grid;gap:2px;box-sizing:content-box;width:42px;padding:8px 14px;font-size:20px;font-variant-numeric:tabular-nums}
 #rf .vec::before,#rf .vec::after{content:'';position:absolute;top:0;bottom:0;width:7px;border:2px solid currentColor}
 #rf .vec::before{left:0;border-right:0}
 #rf .vec::after{right:0;border-left:0}
 #rf .sw{box-sizing:border-box;width:56px;height:56px;border:1px solid rgba(128,128,128,.6);border-radius:12px}
 #rf .op{font-size:22px}
-#rf .ends{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--text-secondary,#666)}
+#rf .ends{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--pl-muted)}
 #rf .photo{position:relative}
 #rf .photo canvas{display:block;width:100%;border-radius:3px;image-rendering:pixelated;cursor:crosshair}
 #rf canvas:focus-visible{outline:3px solid #5078ae;outline-offset:3px}
@@ -20,7 +20,7 @@
 #rf .panels{display:grid;grid-template-columns:172px minmax(0,1fr) 150px;gap:10px;align-items:start;margin-top:40px}
 #rf .panel{display:grid;gap:18px;justify-items:center}
 #rf .title{font-size:15px;font-weight:500}
-#rf .vec input{box-sizing:border-box;width:42px;padding:3px 0;font:inherit;font-size:16px;text-align:center;border:1px solid var(--border-strong,#bbb);border-radius:6px;background:transparent}
+#rf .vec input{color:inherit;box-sizing:border-box;width:42px;padding:3px 0;font:inherit;font-size:16px;text-align:center;border:1px solid var(--pl-control-border);border-radius:6px;background:transparent}
 #rf .vec.w{display:flex;gap:6px;width:auto;padding:8px 12px}
 #rf .w label{display:grid;gap:2px;font-size:13px}
 #rf .vec.c{gap:6px;width:60px}
@@ -32,7 +32,7 @@
 #rf .pick input::-moz-color-swatch{border:1px solid rgba(128,128,128,.6);border-radius:12px}
 #rf .pick svg{position:absolute;right:-8px;bottom:-8px;width:26px;height:26px;padding:5px;box-sizing:border-box;border:1px solid #bbb;border-radius:50%;background:#fff;color:#222;pointer-events:none}
 #rf .pick:hover,#rf .pick:focus-within{outline:2px solid #5078ae;outline-offset:3px}
-#rf .trace{align-self:stretch;display:grid;align-content:center;padding:0 10px;border:solid var(--border-strong,#ccc);border-width:0 1px}
+#rf .trace{align-self:stretch;display:grid;align-content:center;padding:0 10px;border:solid var(--pl-border);border-width:0 1px}
 #rf .flow{display:flex;gap:4px;align-items:center;justify-content:space-between}
 #rf .end{display:grid;gap:10px;justify-items:center}
 #rf .end .sw{width:40px;height:40px;border-radius:9px}
@@ -41,10 +41,12 @@
 #rf .num b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
 #rf .scale{position:relative;height:16px;box-sizing:border-box;margin-top:28px;border:1px solid rgba(128,128,128,.6);border-radius:6px}
 #rf .tick{position:absolute;top:-5px;box-sizing:border-box;width:8px;height:24px;margin-left:-4px;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 1.5px #222}
-#rf-note{min-height:36px;margin-top:8px;font-size:13px;line-height:18px;color:var(--text-secondary,#666)}
+#rf-note{min-height:36px;margin-top:8px;font-size:13px;line-height:18px;color:var(--pl-muted)}
 #rf-msg:not(:empty){margin-top:16px}
-#rf-msg{font-size:13px;color:var(--text-danger,#a32d2d)}
+#rf-msg{font-size:13px;color:var(--pl-danger)}
 @media(max-width:600px){#rf .panels{grid-template-columns:1fr 1fr;gap:32px 4px}#rf .trace{grid-row:2;grid-column:1/-1;padding:32px 0 0;border-width:1px 0 0}#rf .vec.w{gap:4px;padding:8px 10px}#rf .flow{justify-content:center;gap:14px}}
+:where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #rf{color-scheme:dark}
+:where(.light,[data-theme="light"],[data-color-scheme="light"]) #rf{color-scheme:light}
 </style>
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">
 <div class="pair">

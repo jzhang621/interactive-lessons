@@ -1,7 +1,7 @@
 <style>
-#px{--r:var(--text-tint-red,#b3473e);--g:var(--text-tint-green,#3a7d55);--b:var(--text-tint-blue,#41689e);max-width:600px;margin:auto;padding:32px 16px;border:1px solid var(--border-strong,#ccc);border-radius:12px;background:var(--surface-2,#fff);color:var(--text-primary,#222);font:16px/1.4 system-ui,sans-serif;text-align:center}
+#px{color-scheme:light dark;--pl-surface:light-dark(#fff,#232322);--pl-ink:light-dark(#222,#eeeee9);--pl-muted:light-dark(#666,#babbb7);--pl-border:light-dark(#ccc,#535350);--pl-control-border:light-dark(#bbb,#666662);--pl-danger:light-dark(#a32d2d,#ff9f9f);--r:light-dark(#b3473e,#ffaaa4);--g:light-dark(#3a7d55,#9addb1);--b:light-dark(#41689e,#accdff);max-width:600px;margin:auto;padding:32px 16px;border:1px solid var(--pl-border);border-radius:12px;background:var(--pl-surface);color:var(--pl-ink);font:16px/1.4 system-ui,sans-serif;text-align:center}
 #px .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin:0 0 52px}
-#px button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--border-strong,#bbb);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+#px button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--pl-control-border);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
 #px button[aria-pressed=true]{outline:2px solid #5078ae}
 #px .vec{position:relative;display:flex;gap:8px;padding:8px 14px;font-size:20px;font-variant-numeric:tabular-nums}
 #px .vec::before,#px .vec::after{content:'';position:absolute;top:0;bottom:0;width:7px;border:2px solid currentColor}
@@ -9,7 +9,7 @@
 #px .vec::after{right:0;border-left:0}
 #px .col{flex-direction:column;gap:2px}
 #px .w{display:grid;gap:2px;font-size:13px}
-#px .w input{width:60px;padding:4px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--border-strong,#bbb);border-radius:6px;background:transparent;color:inherit}
+#px .w input{width:60px;padding:4px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--pl-control-border);border-radius:6px;background:transparent;color:inherit}
 #px .pick{position:relative;width:72px;height:72px;border-radius:12px;cursor:pointer}
 #px .pick input{display:block;width:72px;height:72px;margin:0;padding:0;border:0;border-radius:12px;background:none;cursor:pointer;appearance:none;-webkit-appearance:none;overflow:hidden}
 #px .pick input::-webkit-color-swatch-wrapper{padding:0}
@@ -21,8 +21,10 @@
 #px .terms{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
 #px .term{padding:10px 4px;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums}
 #px .term b{display:block;font-size:22px;font-weight:500}
-#px-msg{font-size:13px;color:var(--text-danger,#a32d2d)}
+#px-msg{font-size:13px;color:var(--pl-danger)}
 #px-msg:not(:empty){margin:-34px 0 16px}
+:where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #px{color-scheme:dark}
+:where(.light,[data-theme="light"],[data-color-scheme="light"]) #px{color-scheme:light}
 </style>
 <div id="px" data-weights="1,0,-1" data-rgb="240,150,60">
 <div class="row" id="px-presets"></div>

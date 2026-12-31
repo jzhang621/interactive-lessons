@@ -1,5 +1,5 @@
 <style>
-#lab36{color-scheme:light dark;--ink:light-dark(#242620,#f2f2ed);--mut:light-dark(#676b63,#c0c3bb);--bg:light-dark(#fff,#212221);--line:light-dark(#dcded8,#515550);--t:light-dark(#e1edfc,#203d59);--accent:light-dark(#296095,#99c9ff);color:var(--ink);font:14px/1.4 system-ui,sans-serif;max-width:730px;margin:auto;container-type:inline-size}
+#lab36{background:var(--bg);color-scheme:light dark;--ink:light-dark(#242620,#f2f2ed);--mut:light-dark(#676b63,#c0c3bb);--bg:light-dark(#fff,#212221);--line:light-dark(#dcded8,#515550);--t:light-dark(#e1edfc,#203d59);--accent:light-dark(#296095,#99c9ff);color:var(--ink);font:14px/1.4 system-ui,sans-serif;max-width:730px;margin:auto;container-type:inline-size}
 #lab36 *{box-sizing:border-box}
 #lab36 .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:500}
 #lab36 canvas{width:100%;height:auto;image-rendering:pixelated;display:block;border-radius:6px}
@@ -39,6 +39,8 @@
 #lab36 .op{font:22px Georgia;text-align:center}
 #lab36 [hidden]{display:none!important}
 @container(max-width:465px){#lab36 .math div:not(.op){font-size:11px}#lab36 .math{gap:0}}
+:where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #lab36{color-scheme:dark}
+:where(.light,[data-theme="light"],[data-color-scheme="light"]) #lab36{color-scheme:light}
 </style>
 <div id="lab36" role="group" aria-label="Contribution and combined output">
 <div class="hero"><div class="head"><span class="title">Combined output</span><button class="original">Show original</button></div>

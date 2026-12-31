@@ -1,5 +1,5 @@
 <style>
-#pf{--r:var(--text-tint-red,#b3473e);--g:var(--text-tint-green,#3a7d55);--b:var(--text-tint-blue,#41689e);max-width:640px;margin:auto;padding:16px 16px 32px;border:1px solid var(--border-strong,#ccc);border-radius:12px;background:var(--surface-2,#fff);color:var(--text-primary,#222);font:16px/1.4 system-ui,sans-serif;text-align:center}
+#pf{color-scheme:light dark;--pl-surface:light-dark(#fff,#232322);--pl-ink:light-dark(#222,#eeeee9);--pl-muted:light-dark(#666,#babbb7);--pl-border:light-dark(#ccc,#535350);--pl-control-border:light-dark(#bbb,#666662);--pl-danger:light-dark(#a32d2d,#ff9f9f);--r:light-dark(#b3473e,#ffaaa4);--g:light-dark(#3a7d55,#9addb1);--b:light-dark(#41689e,#accdff);max-width:640px;margin:auto;padding:16px 16px 32px;border:1px solid var(--pl-border);border-radius:12px;background:var(--pl-surface);color:var(--pl-ink);font:16px/1.4 system-ui,sans-serif;text-align:center}
 #pf .photo{position:relative}
 #pf canvas{display:block;image-rendering:pixelated;cursor:crosshair}
 #pf .photo canvas{width:100%;border-radius:3px}
@@ -18,6 +18,8 @@
 #pf .vec::after{right:0;border-left:0}
 #pf .vec{width:42px;box-sizing:content-box}
 @media(max-width:480px){#pf .color{flex-direction:column}}
+:where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #pf{color-scheme:dark}
+:where(.light,[data-theme="light"],[data-color-scheme="light"]) #pf{color-scheme:light}
 </style>
 <div id="pf" data-pixel="50,17" data-show-vectors="true">
 <div class="pair">

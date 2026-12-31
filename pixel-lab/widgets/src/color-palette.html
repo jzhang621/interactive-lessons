@@ -1,5 +1,5 @@
 <style>
-#lab33{color-scheme:light dark;--ink:light-dark(#262622,#eeeee9);--rule:light-dark(#deded8,#535350);--mut:light-dark(#66665f,#babbb7);--bg:light-dark(#fff,#232322);--sel:light-dark(#343431,#eee);--b:light-dark(#dfecff,#204468);--g:light-dark(#d7f1df,#225338);--p:light-dark(#eaddff,#573a7a);font:14px/1.4 system-ui;color:var(--ink);text-align:center;max-width:700px;margin:auto;font-variant-numeric:tabular-nums}
+#lab33{background:var(--bg);color-scheme:light dark;--ink:light-dark(#262622,#eeeee9);--rule:light-dark(#deded8,#535350);--mut:light-dark(#66665f,#babbb7);--bg:light-dark(#fff,#232322);--sel:light-dark(#343431,#eee);--b:light-dark(#dfecff,#204468);--g:light-dark(#d7f1df,#225338);--p:light-dark(#eaddff,#573a7a);font:14px/1.4 system-ui;color:var(--ink);text-align:center;max-width:700px;margin:auto;font-variant-numeric:tabular-nums}
 #lab33 *{box-sizing:border-box}
 #lab33 .line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
 #lab33 .stack{display:grid;justify-items:center;align-content:center;gap:7px}
@@ -19,6 +19,8 @@
 #lab33 .num{font:19px Georgia,serif}
 #lab33 .choices{margin-bottom:14px;gap:5px}
 @media(max-width:470px){#lab33 .line{gap:5px}#lab33 .vec{font-size:16px;padding:3px 5px}#lab33 .vec span{padding:1px 3px;min-width:19px}#lab33 button{padding:7px;font-size:12px}#lab33 .pair{gap:6px}}
+:where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #lab33{color-scheme:dark}
+:where(.light,[data-theme="light"],[data-color-scheme="light"]) #lab33{color-scheme:light}
 </style>
 <div id="lab33" role="group" aria-label="Expanding the palette">
 </div>

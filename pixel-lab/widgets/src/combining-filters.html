@@ -1,5 +1,5 @@
 <style>
-#lab31{color-scheme:light dark;--ink:light-dark(#262622,#eeeee9);--rule:light-dark(#deded8,#535350);--mut:light-dark(#66665f,#babbb7);--bg:light-dark(#fff,#232322);--sel:light-dark(#343.1,#eee);--b:light-dark(#dfecff,#204468);--g:light-dark(#d7f1df,#225338);--p:light-dark(#eaddff,#573a7a);font:14px/1.4 system-ui;color:var(--ink);text-align:center;max-width:700px;margin:auto;font-variant-numeric:tabular-nums}
+#lab31{color-scheme:light dark;--ink:light-dark(#262622,#eeeee9);--rule:light-dark(#deded8,#535350);--mut:light-dark(#66665f,#babbb7);--bg:light-dark(#fff,#232322);--sel:light-dark(#343431,#eee);--b:light-dark(#dfecff,#204468);--g:light-dark(#d7f1df,#225338);--p:light-dark(#eaddff,#573a7a);font:14px/1.4 system-ui;color:var(--ink);text-align:center;max-width:700px;margin:auto;font-variant-numeric:tabular-nums}
 #lab31 *{box-sizing:border-box}
 #lab31 .line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
 #lab31 .stack{display:grid;justify-items:center;align-content:center;gap:7px}
@@ -20,6 +20,8 @@
 #lab31 .choices{margin-bottom:14px;gap:5px}
 @media(max-width:470px){#lab31 .line{gap:5px}#lab31 .vec{font-size:16px;padding:3px 5px}#lab31 .vec span{padding:1px 3px;min-width:19px}#lab31 button{padding:7px;font-size:12px}#lab31 .pair{gap:6px}}
 #lab31{max-width:740px;padding:14px;border:1px solid var(--rule);border-radius:15px;background:var(--bg)}#lab31 .lane{padding:12px;border:1px solid var(--rule);border-radius:12px}#lab31 .single{width:48%;max-width:290px;margin:auto}#lab31 .pair{gap:8px}#lab31 .vec{font-size:17px;line-height:1.15}#lab31 .vec span{padding:0 2px;min-width:18px}#lab31 .branch{display:block;width:96%;margin:8px auto;color:var(--mut);height:26px}#lab31 .quiet{color:var(--mut)}#lab31 .row{display:flex;align-items:center;justify-content:center;gap:8px}#lab31 .lane canvas{margin-top:8px}#lab31 .layer{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:8px}#lab31 .layer>div+div{border-left:1px solid var(--rule)}#lab31 .join{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:50%;margin:8px auto;gap:8px}#lab31 .join i{height:12px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);align-self:start}#lab31 .join i:last-child{transform:scaleX(-1)}@media(max-width:480px){#lab31{padding:7px}#lab31 .lane{padding:7px 4px}#lab31 .vec{font-size:15px;padding:2px 4px}#lab31 .vec span{min-width:14px}#lab31 .single{width:62%}#lab31 .row{gap:3px}}
+:where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #lab31{color-scheme:dark}
+:where(.light,[data-theme="light"],[data-color-scheme="light"]) #lab31{color-scheme:light}
 </style>
 <div id="lab31" role="group" aria-label="Combining filters">
 </div>

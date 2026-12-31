@@ -1,5 +1,5 @@
 <style>
-#pack34{color-scheme:light dark;--line:light-dark(#deded9,#555);--paper:light-dark(white,#222);--ink:light-dark(#242420,#efefe9);--mut:light-dark(#696965,#b6b6b0);font:14px system-ui;color:var(--ink);text-align:center;container-type:inline-size;max-width:660px;margin:auto}
+#pack34{background:var(--paper);color-scheme:light dark;--line:light-dark(#deded9,#555);--paper:light-dark(white,#222);--ink:light-dark(#242420,#efefe9);--mut:light-dark(#696965,#b6b6b0);font:14px system-ui;color:var(--ink);text-align:center;container-type:inline-size;max-width:660px;margin:auto}
 #pack34 *{box-sizing:border-box}
 #pack34 button{color:inherit;background:var(--paper);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:7px 10px}
 #pack34 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -39,6 +39,8 @@
 #pack34 .num{font:inherit;border-radius:4px;padding:2px 4px;background:var(--tint)}
 #pack34 .down{line-height:1}
 @container(max-width:420px){#pack34 .plan button{font-size:15px}#pack34 .matrix button{width:86%}#pack34 .mathline{gap:5px}#pack34 .plan{grid-template-columns:repeat(3,1fr) .78fr .22fr .8fr}#pack34 .plan .term button{width:81%}}
+:where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #pack34{color-scheme:dark}
+:where(.light,[data-theme="light"],[data-color-scheme="light"]) #pack34{color-scheme:light}
 </style>
 <div id="pack34" role="group" aria-label="Read a filter matrix by column">
 <div class="controls"><button>Pale ground</button><button>Orange deposits</button><button>Blue water</button></div>
