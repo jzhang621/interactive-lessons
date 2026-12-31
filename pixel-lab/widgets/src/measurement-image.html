@@ -27,6 +27,9 @@
 @media(max-width:480px){#mi .pair{grid-template-columns:1fr;gap:24px}}
 :where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #mi{color-scheme:dark}
 :where(.light,[data-theme="light"],[data-color-scheme="light"]) #mi{color-scheme:light}
+#mi .water{margin-top:24px;padding-top:18px;border-top:1px solid var(--pl-border)}
+#mi .water .row{margin-top:10px;font-variant-numeric:tabular-nums}
+#mi .water .sw{width:32px;height:32px;border-radius:6px}
 </style>
 <div id="mi" data-weights="0,0,1" data-patch="46,28" data-view="numbers">
 <div class="row" id="mi-presets"></div>
@@ -37,6 +40,8 @@
 </div>
 <div class="scale"></div><div class="ends"><span>0</span><span>255</span></div>
 <div class="row" id="mi-views" style="margin-top:20px"></div>
+<div class="water"><div class="cap">A water pixel from the spring</div>
+<div class="row"><div class="sw" style="background:rgb(0,60,195)"></div><span>[0, 60, 195]</span> → <b id="mi-water-m"></b> → <div class="sw" id="mi-water-sw"></div><span id="mi-water-out"></span></div></div>
 </div>
 <script>
 (function mi(){
@@ -113,6 +118,11 @@ function place(x,y){px=clamp(x,88);py=clamp(y,48);draw()}
 function draw(){
 const all=view==='image',list=[];
 $('vector').innerHTML=cells(w);
+const water=gray([0,60,195]),out=[water,water,water];
+$('water-m').textContent=water;
+$('water-sw').style.background=rgb(out);
+$('water-out').textContent='['+out.join(', ')+']';
+root.querySelector('.water').hidden=!all;
 $('mark').style.left=px/.96+'%';$('mark').style.top=py/.54+'%';$('mark').hidden=all;$('grid').hidden=all;$('out').hidden=!all;$('name').textContent=views[view][1];
 $('grid').replaceChildren();
 for(let j=0;j<6;j++)for(let i=0;i<8;i++){const n=gray(at(px+i,py+j)),s=document.createElement('span');s.textContent=n;list.push(n);if(view==='shades'){s.style.background=rgb([n,n,n]);s.style.color=n>140?'#111':'#fff'}$('grid').append(s)}

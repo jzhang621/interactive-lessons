@@ -47,6 +47,11 @@
 @media(max-width:600px){#rf .panels{grid-template-columns:1fr 1fr;gap:32px 4px}#rf .trace{grid-row:2;grid-column:1/-1;padding:32px 0 0;border-width:1px 0 0}#rf .vec.w{gap:4px;padding:8px 10px}#rf .flow{justify-content:center;gap:14px}}
 :where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #rf{color-scheme:dark}
 :where(.light,[data-theme="light"],[data-color-scheme="light"]) #rf{color-scheme:light}
+#rf details{margin:20px auto 0}
+#rf summary{cursor:pointer;font-size:14px}
+#rf .matrix{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;border-inline:2px solid;padding:5px 12px;margin-top:14px;font-variant-numeric:tabular-nums}
+#rf .matrix span{min-width:3em}
+#rf-reset{margin-top:15px}
 </style>
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">
 <div class="pair">
@@ -62,6 +67,8 @@
 </div><div class="scale" id="rf-scale"><div class="tick" id="rf-tick"></div></div><div class="ends"><span>0</span><span>255</span></div><div id="rf-note" aria-live="polite"></div></div>
 <div class="panel"><div class="title">Color profile</div><select id="rf-cs" aria-label="Color profile preset"></select><label class="pick" title="Change color"><input type="color" id="rf-color" aria-label="Choose the brightest output color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"></path></svg></label><div class="vec c"><input id="rf-c0" inputmode="decimal" style="color:var(--r)" aria-label="Red color profile entry" aria-describedby="rf-msg"><input id="rf-c1" inputmode="decimal" style="color:var(--g)" aria-label="Green color profile entry" aria-describedby="rf-msg"><input id="rf-c2" inputmode="decimal" style="color:var(--b)" aria-label="Blue color profile entry" aria-describedby="rf-msg"></div></div>
 </div>
+<button id="rf-reset" type="button">Reset filter</button>
+<details><summary>See the corresponding matrix</summary><div class="matrix" id="rf-matrix"></div><div class="cap" id="rf-rank"></div></details>
 <div id="rf-msg" aria-live="polite"></div>
 </div>
 <script>
@@ -144,6 +151,13 @@ $('note').textContent=raw.some(v=>v<0||v>255)?'Output channels clipped to 0\u201
 $('in').setAttribute('aria-label','Original Yellowstone photo. Click or use arrow keys to choose a pixel, now at '+x+', '+y);$('out').setAttribute('aria-label','Filtered photo. Click or use arrow keys to choose a pixel, now at '+x+', '+y);
 }
 function draw(){
+const entries=c.flatMap(v=>w.map(k=>v*k));
+$('matrix').replaceChildren(...entries.map(value=>{
+ const cell=document.createElement('span');
+ cell.textContent=String(Number(value.toPrecision(4)));
+ return cell;
+}));
+$('rank').textContent=entries.every(v=>v===0)?'Zero matrix · rank 0':'Rank 1 · entries shown to four significant figures';
 paint('out',p=>{const m=dot(w,p);return c.map(v=>show(v*m))});
 const top=c.map(v=>show(v*255));$('scale').style.background='linear-gradient(to right,#000,'+rgb(top)+')';$('color').value='#'+top.map(v=>v.toString(16).padStart(2,'0')).join('');
 $('ws').value=Object.keys(W).find(n=>same(W[n],w))||'Custom';$('cs').value=Object.keys(C).find(n=>same(C[n],c))||'Custom';
@@ -163,6 +177,10 @@ function move(a,b){x=clamp(a,95);y=clamp(b,53);trace()}
 for(const id of ['in','out']){const el=$(id);
 el.onclick=e=>move(Math.floor(e.offsetX/el.clientWidth*96),Math.floor(e.offsetY/el.clientHeight*54));
 el.onkeydown=e=>{const d=arrows[e.key];if(d){e.preventDefault();move(x+d[0],y+d[1])}}}
+$('reset').onclick=()=>{
+ [x,y]=root.dataset.pixel.split(',').map(Number);
+ setW(nums(root.dataset.weights));setC(nums(root.dataset.profile));
+};
 paint('in',p=>p);x=clamp(x,95);y=clamp(y,53);setW(w);setC(c);
 })();
 </script>
