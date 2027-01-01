@@ -12,7 +12,7 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
-Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
 
 Assume Lesson 1 (RGB, images as grids of vectors, and pointwise filters). Keep the Arches image and its sample pixels. Introduce the geometric interpretation of the dot product only if requested.
 
@@ -57,7 +57,9 @@ For example, by assigning a weight of 1 to red, 0 to green, and −1 to blue, we
 
 By choosing different weights, we can decide which channels to emphasize, which to ignore, and even which to subtract from our measurement.
 
-**Try it:** Design a measurement vector that measures the total intensity of red and green in an input color while ignoring blue.
+### Check your understanding
+
+Design a measurement vector that measures the total intensity of red and green in an input color while ignoring blue.
 
 ```html
 <div id="mvc">Loading</div>
@@ -90,6 +92,8 @@ Tutor note — The two edge pixels are the sky [233, 175, 133] and the sandstone
 Let's put this idea into practice by designing a measurement vector for a particular visual effect.
 
 Suppose we want to emphasize the outline of the arch while reducing the appearance of the shadows and textures within the rock. To accomplish this, we'd like our measurements to differ substantially across the outer edge of the arch, but very little within the rock itself.
+
+### Check your understanding
 
 Design a measurement vector that emphasizes the outline of the arch while reducing the contrast within the rock.
 

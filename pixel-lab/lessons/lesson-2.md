@@ -12,7 +12,7 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
-Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
 
 Assume Lesson 2 (measurement vectors and the dot product). Keep the Yellowstone image and the established sample pixels and profiles. Introduce geometry only if requested; do not require it before moving on.
 
@@ -85,6 +85,8 @@ Try moving along the Marigold color scale, then switch to another profile. Notic
 
 If we want to design our own color profile, we can start with the RGB vector of the brightest color we want our scale to produce and divide each entry by 255.
 
+### Check your understanding
+
 Our filter produces the color shown at the top. Which of the three colors below could the same filter produce by changing only the measurement?
 
 ```html
@@ -106,7 +108,9 @@ By applying these two operations to every pixel, we can transform an entire imag
 
 What's particularly useful about this approach is that we can control the two parts of our filter independently. Changing the measurement vector changes which features of the original image stand out, while changing the color profile changes the shades we use to express those features.
 
-**Challenge:** Create a filter that makes the orange mineral deposits appear bright blue while keeping the water dark.
+### Check your understanding
+
+Create a filter that makes the orange mineral deposits appear bright blue while keeping the water dark.
 
 ```html
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2" data-goal="deposits-blue">Loading</div>
