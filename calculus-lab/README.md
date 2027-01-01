@@ -25,7 +25,7 @@ To begin Lesson 2, use [lesson-2.md](lessons/lesson-2.md) and its [raw URL](http
 | Lesson | What you'll learn |
 |---|---|
 | [1 · Fitting a constant](lessons/lesson-1.md) | Predictions, mean squared error, the loss curve, derivatives, gradient descent, learning rate |
-| [2 · Fitting a line](lessons/lesson-2.md) | Two parameters, loss surfaces, partial derivatives, the gradient as a measurement vector, directional slopes, multidimensional gradient descent |
+| [2 · Fitting a line](lessons/lesson-2.md) | Two parameters, loss surfaces, partial derivatives, the gradient as a vector of local sensitivities, directional slopes, multidimensional gradient descent |
 | 3 · Fitting a curve | Planned: nonlinear models and the chain rule |
 | 4 · Building more expressive models | Planned: function composition and backpropagation |
 

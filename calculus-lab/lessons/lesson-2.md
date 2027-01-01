@@ -106,7 +106,7 @@ For small adjustments, we can estimate their combined effect on the loss by mult
 <script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@dfc34e19bfd673df5474d611c718e9eba8fd2364/calculus-lab/widgets/calculus.js" onerror="this.previousElementSibling.textContent='This app blocked the Calculus Lab widget.'"></script>
 ```
 
-We can think of the gradient as a measurement vector that estimates how a proposed change to our parameters will affect the loss.
+The gradient lets us estimate how a small adjustment to our parameters will affect the loss using a dot product.
 
 $$\Delta L\approx\nabla L\cdot\Delta\mathbf p.$$
 
