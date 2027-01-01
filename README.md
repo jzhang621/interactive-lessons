@@ -23,3 +23,9 @@ To start at a later lesson, see the [Pixel Lab README](pixel-lab/README.md). If 
 [![Arches before and after the sepia filter](pixel-lab/Figures/Start.png)](pixel-lab/)
 
 [Lesson materials](pixel-lab/) · [Illustrations](pixel-lab/FIGURES.md) · [Reusable tutoring prompt](TEACHING.md)
+
+## [Calculus Lab](calculus-lab/) · Calculus through training prediction models
+
+Learn how a model discovers its parameters from data, from a constant prediction to a fitted line. Follow the authored lesson with an AI tutor or download the standalone browser course.
+
+[Start Calculus Lab](calculus-lab/README.md) · [Browser lesson (download and open locally)](calculus-lab/index.html)
