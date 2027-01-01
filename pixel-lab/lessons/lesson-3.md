@@ -12,7 +12,9 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
-Assume Lessons 1–3 (RGB, measurement vectors and color profiles). Keep the same Yellowstone image, orange and blue profiles and sample pixels throughout. In 4.6 let the learner try each challenge separately; finish by helping them explain a visible change in terms of an entry, column or row.
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. If you judge an answer in chat, begin with "Correct." or "Not correct." Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+
+Assume Lessons 1–3 (RGB, measurement vectors and color profiles). Keep the same Yellowstone image, orange and blue profiles and sample pixels throughout. In 4.6, finish by helping them explain a visible change in terms of an entry, column or row.
 
 ## Course map
 
@@ -125,7 +127,20 @@ Notice that the green row is itself a measurement vector, just like the ones we 
 
 We can therefore think of our matrix in two complementary ways: its columns describe what each input channel contributes, while its rows describe how each output channel is produced.
 
-Tutor note — Show the two widgets separately. The first describes the filter itself and holds for every pixel. The second applies the selected row to a pixel. For pale ground, the green row gives 0.6 × 250 + 0 × 195 + 0.4 × 170 = 218. Optional exploration: switch pixels and notice that the numbers change but the rows do not.
+### Check your understanding
+
+Our filter ignores the green input channel. Does this mean it cannot produce green in the filtered image?
+
+Select the row or column of the matrix that helps you answer this question.
+
+```html
+<div id="rcc">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/row-column-check.js" onerror="document.getElementById('rcc').textContent='This app blocked the widget.'"></script>
+```
+
+Tutor note — The answer is the green output row, [0.6, 0, 0.4]: the filter can produce green from red and blue input even though the green input column is zero. Columns describe what an input channel contributes; rows describe how an output channel is calculated. If the learner answers in words, don't reply with just "no", since that could sound like their answer was wrong. If asked for a hint: are we asking about green going into the filter, or green coming out? If the widget can't render, show the labeled matrix in chat and ask for a row or column.
+
+Tutor note — Show the three widgets separately. The first describes the filter itself and holds for every pixel. The second applies the selected row to a pixel. For pale ground, the green row gives 0.6 × 250 + 0 × 195 + 0.4 × 170 = 218. Optional exploration: switch pixels and notice that the numbers change but the rows do not.
 
 ## 4.6 · Build your own filter
 
@@ -135,19 +150,17 @@ Recall that each column describes the color profile associated with an input cha
 
 Select a column below to isolate its contribution, then experiment with its entries to see how changing that contribution affects the image as a whole.
 
+### Check your understanding
+
+Modify a single matrix entry to increase the red output of pixel A while keeping the output of pixel B as close to its original value as possible.
+
+Use the target vectors shown below as your guide.
+
 ```html
-<div id="lab36" role="group" aria-label="Contribution and combined output">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@82ebbdaa1918c79b2293e275f5e67635dcb0e2d2/pixel-lab/widgets/matrix-lab.js" onerror="document.getElementById('lab36').textContent='This app blocked the widget.'"></script>
+<div id="lab36" role="group" aria-label="Contribution and combined output" data-goal="selective-red">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/matrix-lab.js" onerror="document.getElementById('lab36').textContent='This app blocked the widget.'"></script>
 ```
 
-**Experiment 1 — Bring back green**
+Tutor note — Pause here. Let the learner explore, try, skip or ask for help. Do not reveal a solution before an attempt unless asked. A is the water, [0, 60, 195], and B is a mineral deposit, [245, 75, 15]. The entry to change is the top right, from blue input to red output. Setting it to 0.5 adds 97.5 red to A but only 7.5 to B, and leaves green and blue unchanged. The targets are approximate, so values from about 0.41 to 0.61 pass. Describe the goal in terms of vectors and entries, not as a purple tint. If asked for a hint: compare the two input vectors, and look for the input channel that is much larger for A than for B. Its column lets you increase the red output for A without changing B very much. If you use the standalone HTML instead, set `data-goal="selective-red"` on its opening div. If the widget can't render, give the matrix, the two input vectors and the targets [100, 78, 195] and [245, 153, 15] in chat, and calculate the outputs for any entry the learner proposes.
 
-Our current filter ignores the green input channel entirely. Can you give it a color profile of its own to bring some of the green back into the trees surrounding the spring?
-
-Tutor note — Wait. If needed, suggest selecting Green and changing the middle entry from 0 to 0.3. Compare the two thumbnails. Only the selected contribution changes. For pale ground this adds 58.5 to 218. The display caps channels at 255 after summing. Explain clipping only if relevant. The same rule affects other green-containing pixels too. After the first attempt, or if the learner chooses Continue, offer the second experiment in a new turn.
-
-**Experiment 2 — Change the color of the water**
-
-Reset the filter. Can you give the water a purple tint while largely preserving the orange of the mineral deposits?
-
-Tutor note — If stuck, ask which input is strong in the water and weak in the deposits. Try changing the top entry of the blue column from 0 to 0.5. Water gains 97.5 red before rounding, while the deposits gain only 7.5 before clipping. Invite the learner to explain why one edit affects the two regions differently. Other solutions are welcome.
+Tutor note — Optional exploration: bring back green. Ask the learner to select Reset filter in the same widget, then present this prompt: "Our current filter ignores the green input channel entirely. Can you give it a color profile of its own to bring some of the green back into the trees surrounding the spring?" Do not show a second copy of the widget. If needed, suggest selecting Green and changing the middle entry from 0 to 0.3. Only the selected contribution changes, though the same rule affects other pixels that contain green. The display caps channels at 255 after summing; explain this only if relevant. The widget's Check answer button applies only to the challenge above.

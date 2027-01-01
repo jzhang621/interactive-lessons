@@ -12,7 +12,7 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
-Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. If you judge an answer in chat, begin with "Correct." or "Not correct." Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
 
 Assume Lesson 2 (measurement vectors and the dot product). Keep the Yellowstone image and the established sample pixels and profiles. Introduce geometry only if requested; do not require it before moving on.
 
@@ -91,7 +91,7 @@ Our filter produces the color shown at the top. Which of the three colors below 
 
 ```html
 <div id="ssc">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/same-scale-check.js" onerror="document.getElementById('ssc').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/same-scale-check.js" onerror="document.getElementById('ssc').textContent='This app blocked the widget.'"></script>
 ```
 
 Tutor note — This check tests proportionality: one filter can only scale its color profile, so every channel changes by the same factor. The color at the top is [200, 120, 40] and the answer is [100, 60, 20], which is half of it. [160, 80, 0] subtracts 40 from each channel, and [100, 60, 40] halves only red and green. If asked for a hint: what does scalar multiplication do to each channel? If the widget can't render, offer the same colors in chat.
@@ -114,7 +114,7 @@ Create a filter that makes the orange mineral deposits appear bright blue while 
 
 ```html
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2" data-goal="deposits-blue">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
 ```
 
 Tutor note — Pause here. Let the learner try, skip or choose Continue before showing the rest of the unit. Do not reveal solutions up front. The widget follows two pixels: A in the deposits, [255, 150, 15], and B in the water, [0, 60, 195]. Red [1, 0, 0] gives 255 for A and 0 for B. Red − blue [1, 0, −1] gives 240 and −195. Either one works with a mostly blue profile, such as Cornflower [0.4, 0.65, 1]. Accept any filter that makes the deposits bright blue and the water dark. If asked for a hint: choose a measurement vector that gives pixel A a large measurement and pixel B a small one, then choose a color profile that turns large measurements into bright shades of blue. Output channels are rounded and clipped to 0–255 for display. If you use the standalone HTML instead, set `data-goal="deposits-blue"` on its opening div. Optional exploration: keep the measurement vector and change only the color profile. The same features stay prominent in a different color.

@@ -12,7 +12,7 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
-Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. If you judge an answer in chat, begin with "Correct." or "Not correct." Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
 
 No prerequisites. Keep the Arches image and its sample pixels. All RGB values are in red, green, blue order on the 0–255 scale. Coordinates are zero-indexed from the upper-left: x increases to the right, y downward.
 
@@ -98,7 +98,7 @@ The highlighted pixels below come from different parts of the Arches image. We'v
 
 ```html
 <div id="sic">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/same-input-check.js" onerror="document.getElementById('sic').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/same-input-check.js" onerror="document.getElementById('sic').textContent='This app blocked the widget.'"></script>
 ```
 
 Tutor note — This check tests one property: a pointwise filter depends only on the input color, not on its position or neighbors. Both pixels are [233, 137, 76], A at (73, 24) and B at (15, 37), so B must also become [76, 61, 46]. Do not ask the learner to work out the formula. If asked for a hint: what information does the rule receive when it transforms one pixel? If the widget can't render, describe the two pixels and offer the three choices in chat: B must have the same output color as A; it may differ because its neighbors are different; we can't tell without the formula.

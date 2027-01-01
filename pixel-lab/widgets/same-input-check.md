@@ -21,5 +21,5 @@ This widget has no settings.
 
 ```html
 <div id="sic">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/same-input-check.js" onerror="document.getElementById('sic').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/same-input-check.js" onerror="document.getElementById('sic').textContent='This app blocked the widget.'"></script>
 ```

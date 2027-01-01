@@ -12,7 +12,7 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
-Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its heading and prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. If you judge an answer in chat, begin with "Correct." or "Not correct." Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
 
 Assume Lesson 1 (RGB, images as grids of vectors, and pointwise filters). Keep the Arches image and its sample pixels. Introduce the geometric interpretation of the dot product only if requested.
 
@@ -63,7 +63,7 @@ Design a measurement vector that measures the total intensity of red and green i
 
 ```html
 <div id="mvc">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/measurement-check.js" onerror="document.getElementById('mvc').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/measurement-check.js" onerror="document.getElementById('mvc').textContent='This app blocked the widget.'"></script>
 ```
 
 Tutor note — For the color [240, 150, 60], the opening weights [1, 0, −1] give 180, red [1, 0, 0] gives 240, and the average [1/3, 1/3, 1/3] gives 150. The check's answer is [1, 1, 0], which gives 390. [0.5, 0.5, 0] measures their average, 195, not their total. The measurement is just a number, so it can be larger than 255. Do not reveal the answer before an attempt unless asked. If the widget can't render, take the three weights in chat and calculate the result for the learner. Optional exploration: a hint for the exercise, such as asking which weight would make a channel contribute nothing.
@@ -103,7 +103,7 @@ Tutor note — Always show this snippet, even if the photo lab from 2.2 is still
 
 ```html
 <div id="pl" data-weights="1,0,0" data-goal="outline">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@fecbd724d9315e506faa7e4adb64404e95ec88a0/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
 Starting with the red measurement vector, experiment with its three entries to see if you can achieve this effect.
