@@ -48,11 +48,11 @@ function resume(apply){const go=()=>{const s=window.openai?.widgetState?.private
 function draw(){const w=weights();$('sum').textContent=valid(w)?fmt(w.reduce((t,v,i)=>t+v*RGB[i],0)):'\u2014';$('feedback').textContent=''}
 function check(){
 const w=weights(),correct=near(w[0],1)&&near(w[1],1)&&near(w[2],0);
-$('feedback').textContent=!valid(w)?'Each weight needs a number from \u22121 to 1.'
+$('feedback').textContent=!valid(w)?'Not correct. Each weight needs a number from \u22121 to 1.'
 :correct?'Correct. The red and green channels each contribute their full intensity, while blue contributes nothing.'
-:!near(w[2],0)?'Blue still contributes to your measurement. Which weight would make its contribution zero?'
-:near(w[0],.5)&&near(w[1],.5)?'You have the average of red and green. We want their total rather than their average.'
-:'Each of the red and green intensities should contribute its full value to the total.';
+:!near(w[2],0)?'Not correct. Blue still contributes to your measurement. Which weight would make its contribution zero?'
+:near(w[0],.5)&&near(w[1],.5)?'Not correct. You have the average of red and green. We want their total rather than their average.'
+:'Not correct. Each of the red and green intensities should contribute its full value to the total.';
 return correct;
 }
 keys.forEach(i=>{$('w'+i).value='0';$('w'+i).oninput=()=>{touched=true;draw()}});

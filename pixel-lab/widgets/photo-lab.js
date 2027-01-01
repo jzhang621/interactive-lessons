@@ -71,10 +71,10 @@ const presets={'Red':[1,0,0],'Green':[0,1,0],'Blue':[0,0,1],'Average':[1/3,1/3,1
 let w=root.dataset.weights.split(',').map(Number);
 // data-goal turns the lab into a challenge. Each goal tests the two displayed differences, edge and rock.
 const GOALS={outline:{id:'2.3-outline',labels:['Goal: at least 50','Goal: 10 or less'],met:(edge,rock)=>[edge>=50-1e-7,rock<=10+1e-7],
-both:'Both goals met. Your measurement preserves a strong difference at the outline and very little contrast within the rock.',
-edge:'The outline is distinct. Now look for a channel that is similar in the two rock pixels.',
-rock:'The rock detail is subtle now. Look for a channel that differs more across the outer edge.',
-none:'The outline difference is still too small, and the rock difference is too large. Compare the channel values in both pairs.'}};
+both:'Correct. Both goals met. Your measurement preserves a strong difference at the outline and very little contrast within the rock.',
+edge:'Not correct. The outline is distinct. Now look for a channel that is similar in the two rock pixels.',
+rock:'Not correct. The rock detail is subtle now. Look for a channel that differs more across the outer edge.',
+none:'Not correct. The outline difference is still too small, and the rock difference is too large. Compare the channel values in both pairs.'}};
 const goal=Object.hasOwn(GOALS,root.dataset.goal||'')?GOALS[root.dataset.goal]:null;
 const bad=[0,0,0],dot=c=>w[0]*c[0]+w[1]*c[1]+w[2]*c[2];
 const g=$('photo').getContext('2d');
@@ -113,7 +113,7 @@ let touched=false;
 function save(shared,mine){try{Promise.resolve(window.openai?.setWidgetState?.({modelContent:{checkId:ID,...shared},privateContent:{checkId:ID,...mine}})).catch(()=>{})}catch{}}
 function resume(apply){const go=()=>{const s=window.openai?.widgetState?.privateContent;if(!touched&&s?.checkId===ID){touched=true;apply(s)}};go();window.addEventListener('openai:set_globals',go)}
 const diffs=()=>patches.map(p=>Math.abs(dot(at(p.a[0],p.a[1]))-dot(at(p.b[0],p.b[1]))));
-const check=()=>{const [edge,rock]=goal.met(...diffs());$('feedback').textContent=bad.some(Boolean)?'Each weight needs a number from \u22121 to 1.':goal[edge&&rock?'both':edge?'edge':rock?'rock':'none'];return edge&&rock};
+const check=()=>{const [edge,rock]=goal.met(...diffs());$('feedback').textContent=bad.some(Boolean)?'Not correct. Each weight needs a number from \u22121 to 1.':goal[edge&&rock?'both':edge?'edge':rock?'rock':'none'];return edge&&rock};
 $('goal').hidden=false;
 root.addEventListener('input',()=>{touched=true});$('presets').addEventListener('click',()=>{touched=true});
 $('check').onclick=()=>{touched=true;const correct=check(),[edge,rock]=diffs();if(!bad.some(Boolean))save({weights:[...w],edge,rock,correct},{weights:[...w]})};

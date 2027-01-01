@@ -79,9 +79,9 @@ const GOALS={'deposits-blue':{id:'3.3-deposits-blue',
 samples:[{tag:'A',name:'Mineral deposits',at:[41,40],goal:'Goal: bright blue'},{tag:'B',name:'Water',at:[48,30],goal:'Goal: dark'}],
 hint:'Choose a measurement vector that gives pixel A a large measurement and pixel B a small one. Then choose a color profile that turns large measurements into bright shades of blue.',
 judge(A,B,a,b){
-if(Math.max(...A)>=160&&A[2]>=A[0]+40&&A[2]>=A[1]+30&&Math.max(...B)<=50)return [true,'Goal achieved. You measured the feature you wanted to preserve and expressed it in shades of blue.'];
-if(a<160||b>50)return [false,'Compare the measurements for A and B. Choose a measurement that is strong in the deposits and weak in the water.'];
-return [false,c[2]>c[0]&&c[2]>c[1]&&Math.max(...A)<160?'Your measurements create the right contrast, but the deposits are still dim. Change the color profile so that large measurements become a brighter blue.':'Your measurements create the right contrast. Change the color profile to give the bright deposits a blue shade.'];
+if(Math.max(...A)>=160&&A[2]>=A[0]+40&&A[2]>=A[1]+30&&Math.max(...B)<=50)return [true,'Correct. You measured the feature you wanted to preserve and expressed it in shades of blue.'];
+if(a<160||b>50)return [false,'Not correct. Compare the measurements for A and B. Choose a measurement that is strong in the deposits and weak in the water.'];
+return [false,c[2]>c[0]&&c[2]>c[1]&&Math.max(...A)<160?'Not correct. Your measurements create the right contrast, but the deposits are still dim. Change the color profile so that large measurements become a brighter blue.':'Not correct. Your measurements create the right contrast. Change the color profile to give the bright deposits a blue shade.'];
 }}};
 const goal=Object.hasOwn(GOALS,root.dataset.goal||'')?GOALS[root.dataset.goal]:null;
 const filter=p=>{const m=dot(w,p);return c.map(v=>show(v*m))};
@@ -145,7 +145,7 @@ let touched=false;
 function save(shared,mine){try{Promise.resolve(window.openai?.setWidgetState?.({modelContent:{checkId:ID,...shared},privateContent:{checkId:ID,...mine}})).catch(()=>{})}catch{}}
 function resume(apply){const go=()=>{const s=window.openai?.widgetState?.privateContent;if(!touched&&s?.checkId===ID){touched=true;apply(s)}};go();window.addEventListener('openai:set_globals',go)}
 const invalid=()=>[...bad.w,...bad.c].some(Boolean);
-const check=()=>{const [A,B]=goal.samples.map(s=>filter(at(...s.at))),[a,b]=goal.samples.map(s=>show(dot(w,at(...s.at)))),[correct,text]=goal.judge(A,B,a,b);$('feedback').textContent=invalid()?'Enter valid values for the measurement vector and color profile.':text;return {correct,deposits:A,water:B}};
+const check=()=>{const [A,B]=goal.samples.map(s=>filter(at(...s.at))),[a,b]=goal.samples.map(s=>show(dot(w,at(...s.at)))),[correct,text]=goal.judge(A,B,a,b);$('feedback').textContent=invalid()?'Not correct. Enter valid values for the measurement vector and color profile.':text;return {correct,deposits:A,water:B}};
 for(const type of ['input','change'])root.addEventListener(type,()=>{touched=true});
 $('check').onclick=()=>{touched=true;const result=check();if(!invalid())save({measurementVector:[...w],colorProfile:[...c],...result},{w:[...w],c:[...c]})};
 $('hint-toggle').onclick=()=>{const open=$('hint').hidden;$('hint').hidden=!open;$('hint-toggle').setAttribute('aria-expanded',open);$('hint-toggle').textContent=open?'Hide hint':'Hint'};
