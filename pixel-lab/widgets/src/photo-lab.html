@@ -26,6 +26,10 @@
 #pl .diff b{display:block;font-size:28px;color:var(--pl-ink)}
 :where(.dark,[data-theme="dark"],[data-color-scheme="dark"]) #pl{color-scheme:dark}
 :where(.light,[data-theme="light"],[data-color-scheme="light"]) #pl{color-scheme:light}
+#pl .goal{margin-top:18px;text-align:center;font-size:14px}
+#pl .check{margin-top:28px;text-align:center}
+#pl-feedback{max-width:500px;min-height:42px;margin:16px auto 0;font-size:15px;line-height:1.4}
+#pl [hidden]{display:none!important}
 </style>
 <div id="pl" data-weights="1,0,0">
 <canvas id="pl-photo" width="576" height="324" role="img" aria-label="Pixel art of a sandstone arch with two small patches marked 1 and 2"></canvas>
@@ -37,6 +41,7 @@
 </div></div>
 <div class="row" id="pl-msg" aria-live="polite"></div>
 <div class="cards" id="pl-cards"></div>
+<div class="check" id="pl-goal" hidden><button type="button" id="pl-check">Check answer</button><div id="pl-feedback" aria-live="polite"></div></div>
 </div>
 <script>
 (function pl(){
@@ -104,6 +109,13 @@ const fmt=n=>Math.abs(n-1/3)<1e-9?'\u2153':String(Math.round(n*100)/100).replace
 const patches=[{name:'Outer edge',color:'#27786e',x:48,y:15,a:[49,17,'Sky'],b:[50,17,'Sandstone']},{name:'Rock detail',color:'#9d5620',x:53,y:22,a:[54,24,'Sandstone'],b:[55,24,'Shadow']}];
 const presets={'Red':[1,0,0],'Green':[0,1,0],'Blue':[0,0,1],'Average':[1/3,1/3,1/3],'Red \u2212 blue':[1,0,-1]};
 let w=root.dataset.weights.split(',').map(Number);
+// data-goal turns the lab into a challenge. Each goal tests the two displayed differences, edge and rock.
+const GOALS={outline:{id:'2.3-outline',labels:['Goal: at least 50','Goal: 10 or less'],met:(edge,rock)=>[edge>=50-1e-7,rock<=10+1e-7],
+both:'Both goals met. Your measurement preserves a strong difference at the outline and very little contrast within the rock.',
+edge:'The outline is distinct. Now look for a channel that is similar in the two rock pixels.',
+rock:'The rock detail is subtle now. Look for a channel that differs more across the outer edge.',
+none:'The outline difference is still too small, and the rock difference is too large. Compare the channel values in both pairs.'}};
+const goal=Object.hasOwn(GOALS,root.dataset.goal||'')?GOALS[root.dataset.goal]:null;
 const bad=[0,0,0],dot=c=>w[0]*c[0]+w[1]*c[1]+w[2]*c[2];
 const g=$('photo').getContext('2d');
 for(let y=0;y<54;y++)for(let x=0;x<96;x++){g.fillStyle=rgb(at(x,y));g.fillRect(x*6,y*6,6,6)}
@@ -114,6 +126,7 @@ g.fillStyle=p.color;g.beginPath();g.arc(tx,by+15,11,0,7);g.fill();g.fillStyle='#
 const card=document.createElement('div');card.className='card';
 const vec=(k,s)=>'<div class="side"><div class="sw" aria-hidden="true" style="background:'+rgb(at(s[0],s[1]))+'">'+k+'</div><div class="vec col" role="img" aria-label="'+k+', '+s[2]+': '+at(s[0],s[1])+'">'+at(s[0],s[1]).map(v=>'<span>'+v+'</span>').join('')+'</div></div>';
 card.innerHTML='<div class="head"><i style="background:'+p.color+'">'+(i+1)+'</i>'+p.name+'</div><div class="pair">'+vec('A',p.a)+'<canvas width="88" height="110"></canvas>'+vec('B',p.b)+'<b></b><div class="diff"><b></b><span></span></div><b></b></div>';
+if(goal){const t=document.createElement('div');t.className='goal';t.textContent=goal.labels[i];card.append(t)}
 $('cards').append(card);
 const m=card.querySelector('canvas').getContext('2d');
 for(let y=0;y<5;y++)for(let x=0;x<4;x++){m.fillStyle=rgb(at(p.x+x,p.y+y));m.fillRect(x*22,y*22,22,22)}
@@ -124,6 +137,7 @@ for(let k=1;k<5;k++)m.fillRect(0,k*22,88,1);
 p.out=card.querySelectorAll('b');p.sub=card.querySelector('.diff span');
 });
 function draw(){
+$('feedback').textContent='';
 for(const p of patches){const A=dot(at(p.a[0],p.a[1])),B=dot(at(p.b[0],p.b[1])),d=Math.abs(A-B);p.out[0].textContent=fmt(A);p.out[2].textContent=fmt(B);p.out[1].textContent=fmt(d);const lo=Math.min(A,B);p.sub.textContent=fmt(Math.max(A,B))+' \u2212 '+(lo<0?'('+fmt(lo)+')':fmt(lo))}
 $('msg').textContent=bad.some(Boolean)?'Each weight needs a number from \u22121 to 1.':'';
 for(const b of $('presets').children)b.setAttribute('aria-pressed',presets[b.textContent].every((v,i)=>v===w[i]));
@@ -132,5 +146,18 @@ function setWeights(v){w=[...v];w.forEach((x,i)=>{$('w'+i).value=fmt(x);bad[i]=0
 for(const name in presets){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>setWeights(presets[name]);$('presets').append(b)}
 [0,1,2].forEach(i=>$('w'+i).oninput=e=>{const t=e.target.value.trim().replace('\u2212','-'),v=t==='\u2153'?1/3:Number(t);bad[i]=t===''||!(Math.abs(v)<=1);if(!bad[i])w[i]=v;draw()});
 setWeights(w);
+if(goal){
+// Where the chat app supports it, share a checked answer with the tutor and restore it after a reload.
+const ID=goal.id;
+let touched=false;
+function save(shared,mine){try{Promise.resolve(window.openai?.setWidgetState?.({modelContent:{checkId:ID,...shared},privateContent:{checkId:ID,...mine}})).catch(()=>{})}catch{}}
+function resume(apply){const go=()=>{const s=window.openai?.widgetState?.privateContent;if(!touched&&s?.checkId===ID){touched=true;apply(s)}};go();window.addEventListener('openai:set_globals',go)}
+const diffs=()=>patches.map(p=>Math.abs(dot(at(p.a[0],p.a[1]))-dot(at(p.b[0],p.b[1]))));
+const check=()=>{const [edge,rock]=goal.met(...diffs());$('feedback').textContent=bad.some(Boolean)?'Each weight needs a number from \u22121 to 1.':goal[edge&&rock?'both':edge?'edge':rock?'rock':'none'];return edge&&rock};
+$('goal').hidden=false;
+root.addEventListener('input',()=>{touched=true});$('presets').addEventListener('click',()=>{touched=true});
+$('check').onclick=()=>{touched=true;const correct=check(),[edge,rock]=diffs();if(!bad.some(Boolean))save({weights:[...w],edge,rock,correct},{weights:[...w]})};
+resume(s=>{if(Array.isArray(s.weights)&&s.weights.length===3&&s.weights.every(v=>Math.abs(v)<=1)){setWeights(s.weights);check()}});
+}
 })();
 </script>
