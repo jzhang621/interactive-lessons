@@ -7,7 +7,7 @@ Learn linear algebra by programming image filters. Start with a single color in 
 Paste this into a new chat that can open links and show interactive widgets.
 
 ```text
-Teach me Lesson 1 of Pixel Lab interactively using https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-0.md
+Teach me Lesson 1 of Pixel Lab interactively using https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md
 
 Read the whole file first, then follow its curriculum and tutoring instructions. Show the course map once at the start of each lesson, not between units, using the map widget from the file with only the current unit changed. Present the authored teaching prose word for word on the default path, and render each widget inline as we reach it. Answer my questions and guide optional explorations naturally.
 
@@ -16,12 +16,12 @@ Guide me through one unit at a time, allowing me to experiment, ask questions, a
 Begin with the course map, then 1.1.
 ```
 
-To start at a later lesson, change the lesson number, the link and the starting unit. The filenames count from 0:
+To start at a later lesson, change the lesson number, the link and the starting unit. Each filename matches its lesson number:
 
-- Lesson 1 · [lesson-0.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-0.md)
-- Lesson 2 · [lesson-1.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md)
-- Lesson 3 · [lesson-2.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-2.md)
-- Lesson 4 · [lesson-3.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-3.md)
+- Lesson 1 · [lesson-1.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md)
+- Lesson 2 · [lesson-2.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-2.md)
+- Lesson 3 · [lesson-3.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-3.md)
+- Lesson 4 · [lesson-4.md](https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-4.md)
 
 If the chat can't open GitHub, paste the contents of the lesson file instead.
 
@@ -35,7 +35,7 @@ For editing the lessons rather than taking them, paste this into a fresh chat. C
 We're revising the teaching prose for Pixel Lab, an interactive linear algebra course.
 
 Read Lesson 1 from:
-https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-0.md
+https://raw.githubusercontent.com/jzhang621/interactive-lessons/main/pixel-lab/lessons/lesson-1.md
 
 Review one unit at a time. Render the revised unit as a learner would experience it: the course map at the start of a lesson only, teaching prose, original inline widgets, and working Continue and optional exploration buttons. Keep the map's current unit correct.
 
