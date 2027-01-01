@@ -29,10 +29,11 @@ Settings are attributes on this line of the code:
 | Setting | Meaning | Allowed values |
 |---|---|---|
 | `data-weights` | Starting weights for red, green and blue | Three numbers from -1 to 1, separated by commas |
+| `data-goal` | Optional. Shows a target on each patch, a Check answer button and feedback. Leave it out for free exploration. | `outline`: an edge difference of at least 50 and a rock difference of 10 or less |
 
 ## Code
 
 ```html
 <div id="pl" data-weights="1,0,0">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```

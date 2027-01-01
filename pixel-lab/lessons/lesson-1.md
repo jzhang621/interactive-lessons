@@ -12,6 +12,8 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+
 Assume Lesson 1 (RGB, images as grids of vectors, and pointwise filters). Keep the Arches image and its sample pixels. Introduce the geometric interpretation of the dot product only if requested.
 
 ## Course map
@@ -55,9 +57,14 @@ For example, by assigning a weight of 1 to red, 0 to green, and −1 to blue, we
 
 By choosing different weights, we can decide which channels to emphasize, which to ignore, and even which to subtract from our measurement.
 
-**Try it:** Can you design a measurement vector that measures the combined intensity of red and green while ignoring blue?
+**Try it:** Design a measurement vector that measures the total intensity of red and green in an input color while ignoring blue.
 
-Tutor note — For the color [240, 150, 60], the opening weights [1, 0, −1] give 180, red [1, 0, 0] gives 240, and the average [1/3, 1/3, 1/3] gives 150. One answer to the exercise is [1, 1, 0], which gives 390; [0.5, 0.5, 0] measures their average, 195. Do not reveal an answer before an attempt unless asked. Optional exploration: a hint for the exercise.
+```html
+<div id="mvc">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/measurement-check.js" onerror="document.getElementById('mvc').textContent='This app blocked the widget.'"></script>
+```
+
+Tutor note — For the color [240, 150, 60], the opening weights [1, 0, −1] give 180, red [1, 0, 0] gives 240, and the average [1/3, 1/3, 1/3] gives 150. The check's answer is [1, 1, 0], which gives 390. [0.5, 0.5, 0] measures their average, 195, not their total. The measurement is just a number, so it can be larger than 255. Do not reveal the answer before an attempt unless asked. If the widget can't render, take the three weights in chat and calculate the result for the learner. Optional exploration: a hint for the exercise, such as asking which weight would make a channel contribute nothing.
 
 ## 2.2 · Measuring an image
 
@@ -84,18 +91,22 @@ Let's put this idea into practice by designing a measurement vector for a partic
 
 Suppose we want to emphasize the outline of the arch while reducing the appearance of the shadows and textures within the rock. To accomplish this, we'd like our measurements to differ substantially across the outer edge of the arch, but very little within the rock itself.
 
-Tutor note — Reuse the photo lab from 2.2 if it's still in view; ask the learner to select Red. Otherwise show this exact snippet once. Do not display both copies in this unit.
+Design a measurement vector that emphasizes the outline of the arch while reducing the contrast within the rock.
+
+Aim for an outer-edge measurement difference of at least 50, and a rock-detail difference of 10 or less.
+
+Tutor note — Always show this snippet, even if the photo lab from 2.2 is still in view. This copy has the targets and the Check answer button. If you use the standalone HTML instead, set `data-weights="1,0,0"` and `data-goal="outline"` on its opening div.
 
 ```html
-<div id="pl" data-weights="1,0,0">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@b916caef908b3af4655a85c289d9f40caf1436b1/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
+<div id="pl" data-weights="1,0,0" data-goal="outline">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/photo-lab.js" onerror="document.getElementById('pl').textContent='This app blocked the widget.'"></script>
 ```
 
 Starting with the red measurement vector, experiment with its three entries to see if you can achieve this effect.
 
 Keep in mind that we're applying the same measurement vector to every pixel in the image. A change that helps us capture one feature may cause us to lose another.
 
-Tutor note — Pause here. Wait for the learner to try or choose Continue before showing the closing passage. Blue is one straightforward solution (outer edge 57, rock detail 0). A blend of red and blue trades off the two differences; accept other solutions and discuss their actual measurements. Optional exploration: try a blend of red and blue. Do not reveal solutions before an attempt unless the learner asks.
+Tutor note — Pause here. Wait for the learner to try, skip or choose Continue before showing the closing passage. Blue is one straightforward solution (outer edge 57, rock detail 0). A blend of red and blue trades off the two differences; accept any vector that meets both targets and discuss its actual measurements. The targets are goals for this challenge, not a rule about how people perceive contrast. If asked for a hint: compare the three channels of each pair, and look for one that differs across the edge but not within the rock. Optional exploration: try a blend of red and blue. Do not reveal solutions before an attempt unless the learner asks.
 
 We now have a way to decide what information we want to extract from the colors in an image. But our measurements are still just numbers, not colors. In the next lesson, we'll see how to turn these numbers into shades of a chosen color and build our first complete image filter.
 

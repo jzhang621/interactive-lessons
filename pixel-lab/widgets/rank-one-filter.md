@@ -26,10 +26,11 @@ Settings are attributes on this line of the code:
 | `data-pixel` | Starting pixel | x,y: x from 0 to 95, y from 0 to 53 |
 | `data-weights` | Starting measurement vector | Three numbers from -1 to 1, separated by commas. `1/3` is allowed. |
 | `data-profile` | Starting color profile | Three numbers from 0 to 1, separated by commas |
+| `data-goal` | Optional. Follows two fixed pixels instead of a selected one, and adds a hint, a Check answer button and feedback. `data-pixel` is then ignored. Leave it out for free exploration. | `deposits-blue`: bright blue deposits and dark water |
 
 ## Code
 
 ```html
 <div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
 ```

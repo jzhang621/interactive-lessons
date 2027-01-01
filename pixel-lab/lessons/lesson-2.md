@@ -12,6 +12,8 @@ Render each teaching widget inline at its exact position in the prose. Copy the 
 
 Pause at each unit's end. Offer Continue and one relevant optional exploration using working native buttons or suggested replies when supported, otherwise plain text. The learner can respond freely, skip an exercise, or ask a question instead. Ask at most one question at a time, answer direct questions first, and never require a quiz. When a tutor note says to wait, stop before showing subsequent prose or giving away an answer; offer the remaining passage when the learner is ready. If the learner chooses Continue during such a pause, proceed with the next passage of the current unit before advancing to another unit.
 
+Some units include a check, where the learner tests an idea from the unit. Treat it as part of the lesson, not a quiz: present its prompt word for word, show its widget, then pause. The widget gives its own feedback, and the learner can retry, ask for a hint, ask a question or skip. Never require a correct answer to continue, and do not reveal a solution before an attempt unless asked. Do not bring back a skipped check. If the chat app passes you the widget's result, respond to it; otherwise ask what they tried if it matters.
+
 Assume Lesson 2 (measurement vectors and the dot product). Keep the Yellowstone image and the established sample pixels and profiles. Introduce geometry only if requested; do not require it before moving on.
 
 ## Course map
@@ -83,7 +85,16 @@ Try moving along the Marigold color scale, then switch to another profile. Notic
 
 If we want to design our own color profile, we can start with the RGB vector of the brightest color we want our scale to produce and divide each entry by 255.
 
-Tutor note — Show the two widgets separately at their positions in the prose. Scaling Marigold [1, 0.6, 0.2] by 195 gives [195, 117, 39]. Its brightest color is [255, 153, 51]. Optional exploration: keep the measurement fixed and compare the other profiles.
+Our filter produces the color shown at the top. Which of the three colors below could the same filter produce by changing only the measurement?
+
+```html
+<div id="ssc">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/same-scale-check.js" onerror="document.getElementById('ssc').textContent='This app blocked the widget.'"></script>
+```
+
+Tutor note — This check tests proportionality: one filter can only scale its color profile, so every channel changes by the same factor. The color at the top is [200, 120, 40] and the answer is [100, 60, 20], which is half of it. [160, 80, 0] subtracts 40 from each channel, and [100, 60, 40] halves only red and green. If asked for a hint: what does scalar multiplication do to each channel? If the widget can't render, offer the same colors in chat.
+
+Tutor note — Show the three widgets separately at their positions in the prose. Scaling Marigold [1, 0.6, 0.2] by 195 gives [195, 117, 39]. Its brightest color is [255, 153, 51]. Optional exploration: keep the measurement fixed and compare the other profiles.
 
 ## 3.3 · Building your own filter
 
@@ -93,22 +104,16 @@ First, we use a dot product to extract a measurement from an input color. Then, 
 
 By applying these two operations to every pixel, we can transform an entire image.
 
-```html
-<div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2">Loading</div>
-<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@422fe1cd6d0859df5aed9c9c5010aef8952fd3ee/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
-```
-
 What's particularly useful about this approach is that we can control the two parts of our filter independently. Changing the measurement vector changes which features of the original image stand out, while changing the color profile changes the shades we use to express those features.
 
-**Experiment 1 — Emphasize the mineral deposits**
+**Challenge:** Create a filter that makes the orange mineral deposits appear bright blue while keeping the water dark.
 
-Can you design a measurement vector that makes the orange deposits surrounding the spring appear bright while keeping the water relatively dark?
+```html
+<div id="rf" data-pixel="49,30" data-weights="0,0,1" data-profile="1,0.6,0.2" data-goal="deposits-blue">Loading</div>
+<script src="https://cdn.jsdelivr.net/gh/jzhang621/interactive-lessons@a31bdf1bf343ebc0e685f4381f11edfdb92c8baa/pixel-lab/widgets/rank-one-filter.js" onerror="document.getElementById('rf').textContent='This app blocked the widget.'"></script>
+```
 
-**Experiment 2 — Change the color scale**
-
-Now try changing the color profile without changing your measurement vector. Can you give the image an entirely different appearance while keeping the same features prominent?
-
-Tutor note — Pause here. Let the learner try each experiment, or choose Continue, before showing the rest of the unit. Do not reveal solutions up front. Red [1, 0, 0] gives 255 for the deposits and 0 for the water. Red − blue [1, 0, −1] also separates the deposits (240) from the pale ground [250, 195, 170] (80). Accept other solutions. For the second experiment, keep the measurement vector fixed and edit the profile. Output channels are rounded and clipped to 0–255 for display.
+Tutor note — Pause here. Let the learner try, skip or choose Continue before showing the rest of the unit. Do not reveal solutions up front. The widget follows two pixels: A in the deposits, [255, 150, 15], and B in the water, [0, 60, 195]. Red [1, 0, 0] gives 255 for A and 0 for B. Red − blue [1, 0, −1] gives 240 and −195. Either one works with a mostly blue profile, such as Cornflower [0.4, 0.65, 1]. Accept any filter that makes the deposits bright blue and the water dark. If asked for a hint: choose a measurement vector that gives pixel A a large measurement and pixel B a small one, then choose a color profile that turns large measurements into bright shades of blue. Output channels are rounded and clipped to 0–255 for display. If you use the standalone HTML instead, set `data-goal="deposits-blue"` on its opening div. Optional exploration: keep the measurement vector and change only the color profile. The same features stay prominent in a different color.
 
 ### Connecting our filter to linear algebra
 
